@@ -4063,9 +4063,232 @@ html.latar-auth .ld-berita{background:rgba(247,250,244,.96)}
 .ld-kabar-m i{font-style:normal;font-weight:700;color:var(--w);background:color-mix(in srgb,var(--w) 12%,transparent);padding:1px 7px;border-radius:99px;font-family:var(--sans,inherit)}
 .rs-form .isi-grid{margin-bottom:4px}.rs-form .rs-h3{margin-top:18px}
 /* @@V47-CSS-SELESAI */
+
+/* =========================================================
+   LAPISAN MACOS 2026.12 — "Batik Sequoia"
+   Aplikasi tampil seperti jendela macOS di atas wallpaper batik:
+   - Wallpaper: gradasi pinus → zamrud → safron, motif Kawung bergaris
+     emas, dan pita Pucuk Rebung (Melayu Riau) di tepi bawah. Terlihat di
+     ruang kosong kiri–kanan dan di balik bilah samping.
+   - Bilah samping kaca beku (vibrancy) dengan lampu jendela yang
+     berfungsi: merah = sembunyikan menu, kuning = menu ringkas,
+     hijau = layar penuh.
+   - Lembar isi: kertas berlapis dengan watermark Kawung tipis, sudut
+     membulat, bayangan jendela; bilah atas = toolbar terpadu.
+   - Kendali (tombol, isian, segmen, gulir) mengikuti macOS.
+   Semua motif SVG tertanam — tidak ada berkas dari luar.
+   ========================================================= */
+:root{
+  --mac-kawung-emas:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23F6DDA0' stroke-opacity='0.55' stroke-width='0.9'%3E%3Cellipse cx='48.5' cy='48.5' rx='7.6' ry='15.6' transform='rotate(-45 48.5 48.5)'/%3E%3Cellipse cx='48.5' cy='48.5' rx='2.8' ry='8.2' transform='rotate(-45 48.5 48.5)' stroke-opacity='0.65'/%3E%3Cellipse cx='23.5' cy='23.5' rx='7.6' ry='15.6' transform='rotate(-45 23.5 23.5)'/%3E%3Cellipse cx='23.5' cy='23.5' rx='2.8' ry='8.2' transform='rotate(-45 23.5 23.5)' stroke-opacity='0.65'/%3E%3Cellipse cx='48.5' cy='23.5' rx='7.6' ry='15.6' transform='rotate(45 48.5 23.5)'/%3E%3Cellipse cx='48.5' cy='23.5' rx='2.8' ry='8.2' transform='rotate(45 48.5 23.5)' stroke-opacity='0.65'/%3E%3Cellipse cx='23.5' cy='48.5' rx='7.6' ry='15.6' transform='rotate(45 23.5 48.5)'/%3E%3Cellipse cx='23.5' cy='48.5' rx='2.8' ry='8.2' transform='rotate(45 23.5 48.5)' stroke-opacity='0.65'/%3E%3Ccircle cx='36.0' cy='36.0' r='2.6'/%3E%3Cellipse cx='12.5' cy='12.5' rx='7.6' ry='15.6' transform='rotate(-45 12.5 12.5)'/%3E%3Cellipse cx='12.5' cy='12.5' rx='2.8' ry='8.2' transform='rotate(-45 12.5 12.5)' stroke-opacity='0.65'/%3E%3Cellipse cx='-12.5' cy='-12.5' rx='7.6' ry='15.6' transform='rotate(-45 -12.5 -12.5)'/%3E%3Cellipse cx='-12.5' cy='-12.5' rx='2.8' ry='8.2' transform='rotate(-45 -12.5 -12.5)' stroke-opacity='0.65'/%3E%3Cellipse cx='12.5' cy='-12.5' rx='7.6' ry='15.6' transform='rotate(45 12.5 -12.5)'/%3E%3Cellipse cx='12.5' cy='-12.5' rx='2.8' ry='8.2' transform='rotate(45 12.5 -12.5)' stroke-opacity='0.65'/%3E%3Cellipse cx='-12.5' cy='12.5' rx='7.6' ry='15.6' transform='rotate(45 -12.5 12.5)'/%3E%3Cellipse cx='-12.5' cy='12.5' rx='2.8' ry='8.2' transform='rotate(45 -12.5 12.5)' stroke-opacity='0.65'/%3E%3Ccircle cx='0' cy='0' r='2.6'/%3E%3Cellipse cx='84.5' cy='12.5' rx='7.6' ry='15.6' transform='rotate(-45 84.5 12.5)'/%3E%3Cellipse cx='84.5' cy='12.5' rx='2.8' ry='8.2' transform='rotate(-45 84.5 12.5)' stroke-opacity='0.65'/%3E%3Cellipse cx='59.5' cy='-12.5' rx='7.6' ry='15.6' transform='rotate(-45 59.5 -12.5)'/%3E%3Cellipse cx='59.5' cy='-12.5' rx='2.8' ry='8.2' transform='rotate(-45 59.5 -12.5)' stroke-opacity='0.65'/%3E%3Cellipse cx='84.5' cy='-12.5' rx='7.6' ry='15.6' transform='rotate(45 84.5 -12.5)'/%3E%3Cellipse cx='84.5' cy='-12.5' rx='2.8' ry='8.2' transform='rotate(45 84.5 -12.5)' stroke-opacity='0.65'/%3E%3Cellipse cx='59.5' cy='12.5' rx='7.6' ry='15.6' transform='rotate(45 59.5 12.5)'/%3E%3Cellipse cx='59.5' cy='12.5' rx='2.8' ry='8.2' transform='rotate(45 59.5 12.5)' stroke-opacity='0.65'/%3E%3Ccircle cx='72' cy='0' r='2.6'/%3E%3Cellipse cx='12.5' cy='84.5' rx='7.6' ry='15.6' transform='rotate(-45 12.5 84.5)'/%3E%3Cellipse cx='12.5' cy='84.5' rx='2.8' ry='8.2' transform='rotate(-45 12.5 84.5)' stroke-opacity='0.65'/%3E%3Cellipse cx='-12.5' cy='59.5' rx='7.6' ry='15.6' transform='rotate(-45 -12.5 59.5)'/%3E%3Cellipse cx='-12.5' cy='59.5' rx='2.8' ry='8.2' transform='rotate(-45 -12.5 59.5)' stroke-opacity='0.65'/%3E%3Cellipse cx='12.5' cy='59.5' rx='7.6' ry='15.6' transform='rotate(45 12.5 59.5)'/%3E%3Cellipse cx='12.5' cy='59.5' rx='2.8' ry='8.2' transform='rotate(45 12.5 59.5)' stroke-opacity='0.65'/%3E%3Cellipse cx='-12.5' cy='84.5' rx='7.6' ry='15.6' transform='rotate(45 -12.5 84.5)'/%3E%3Cellipse cx='-12.5' cy='84.5' rx='2.8' ry='8.2' transform='rotate(45 -12.5 84.5)' stroke-opacity='0.65'/%3E%3Ccircle cx='0' cy='72' r='2.6'/%3E%3Cellipse cx='84.5' cy='84.5' rx='7.6' ry='15.6' transform='rotate(-45 84.5 84.5)'/%3E%3Cellipse cx='84.5' cy='84.5' rx='2.8' ry='8.2' transform='rotate(-45 84.5 84.5)' stroke-opacity='0.65'/%3E%3Cellipse cx='59.5' cy='59.5' rx='7.6' ry='15.6' transform='rotate(-45 59.5 59.5)'/%3E%3Cellipse cx='59.5' cy='59.5' rx='2.8' ry='8.2' transform='rotate(-45 59.5 59.5)' stroke-opacity='0.65'/%3E%3Cellipse cx='84.5' cy='59.5' rx='7.6' ry='15.6' transform='rotate(45 84.5 59.5)'/%3E%3Cellipse cx='84.5' cy='59.5' rx='2.8' ry='8.2' transform='rotate(45 84.5 59.5)' stroke-opacity='0.65'/%3E%3Cellipse cx='59.5' cy='84.5' rx='7.6' ry='15.6' transform='rotate(45 59.5 84.5)'/%3E%3Cellipse cx='59.5' cy='84.5' rx='2.8' ry='8.2' transform='rotate(45 59.5 84.5)' stroke-opacity='0.65'/%3E%3Ccircle cx='72' cy='72' r='2.6'/%3E%3C/g%3E%3Ccircle cx='36.0' cy='0' r='1.3' fill='%23F6DDA0' stroke='none'/%3E%3Ccircle cx='0' cy='36.0' r='1.3' fill='%23F6DDA0' stroke='none'/%3E%3Ccircle cx='72' cy='36.0' r='1.3' fill='%23F6DDA0' stroke='none'/%3E%3Ccircle cx='36.0' cy='72' r='1.3' fill='%23F6DDA0' stroke='none'/%3E%3C/svg%3E");
+  --mac-kawung-pinus:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%2310302A' stroke-opacity='0.5' stroke-width='0.8'%3E%3Cellipse cx='48.5' cy='48.5' rx='7.6' ry='15.6' transform='rotate(-45 48.5 48.5)'/%3E%3Cellipse cx='48.5' cy='48.5' rx='2.8' ry='8.2' transform='rotate(-45 48.5 48.5)' stroke-opacity='0.65'/%3E%3Cellipse cx='23.5' cy='23.5' rx='7.6' ry='15.6' transform='rotate(-45 23.5 23.5)'/%3E%3Cellipse cx='23.5' cy='23.5' rx='2.8' ry='8.2' transform='rotate(-45 23.5 23.5)' stroke-opacity='0.65'/%3E%3Cellipse cx='48.5' cy='23.5' rx='7.6' ry='15.6' transform='rotate(45 48.5 23.5)'/%3E%3Cellipse cx='48.5' cy='23.5' rx='2.8' ry='8.2' transform='rotate(45 48.5 23.5)' stroke-opacity='0.65'/%3E%3Cellipse cx='23.5' cy='48.5' rx='7.6' ry='15.6' transform='rotate(45 23.5 48.5)'/%3E%3Cellipse cx='23.5' cy='48.5' rx='2.8' ry='8.2' transform='rotate(45 23.5 48.5)' stroke-opacity='0.65'/%3E%3Ccircle cx='36.0' cy='36.0' r='2.6'/%3E%3Cellipse cx='12.5' cy='12.5' rx='7.6' ry='15.6' transform='rotate(-45 12.5 12.5)'/%3E%3Cellipse cx='12.5' cy='12.5' rx='2.8' ry='8.2' transform='rotate(-45 12.5 12.5)' stroke-opacity='0.65'/%3E%3Cellipse cx='-12.5' cy='-12.5' rx='7.6' ry='15.6' transform='rotate(-45 -12.5 -12.5)'/%3E%3Cellipse cx='-12.5' cy='-12.5' rx='2.8' ry='8.2' transform='rotate(-45 -12.5 -12.5)' stroke-opacity='0.65'/%3E%3Cellipse cx='12.5' cy='-12.5' rx='7.6' ry='15.6' transform='rotate(45 12.5 -12.5)'/%3E%3Cellipse cx='12.5' cy='-12.5' rx='2.8' ry='8.2' transform='rotate(45 12.5 -12.5)' stroke-opacity='0.65'/%3E%3Cellipse cx='-12.5' cy='12.5' rx='7.6' ry='15.6' transform='rotate(45 -12.5 12.5)'/%3E%3Cellipse cx='-12.5' cy='12.5' rx='2.8' ry='8.2' transform='rotate(45 -12.5 12.5)' stroke-opacity='0.65'/%3E%3Ccircle cx='0' cy='0' r='2.6'/%3E%3Cellipse cx='84.5' cy='12.5' rx='7.6' ry='15.6' transform='rotate(-45 84.5 12.5)'/%3E%3Cellipse cx='84.5' cy='12.5' rx='2.8' ry='8.2' transform='rotate(-45 84.5 12.5)' stroke-opacity='0.65'/%3E%3Cellipse cx='59.5' cy='-12.5' rx='7.6' ry='15.6' transform='rotate(-45 59.5 -12.5)'/%3E%3Cellipse cx='59.5' cy='-12.5' rx='2.8' ry='8.2' transform='rotate(-45 59.5 -12.5)' stroke-opacity='0.65'/%3E%3Cellipse cx='84.5' cy='-12.5' rx='7.6' ry='15.6' transform='rotate(45 84.5 -12.5)'/%3E%3Cellipse cx='84.5' cy='-12.5' rx='2.8' ry='8.2' transform='rotate(45 84.5 -12.5)' stroke-opacity='0.65'/%3E%3Cellipse cx='59.5' cy='12.5' rx='7.6' ry='15.6' transform='rotate(45 59.5 12.5)'/%3E%3Cellipse cx='59.5' cy='12.5' rx='2.8' ry='8.2' transform='rotate(45 59.5 12.5)' stroke-opacity='0.65'/%3E%3Ccircle cx='72' cy='0' r='2.6'/%3E%3Cellipse cx='12.5' cy='84.5' rx='7.6' ry='15.6' transform='rotate(-45 12.5 84.5)'/%3E%3Cellipse cx='12.5' cy='84.5' rx='2.8' ry='8.2' transform='rotate(-45 12.5 84.5)' stroke-opacity='0.65'/%3E%3Cellipse cx='-12.5' cy='59.5' rx='7.6' ry='15.6' transform='rotate(-45 -12.5 59.5)'/%3E%3Cellipse cx='-12.5' cy='59.5' rx='2.8' ry='8.2' transform='rotate(-45 -12.5 59.5)' stroke-opacity='0.65'/%3E%3Cellipse cx='12.5' cy='59.5' rx='7.6' ry='15.6' transform='rotate(45 12.5 59.5)'/%3E%3Cellipse cx='12.5' cy='59.5' rx='2.8' ry='8.2' transform='rotate(45 12.5 59.5)' stroke-opacity='0.65'/%3E%3Cellipse cx='-12.5' cy='84.5' rx='7.6' ry='15.6' transform='rotate(45 -12.5 84.5)'/%3E%3Cellipse cx='-12.5' cy='84.5' rx='2.8' ry='8.2' transform='rotate(45 -12.5 84.5)' stroke-opacity='0.65'/%3E%3Ccircle cx='0' cy='72' r='2.6'/%3E%3Cellipse cx='84.5' cy='84.5' rx='7.6' ry='15.6' transform='rotate(-45 84.5 84.5)'/%3E%3Cellipse cx='84.5' cy='84.5' rx='2.8' ry='8.2' transform='rotate(-45 84.5 84.5)' stroke-opacity='0.65'/%3E%3Cellipse cx='59.5' cy='59.5' rx='7.6' ry='15.6' transform='rotate(-45 59.5 59.5)'/%3E%3Cellipse cx='59.5' cy='59.5' rx='2.8' ry='8.2' transform='rotate(-45 59.5 59.5)' stroke-opacity='0.65'/%3E%3Cellipse cx='84.5' cy='59.5' rx='7.6' ry='15.6' transform='rotate(45 84.5 59.5)'/%3E%3Cellipse cx='84.5' cy='59.5' rx='2.8' ry='8.2' transform='rotate(45 84.5 59.5)' stroke-opacity='0.65'/%3E%3Cellipse cx='59.5' cy='84.5' rx='7.6' ry='15.6' transform='rotate(45 59.5 84.5)'/%3E%3Cellipse cx='59.5' cy='84.5' rx='2.8' ry='8.2' transform='rotate(45 59.5 84.5)' stroke-opacity='0.65'/%3E%3Ccircle cx='72' cy='72' r='2.6'/%3E%3C/g%3E%3Ccircle cx='36.0' cy='0' r='1.3' fill='%2310302A' stroke='none'/%3E%3Ccircle cx='0' cy='36.0' r='1.3' fill='%2310302A' stroke='none'/%3E%3Ccircle cx='72' cy='36.0' r='1.3' fill='%2310302A' stroke='none'/%3E%3Ccircle cx='36.0' cy='72' r='1.3' fill='%2310302A' stroke='none'/%3E%3C/svg%3E");
+  --mac-kawung-mint:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%239FE3CB' stroke-opacity='0.45' stroke-width='0.8'%3E%3Cellipse cx='48.5' cy='48.5' rx='7.6' ry='15.6' transform='rotate(-45 48.5 48.5)'/%3E%3Cellipse cx='48.5' cy='48.5' rx='2.8' ry='8.2' transform='rotate(-45 48.5 48.5)' stroke-opacity='0.65'/%3E%3Cellipse cx='23.5' cy='23.5' rx='7.6' ry='15.6' transform='rotate(-45 23.5 23.5)'/%3E%3Cellipse cx='23.5' cy='23.5' rx='2.8' ry='8.2' transform='rotate(-45 23.5 23.5)' stroke-opacity='0.65'/%3E%3Cellipse cx='48.5' cy='23.5' rx='7.6' ry='15.6' transform='rotate(45 48.5 23.5)'/%3E%3Cellipse cx='48.5' cy='23.5' rx='2.8' ry='8.2' transform='rotate(45 48.5 23.5)' stroke-opacity='0.65'/%3E%3Cellipse cx='23.5' cy='48.5' rx='7.6' ry='15.6' transform='rotate(45 23.5 48.5)'/%3E%3Cellipse cx='23.5' cy='48.5' rx='2.8' ry='8.2' transform='rotate(45 23.5 48.5)' stroke-opacity='0.65'/%3E%3Ccircle cx='36.0' cy='36.0' r='2.6'/%3E%3Cellipse cx='12.5' cy='12.5' rx='7.6' ry='15.6' transform='rotate(-45 12.5 12.5)'/%3E%3Cellipse cx='12.5' cy='12.5' rx='2.8' ry='8.2' transform='rotate(-45 12.5 12.5)' stroke-opacity='0.65'/%3E%3Cellipse cx='-12.5' cy='-12.5' rx='7.6' ry='15.6' transform='rotate(-45 -12.5 -12.5)'/%3E%3Cellipse cx='-12.5' cy='-12.5' rx='2.8' ry='8.2' transform='rotate(-45 -12.5 -12.5)' stroke-opacity='0.65'/%3E%3Cellipse cx='12.5' cy='-12.5' rx='7.6' ry='15.6' transform='rotate(45 12.5 -12.5)'/%3E%3Cellipse cx='12.5' cy='-12.5' rx='2.8' ry='8.2' transform='rotate(45 12.5 -12.5)' stroke-opacity='0.65'/%3E%3Cellipse cx='-12.5' cy='12.5' rx='7.6' ry='15.6' transform='rotate(45 -12.5 12.5)'/%3E%3Cellipse cx='-12.5' cy='12.5' rx='2.8' ry='8.2' transform='rotate(45 -12.5 12.5)' stroke-opacity='0.65'/%3E%3Ccircle cx='0' cy='0' r='2.6'/%3E%3Cellipse cx='84.5' cy='12.5' rx='7.6' ry='15.6' transform='rotate(-45 84.5 12.5)'/%3E%3Cellipse cx='84.5' cy='12.5' rx='2.8' ry='8.2' transform='rotate(-45 84.5 12.5)' stroke-opacity='0.65'/%3E%3Cellipse cx='59.5' cy='-12.5' rx='7.6' ry='15.6' transform='rotate(-45 59.5 -12.5)'/%3E%3Cellipse cx='59.5' cy='-12.5' rx='2.8' ry='8.2' transform='rotate(-45 59.5 -12.5)' stroke-opacity='0.65'/%3E%3Cellipse cx='84.5' cy='-12.5' rx='7.6' ry='15.6' transform='rotate(45 84.5 -12.5)'/%3E%3Cellipse cx='84.5' cy='-12.5' rx='2.8' ry='8.2' transform='rotate(45 84.5 -12.5)' stroke-opacity='0.65'/%3E%3Cellipse cx='59.5' cy='12.5' rx='7.6' ry='15.6' transform='rotate(45 59.5 12.5)'/%3E%3Cellipse cx='59.5' cy='12.5' rx='2.8' ry='8.2' transform='rotate(45 59.5 12.5)' stroke-opacity='0.65'/%3E%3Ccircle cx='72' cy='0' r='2.6'/%3E%3Cellipse cx='12.5' cy='84.5' rx='7.6' ry='15.6' transform='rotate(-45 12.5 84.5)'/%3E%3Cellipse cx='12.5' cy='84.5' rx='2.8' ry='8.2' transform='rotate(-45 12.5 84.5)' stroke-opacity='0.65'/%3E%3Cellipse cx='-12.5' cy='59.5' rx='7.6' ry='15.6' transform='rotate(-45 -12.5 59.5)'/%3E%3Cellipse cx='-12.5' cy='59.5' rx='2.8' ry='8.2' transform='rotate(-45 -12.5 59.5)' stroke-opacity='0.65'/%3E%3Cellipse cx='12.5' cy='59.5' rx='7.6' ry='15.6' transform='rotate(45 12.5 59.5)'/%3E%3Cellipse cx='12.5' cy='59.5' rx='2.8' ry='8.2' transform='rotate(45 12.5 59.5)' stroke-opacity='0.65'/%3E%3Cellipse cx='-12.5' cy='84.5' rx='7.6' ry='15.6' transform='rotate(45 -12.5 84.5)'/%3E%3Cellipse cx='-12.5' cy='84.5' rx='2.8' ry='8.2' transform='rotate(45 -12.5 84.5)' stroke-opacity='0.65'/%3E%3Ccircle cx='0' cy='72' r='2.6'/%3E%3Cellipse cx='84.5' cy='84.5' rx='7.6' ry='15.6' transform='rotate(-45 84.5 84.5)'/%3E%3Cellipse cx='84.5' cy='84.5' rx='2.8' ry='8.2' transform='rotate(-45 84.5 84.5)' stroke-opacity='0.65'/%3E%3Cellipse cx='59.5' cy='59.5' rx='7.6' ry='15.6' transform='rotate(-45 59.5 59.5)'/%3E%3Cellipse cx='59.5' cy='59.5' rx='2.8' ry='8.2' transform='rotate(-45 59.5 59.5)' stroke-opacity='0.65'/%3E%3Cellipse cx='84.5' cy='59.5' rx='7.6' ry='15.6' transform='rotate(45 84.5 59.5)'/%3E%3Cellipse cx='84.5' cy='59.5' rx='2.8' ry='8.2' transform='rotate(45 84.5 59.5)' stroke-opacity='0.65'/%3E%3Cellipse cx='59.5' cy='84.5' rx='7.6' ry='15.6' transform='rotate(45 59.5 84.5)'/%3E%3Cellipse cx='59.5' cy='84.5' rx='2.8' ry='8.2' transform='rotate(45 59.5 84.5)' stroke-opacity='0.65'/%3E%3Ccircle cx='72' cy='72' r='2.6'/%3E%3C/g%3E%3Ccircle cx='36.0' cy='0' r='1.3' fill='%239FE3CB' stroke='none'/%3E%3Ccircle cx='0' cy='36.0' r='1.3' fill='%239FE3CB' stroke='none'/%3E%3Ccircle cx='72' cy='36.0' r='1.3' fill='%239FE3CB' stroke='none'/%3E%3Ccircle cx='36.0' cy='72' r='1.3' fill='%239FE3CB' stroke='none'/%3E%3C/svg%3E");
+  --mac-rebung-emas:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='46' viewBox='0 0 40 46'%3E%3Cg fill='none' stroke='%23F6DDA0' stroke-opacity='0.6' stroke-width='1'%3E%3Cpath d='M0 46 L20 4 L40 46'/%3E%3Cpath d='M7 46 L20 16 L33 46'/%3E%3Cpath d='M14 46 L20 30 L26 46'/%3E%3Cpath d='M20 4 V46' stroke-opacity='0.36'/%3E%3Ccircle cx='20' cy='3' r='1.6' fill='%23F6DDA0' fill-opacity='0.6'/%3E%3C/g%3E%3C/svg%3E");
+  --mac-rebung-pinus:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='46' viewBox='0 0 40 46'%3E%3Cg fill='none' stroke='%2310302A' stroke-opacity='0.5' stroke-width='1'%3E%3Cpath d='M0 46 L20 4 L40 46'/%3E%3Cpath d='M7 46 L20 16 L33 46'/%3E%3Cpath d='M14 46 L20 30 L26 46'/%3E%3Cpath d='M20 4 V46' stroke-opacity='0.30'/%3E%3Ccircle cx='20' cy='3' r='1.6' fill='%2310302A' fill-opacity='0.5'/%3E%3C/g%3E%3C/svg%3E");
+  --mac-wall:
+    radial-gradient(1100px 760px at 6% -6%,rgba(118,212,180,.55),rgba(118,212,180,0) 62%),
+    radial-gradient(980px 720px at 104% 4%,rgba(236,168,72,.55),rgba(236,168,72,0) 60%),
+    radial-gradient(820px 640px at 70% 46%,rgba(46,127,109,.42),rgba(46,127,109,0) 70%),
+    radial-gradient(1200px 900px at 96% 108%,rgba(7,28,23,.95),rgba(7,28,23,0) 66%),
+    radial-gradient(900px 760px at -6% 104%,rgba(24,74,63,.9),rgba(24,74,63,0) 62%),
+    linear-gradient(158deg,#22675A 0%,#174A40 38%,#0F3029 72%,#0A211C 100%);
+  --mac-kertas:linear-gradient(180deg,rgba(250,251,248,.97) 0%,rgba(244,247,242,.96) 100%);
+  --mac-sisi:rgba(247,249,245,.74);
+  --mac-sisi-garis:rgba(255,255,255,.55);
+  --mac-jendela:0 0 0 .5px rgba(8,30,25,.35),0 24px 60px -12px rgba(4,20,16,.55),0 8px 22px -8px rgba(4,20,16,.35);
+  --mac-biru:#2E7F6D;           /* aksen sistem = zamrud sekolah */
+  --mac-fokus:0 0 0 3.5px rgba(46,127,109,.32);
+  --mac-r:14px;
+}
+:root[data-tema="malam"]{
+  --mac-wall:
+    radial-gradient(1100px 760px at 6% -6%,rgba(46,127,109,.42),rgba(46,127,109,0) 62%),
+    radial-gradient(980px 720px at 104% 4%,rgba(199,125,26,.34),rgba(199,125,26,0) 60%),
+    radial-gradient(1200px 900px at 96% 108%,rgba(0,0,0,.9),rgba(0,0,0,0) 66%),
+    linear-gradient(158deg,#0F2B25 0%,#0A1E1A 45%,#050F0C 100%);
+  --mac-kertas:linear-gradient(180deg,rgba(18,24,22,.95) 0%,rgba(13,18,16,.95) 100%);
+  --mac-sisi:rgba(22,29,26,.62);
+  --mac-sisi-garis:rgba(255,255,255,.07);
+  --mac-jendela:0 0 0 .5px rgba(255,255,255,.12),0 24px 60px -12px rgba(0,0,0,.8),0 8px 22px -8px rgba(0,0,0,.6);
+  --mac-fokus:0 0 0 3.5px rgba(135,213,192,.32);
+}
+
+/* ---------- wallpaper ---------- */
+#macWall{position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--mac-wall);overflow:hidden}
+#macWall::before{content:"";position:absolute;inset:-72px;background-image:var(--mac-kawung-emas);background-size:72px 72px;
+  opacity:.46;mix-blend-mode:soft-light;
+  -webkit-mask-image:radial-gradient(130% 95% at 50% 40%,#000 25%,rgba(0,0,0,.55) 62%,rgba(0,0,0,.95) 100%);
+          mask-image:radial-gradient(130% 95% at 50% 40%,#000 25%,rgba(0,0,0,.55) 62%,rgba(0,0,0,.95) 100%);
+  animation:macBatik 120s linear infinite}
+/* motif kedua, lebih besar dan samar — memberi kedalaman seperti kain bertumpuk */
+#macWall::after{content:"";position:absolute;inset:0;
+  background-image:var(--mac-rebung-emas),var(--mac-kawung-mint);
+  background-size:40px 46px,216px 216px;background-repeat:repeat-x,repeat;background-position:0 100%,30px 10px;
+  opacity:.22;
+  -webkit-mask-image:linear-gradient(0deg,#000 0,#000 60px,rgba(0,0,0,.25) 61px,rgba(0,0,0,.25) 100%);
+          mask-image:linear-gradient(0deg,#000 0,#000 60px,rgba(0,0,0,.25) 61px,rgba(0,0,0,.25) 100%)}
+:root[data-tema="malam"] #macWall::before{opacity:.22}
+:root[data-tema="malam"] #macWall::after{opacity:.14}
+@keyframes macBatik{from{transform:translate3d(0,0,0)}to{transform:translate3d(72px,72px,0)}}
+body{background:#0F3029}
+:root[data-tema="malam"] body{background:#07110E}
+
+/* ---------- kerangka jendela (layar lebar) ---------- */
+@media (min-width:1001px){
+  /* bilah samping + lembar isi = satu jendela di tengah; batik terlihat di kiri–kanan */
+  .shell{background:transparent!important;padding:10px;gap:0;align-items:stretch;max-width:1540px;margin:0 auto!important}
+  /* bilah samping: kaca beku di atas batik */
+  .sisi{background:var(--mac-sisi)!important;
+    -webkit-backdrop-filter:blur(34px) saturate(190%)!important;backdrop-filter:blur(34px) saturate(190%)!important;
+    border-right:0!important;top:10px!important;height:calc(100vh - 20px)!important;
+    margin-left:0;border-radius:var(--mac-r);
+    box-shadow:inset 0 0 0 .5px var(--mac-sisi-garis),0 0 0 .5px rgba(8,30,25,.28),0 18px 44px -14px rgba(4,20,16,.5)}
+  .sisi.tutup{margin-left:-258px!important}
+  .sisi::after{display:none}
+  /* lembar isi */
+  .utama{background:var(--mac-kertas);border-radius:var(--mac-r);margin:0 0 0 10px!important;
+    box-shadow:var(--mac-jendela);min-height:calc(100vh - 20px);position:relative;isolation:isolate}
+  .shell.lipat .utama{margin-left:0!important}
+  /* watermark Kawung di ruang kosong lembar isi */
+  .utama::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;
+    background-image:var(--mac-kawung-pinus);background-size:72px 72px;opacity:.075;
+    -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.25),#000 35%,#000);
+            mask-image:linear-gradient(180deg,rgba(0,0,0,.25),#000 35%,#000)}
+  /* gradasi lembut di ruang kosong: safron di kanan atas, zamrud di kiri bawah */
+  .utama::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-2;pointer-events:none;
+    background:radial-gradient(900px 520px at 100% 0%,rgba(232,161,60,.10),rgba(232,161,60,0) 65%),
+      radial-gradient(800px 560px at 0% 100%,rgba(46,127,109,.12),rgba(46,127,109,0) 65%)}
+  :root[data-tema="malam"] .utama::before{background-image:var(--mac-kawung-emas);opacity:.07}
+  .topbar{border-radius:var(--mac-r) var(--mac-r) 0 0;margin-top:0!important}
+}
+
+/* ---------- lampu jendela ---------- */
+.lampu{display:none;align-items:center;gap:8px;padding:2px 2px 0 4px;flex:0 0 auto}
+.lampu button{width:12px;height:12px;border-radius:50%;border:0;padding:0;cursor:pointer;position:relative;
+  box-shadow:inset 0 0 0 .5px rgba(0,0,0,.22);transition:filter var(--cepat)}
+.lampu .l-merah{background:#FF5F57}.lampu .l-kuning{background:#FEBC2E}.lampu .l-hijau{background:#28C840}
+.lampu button::after{content:"";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font:700 9px/12px -apple-system,BlinkMacSystemFont,sans-serif;color:rgba(0,0,0,.55);opacity:0;transition:opacity var(--cepat);text-align:center}
+.lampu .l-merah::after{content:"×"}.lampu .l-kuning::after{content:"−"}.lampu .l-hijau::after{content:"⤢";font-size:8px}
+.lampu:hover button::after,.lampu button:focus-visible::after{opacity:1}
+.lampu button:active{filter:brightness(.85)}
+.lampu button:focus-visible{outline:none;box-shadow:0 0 0 2px rgba(46,127,109,.5)}
+.sisi:not(:hover) .lampu button{filter:saturate(.9)}
+@media (min-width:1001px){
+  .lampu{display:flex}
+  .sisi-atas{flex-wrap:wrap;row-gap:12px;padding-top:14px!important}
+  .sisi-atas .lampu{flex:0 0 100%}
+  .sisi-atas .sisi-tutup{display:none!important}
+  .sisi.mini .lampu{flex-direction:column;gap:7px;align-items:center;padding:0}
+}
+
+/* ---------- bilah samping: isi ---------- */
+.nav button{border-radius:7px!important;transition:background var(--cepat),color var(--cepat)}
+.nav button:hover{background:rgba(16,48,42,.07)!important}
+.nav button.on{background:rgba(46,127,109,.16)!important;border-color:transparent!important;box-shadow:none!important;color:#0E3A31!important}
+.nav button.on::before{display:none!important}
+.nav button.on .n-i{color:#1E6B5A!important}
+:root[data-tema="malam"] .nav button:hover{background:rgba(255,255,255,.06)!important}
+:root[data-tema="malam"] .nav button.on{background:rgba(135,213,192,.16)!important;color:#E6F6F0!important}
+:root[data-tema="malam"] .nav button.on .n-i{color:#87D5C0!important}
+.nav .nav-kel{font-family:var(--sans)!important;font-size:11px!important;font-weight:650!important;letter-spacing:.01em!important;
+  text-transform:none!important;color:rgba(16,48,42,.48)!important}
+:root[data-tema="malam"] .nav .nav-kel{color:rgba(226,232,228,.42)!important}
+.profil{background:rgba(255,255,255,.55)!important;border-color:rgba(16,48,42,.08)!important;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+:root[data-tema="malam"] .profil{background:rgba(255,255,255,.05)!important;border-color:rgba(255,255,255,.07)!important}
+.sisi-kaki{border-top-color:rgba(16,48,42,.08)!important}
+.merek-ikon{border-radius:8px!important}
+
+/* ---------- toolbar terpadu ---------- */
+.topbar{background:rgba(250,251,248,.72)!important;
+  -webkit-backdrop-filter:blur(24px) saturate(180%)!important;backdrop-filter:blur(24px) saturate(180%)!important;
+  border-bottom:.5px solid rgba(16,48,42,.12)!important}
+:root[data-tema="malam"] .topbar{background:rgba(20,26,24,.72)!important;border-bottom-color:rgba(255,255,255,.07)!important}
+.tb-judul b{font-size:15px!important;font-weight:700!important;letter-spacing:-.02em!important}
+
+/* ---------- kartu ---------- */
+.card{border-radius:12px;box-shadow:0 0 0 .5px rgba(16,48,42,.10),0 1px 2px rgba(16,48,42,.06),0 6px 18px -10px rgba(16,48,42,.18);
+  transition:box-shadow .18s ease,transform .18s ease}
+:root[data-tema="malam"] .card{box-shadow:0 0 0 .5px rgba(255,255,255,.08),0 8px 24px -12px rgba(0,0,0,.7)}
+
+/* ---------- kendali ---------- */
+.btn{border-radius:7px;transition:background var(--cepat),box-shadow var(--cepat),transform .08s ease,filter var(--cepat)}
+.btn:active:not(:disabled){transform:scale(.98)}
+.btn:focus-visible,.ikon-btn:focus-visible,.nav button:focus-visible{outline:none;box-shadow:var(--mac-fokus)!important}
+input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea{
+  border-radius:7px;transition:border-color var(--cepat),box-shadow var(--cepat)}
+input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):focus,select:focus,textarea:focus{
+  outline:none;border-color:var(--mac-biru)!important;box-shadow:var(--mac-fokus)!important}
+input[type=checkbox],input[type=radio]{accent-color:var(--mac-biru)}
+:root[data-tema="malam"] input[type=checkbox],:root[data-tema="malam"] input[type=radio]{accent-color:#3AA58B}
+.seg{border-radius:8px}
+.seg button{border-radius:6px}
+::selection{background:rgba(46,127,109,.24)}
+
+/* bilah gulir tipis ala macOS */
+*{scrollbar-width:thin;scrollbar-color:rgba(16,48,42,.28) transparent}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(16,48,42,.24);border-radius:99px;border:2.5px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:rgba(16,48,42,.4);border:2.5px solid transparent;background-clip:padding-box}
+:root[data-tema="malam"] *{scrollbar-color:rgba(255,255,255,.22) transparent}
+:root[data-tema="malam"] ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);background-clip:padding-box}
+
+/* dialog & menu mengambang: kaca */
+.modal,.palet,.menu-tarik{border-radius:14px!important}
+.veil,.palet-latar{-webkit-backdrop-filter:blur(10px) saturate(140%)!important;backdrop-filter:blur(10px) saturate(140%)!important}
+
+/* ---------- layar sempit (HP & tablet) ---------- */
+@media (max-width:1000px){
+  .shell{background:transparent!important}
+  .utama{background:var(--mac-kertas);min-height:100vh;position:relative;isolation:isolate}
+  .utama::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background-image:var(--mac-kawung-pinus);background-size:64px 64px;opacity:.065}
+  .utama::after{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
+    background:radial-gradient(600px 400px at 100% 0%,rgba(232,161,60,.10),rgba(232,161,60,0) 65%),
+      radial-gradient(600px 500px at 0% 100%,rgba(46,127,109,.12),rgba(46,127,109,0) 65%)}
+  :root[data-tema="malam"] .utama::before{background-image:var(--mac-kawung-emas);opacity:.06}
+  .sisi{background:rgba(247,249,245,.86)!important;
+    -webkit-backdrop-filter:blur(30px) saturate(190%)!important;backdrop-filter:blur(30px) saturate(190%)!important}
+  :root[data-tema="malam"] .sisi{background:rgba(22,29,26,.86)!important}
+}
+
+/* ---------- layar masuk, pemuatan, dan halaman depan ---------- */
+#boot{background:transparent!important}
+#boot::before{display:none!important}
+#auth:not(.landing){background:transparent!important}
+/* Halaman depan tetap terang (teksnya gelap): batik versi terang —
+   gradasi kapur–mint–safron dengan Kawung pinus tipis. */
+#auth.landing{background:
+    radial-gradient(1000px 640px at 0% 0%,rgba(118,212,180,.30),rgba(118,212,180,0) 60%),
+    radial-gradient(900px 620px at 100% 6%,rgba(236,168,72,.22),rgba(236,168,72,0) 60%),
+    radial-gradient(1100px 800px at 60% 110%,rgba(46,127,109,.16),rgba(46,127,109,0) 65%),
+    linear-gradient(180deg,#F7FAF4 0%,#F1F5EE 100%)!important;position:relative;isolation:isolate}
+#auth.landing::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:var(--mac-kawung-pinus);background-size:72px 72px;opacity:.085;
+  -webkit-mask-image:radial-gradient(120% 90% at 50% 30%,rgba(0,0,0,.45),#000 70%);
+          mask-image:radial-gradient(120% 90% at 50% 30%,rgba(0,0,0,.45),#000 70%)}
+#auth.landing .ld-hero{background:transparent!important}
+:root[data-tema="malam"] #auth.landing{background:
+    radial-gradient(1000px 640px at 0% 0%,rgba(46,127,109,.28),rgba(46,127,109,0) 60%),
+    radial-gradient(900px 620px at 100% 6%,rgba(199,125,26,.20),rgba(199,125,26,0) 60%),
+    linear-gradient(180deg,#0C1411 0%,#08100D 100%)!important}
+:root[data-tema="malam"] #auth.landing::before{background-image:var(--mac-kawung-emas);opacity:.06}
+
+/* ---------- perbaikan layar sempit: tidak ada yang menjorok ke samping ---------- */
+@media (max-width:760px){
+  /* 1fr tidak menyusut di bawah lebar isinya; minmax(0,1fr) menyusut. */
+  .beranda-2,.beranda-2.lebar-kiri,.hari-ini{grid-template-columns:minmax(0,1fr)!important}
+  .beranda-2 > *,.hari-ini > *{min-width:0;max-width:100%}
+  .beranda-2 .card,.hari-ini .card{overflow-wrap:anywhere}
+  .urut-ringkas{flex-wrap:wrap;min-width:0}
+  .urut-ringkas .tag{max-width:100%;white-space:normal;text-align:left;height:auto;line-height:1.3}
+}
+/* === akhir LAPISAN MACOS === */
 </style>
 </head>
 <body>
+<div id="macWall" aria-hidden="true"></div>
 
 <div id="boot" class="load">
   <div class="emblem" aria-hidden="true"><div class="lp-orbit besar"><span class="lp-jalur"></span><span class="lp-logo"></span><span class="lp-putar"><i><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></i></span></div></div>
@@ -4285,6 +4508,11 @@ html.latar-auth .ld-berita{background:rgba(247,250,244,.96)}
 <div id="app" class="shell hidden">
   <aside id="sisi" class="sisi" aria-label="Sections">
     <div class="sisi-atas">
+      <div class="lampu" role="group" aria-label="Window controls">
+        <button type="button" class="l-merah" onclick="sisiTutup()" title="Hide the menu" aria-label="Hide the menu"></button>
+        <button type="button" class="l-kuning" onclick="sisiMiniToggle()" title="Compact menu" aria-label="Compact menu"></button>
+        <button type="button" class="l-hijau" onclick="layarPenuh()" title="Full screen" aria-label="Full screen"></button>
+      </div>
       <div class="merek">
         <div class="merek-ikon"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="15.5" y="60" width="7.4" height="20" rx="3.2" fill="#EDF0EA" opacity=".55"/><rect x="27.3" y="52" width="7.4" height="28" rx="3.2" fill="#EDF0EA" opacity=".64"/><rect x="39.1" y="44" width="7.4" height="36" rx="3.2" fill="#EDF0EA" opacity=".73"/><rect x="50.9" y="36" width="7.4" height="44" rx="3.2" fill="#EDF0EA" opacity=".82"/><rect x="62.7" y="28" width="7.4" height="52" rx="3.2" fill="#EDF0EA" opacity=".91"/><rect x="74.5" y="18" width="7.4" height="62" rx="3.2" fill="#E8A13C"/></svg></div>
         <div class="merek-t"><b>DECK PTLN</b><span>Al-Ittihad Pekanbaru</span></div>
@@ -4342,7 +4570,7 @@ var KEY='deckptln_token_v1';
    Ganti bila membuat deployment baru.
    ------------------------------------------------------- */
 var LAMBANG='<div class="lambang"><i class="logo-ptln" role="img" aria-label="PTLN DECK logo"></i></div>';
-var VERSI_UI='2026.11.24-50';
+var VERSI_UI='2026.12.04-51';
 var KUNCI_ALAMAT='deckptln_apiurl_v1';
 
 /* Alamat Web App boleh ditimpa dari dalam aplikasi. Berguna bila di Apps
@@ -4367,15 +4595,20 @@ var PAKAI_GSR=(typeof google!=='undefined' && google && google.script && google.
 
 function call(name){
   var args=[].slice.call(arguments,1);
+  /* Tenggat total panggilan ini (termasuk semua pengulangan): masuk 10 dtk,
+     lainnya 20 dtk. Pembungkus luar (pengulang SIBUK) bisa meneruskan
+     tenggatnya sendiri lewat TENGGAT_LUAR — dibaca dan dikosongkan di sini,
+     sinkron, sebelum ada panggilan lain yang sempat masuk. */
+  var tenggat=Date.now()+batasTotal(name,args);
+  if(TENGGAT_LUAR&&TENGGAT_LUAR<tenggat) tenggat=TENGGAT_LUAR;
+  TENGGAT_LUAR=0;
   if(PAKAI_GSR){
     return new Promise(function(res,rej){
-      /* google.script.run tidak punya batas waktu sendiri. Untuk panggilan
-         masuk dan data awal diberi batas, supaya layar tidak menunggu
-         selamanya bila server tidak menjawab; pemakai lalu ditawari
-         mencoba lagi. */
-      var batas=BATAS_KHUSUS[name], selesai=false;
-      var jam=batas?setTimeout(function(){ if(selesai) return; selesai=true;
-        rej(new Error('The school server did not answer in time. It may be busy — please try again in a moment.')) },batas+5000):null;
+      /* google.script.run tidak punya batas waktu sendiri: halaman berhenti
+         menunggu tepat di tenggat dan menawarkan mencoba lagi. */
+      var selesai=false;
+      var jam=setTimeout(function(){ if(selesai) return; selesai=true;
+        rej(new Error(pesanLewatWaktu(name))) },Math.max(1000,tenggat-Date.now()));
       var runner=google.script.run.withSuccessHandler(function(r){ if(selesai) return; selesai=true; if(jam) clearTimeout(jam); res(r) })
         .withFailureHandler(function(e){ if(selesai) return; selesai=true; if(jam) clearTimeout(jam);
         rej(new Error(e && e.message ? e.message : 'Lost connection to the server.'));
@@ -4387,7 +4620,33 @@ function call(name){
   if(!API_URL || API_URL.indexOf('http')!==0){
     return Promise.reject(new Error('The Web App address has not been set. Open Account → Web App address to enter it.'));
   }
-  return panggilJaringan(name,args,0);
+  return panggilJaringan(name,args,0,tenggat);
+}
+
+/* ---------- batas waktu ----------
+   Server dibatasi 20 dtk per proses dan 10 dtk untuk masuk (lihat
+   BATAS_UMUM_MS di Code.gs); halaman memakai angka yang sama sebagai
+   tenggat total, termasuk pengulangan. Unggah/unduh berkas mendapat
+   tambahan waktu transfer sesuai ukurannya — lamanya bergantung pada
+   jaringan pemakai, bukan pada server. */
+var BATAS_MASUK=10000, BATAS_UMUM=20000, TENGGAT_LUAR=0;
+var API_MASUK={masukLengkap:1,login:1,register:1,ping:1,cekKodeOrtu:1,ajukanResetSandi:1};
+var API_BERKAS={kirimanKirim:1,kirimanTanggapi:1,dokumenKirim:1,templateSimpan:1,fotoSimpan:1,fotoSimpanBanyak:1,
+  beritaGambar:1,beritaMediaSimpan:1,beritaMedia:1,beritaPortalGambar:1,ttdSimpan:1,ambilBerkas:1,ambilBerkasBagian:1,
+  latarSimpan:1,setLogoSekolah:1,ambilReferensi:1,dokumenMini:1,fotoMini:1,kirimPesanKonsultasi:1,beritaImpor:1};
+function batasTotal(name,args){
+  if(API_MASUK[name]) return BATAS_MASUK;
+  if(API_BERKAS[name]){
+    var n=0; try{ n=JSON.stringify(args||[]).length }catch(e){}
+    /* ±60 KB/dtk untuk unggahan (jaringan sekolah terlambat), +20 dtk untuk unduhan. */
+    return BATAS_UMUM+20000+Math.min(120000,Math.round(n/60));
+  }
+  return BATAS_UMUM;
+}
+function pesanLewatWaktu(name){
+  if(API_MASUK[name]) return 'The server did not answer within 10 seconds. Please try again — the second attempt is usually faster.';
+  if(API_BERKAS[name]) return 'The file transfer took too long. Check your connection and try again.';
+  return 'The server did not answer within 20 seconds. Please try again in a moment — if you were saving something, refresh first: it may already be saved.';
 }
 
 /* Batas waktu sekali panggil. Lewat dari ini dianggap gagal, supaya
@@ -4413,10 +4672,12 @@ var ULANG_KHUSUS={masukLengkap:1,bootstrap:1,login:1,register:0,ping:0,beritaPor
  *  2. Batas waktu, supaya jaringan yang menggantung tidak membekukan UI.
  *  3. Coba ulang dengan jeda menaik untuk kegagalan sementara.
  */
-function panggilJaringan(name,args,percobaan){
+function panggilJaringan(name,args,percobaan,tenggat){
   var API_URL=alamatApi();
+  if(!tenggat) tenggat=Date.now()+batasTotal(name,args);
   var pemutus=(typeof AbortController!=='undefined')?new AbortController():null;
-  var jam=setTimeout(function(){ if(pemutus) pemutus.abort() },BATAS_KHUSUS[name]||BATAS_TUNGGU);
+  /* Satu percobaan tidak pernah melewati tenggat total panggilan. */
+  var jam=setTimeout(function(){ if(pemutus) pemutus.abort() },Math.max(1000,tenggat-Date.now()));
   var alamat=API_URL+(API_URL.indexOf('?')<0?'?':'&')+'t='+Date.now()+'_'+Math.random().toString(36).slice(2,8);
   return fetch(alamat,{
     method:'POST', redirect:'follow', cache:'no-store',
@@ -4443,14 +4704,14 @@ function panggilJaringan(name,args,percobaan){
     clearTimeout(jam);
     var pesan=(e&&e.message)||'';
     var sementara=/Failed to fetch|NetworkError|Load failed|aborted|The user aborted|replied with code 5\d\d/i.test(pesan);
-    if(sementara && percobaan<(name in ULANG_KHUSUS?ULANG_KHUSUS[name]:ULANG_MAKS)){
-      // Jeda menaik: 0,6 dtk, 1,2 dtk, 2,4 dtk.
-      var jeda=600*Math.pow(2,percobaan);
+    // Jeda menaik: 0,6 dtk, 1,2 dtk, 2,4 dtk — hanya bila masih muat dalam tenggat.
+    var jeda=600*Math.pow(2,percobaan);
+    var habis=Date.now()>=tenggat-300;
+    if(sementara && !habis && percobaan<(name in ULANG_KHUSUS?ULANG_KHUSUS[name]:ULANG_MAKS) && Date.now()+jeda+2500<tenggat){
       return new Promise(function(r){ setTimeout(r,jeda) })
-        .then(function(){ return panggilJaringan(name,args,percobaan+1) });
+        .then(function(){ return panggilJaringan(name,args,percobaan+1,tenggat) });
     }
-    if(/aborted|The user aborted/i.test(pesan))
-      throw new Error('The school server did not answer in time. It may be busy or waking up — please try again in a moment.');
+    if(/aborted|The user aborted/i.test(pesan)||habis) throw new Error(pesanLewatWaktu(name));
     if(/Failed to fetch|NetworkError|Load failed/i.test(pesan))
       throw new Error('Could not reach the Web App. This page must be served over https rather than opened as a local file — or open the Web App address directly.');
     throw e;
@@ -5720,6 +5981,14 @@ function sisiPasang(buka){
   if(!sempit()) store(KUNCI_SISI,buka?'1':'0');
 }
 function sisiToggle(){ sisiPasang(!S.sisiBuka) }
+/* Lampu hijau: layar penuh (seperti jendela macOS). Tekan lagi untuk keluar. */
+function layarPenuh(){
+  try{
+    if(document.fullscreenElement){ document.exitFullscreen(); return }
+    var el=document.documentElement;
+    (el.requestFullscreen||el.webkitRequestFullscreen||function(){}).call(el);
+  }catch(e){}
+}
 function sisiTutup(){ sisiPasang(false) }
 /* Menu mini: hanya ikon (72 px), pilihannya diingat peramban. Berlaku di
    layar lebar; di layar sempit menu tetap laci penuh. */
@@ -23357,11 +23626,15 @@ function pesanSibukKlien(t){ return /^SIBUK$|lock timeout|another process was ho
   var JEDA=[1500,3000,5000,8000,12000];
   call=function(nama){
     var args=arguments, ke=0;
+    /* Semua pengulangan "server sibuk" berbagi satu tenggat (20 dtk, masuk 10 dtk). */
+    var tenggat=Date.now()+batasTotal(nama,[].slice.call(args,1));
     function coba(){
+      TENGGAT_LUAR=tenggat;
       return lamaCall.apply(null,args).then(function(r){
         if(r&&r.ok===false&&r.error==='SIBUK'){
-          if(ke<JEDA.length&&nama!=='simpanDeck'){
-            var j=JEDA[ke++]+Math.floor(Math.random()*1200);
+          var j=(ke<JEDA.length?JEDA[ke]:0)+Math.floor(Math.random()*1200);
+          if(ke<JEDA.length&&nama!=='simpanDeck'&&Date.now()+j+3000<tenggat){
+            ke++;
             return new Promise(function(res){ setTimeout(res,j) }).then(coba);
           }
           r.sibuk=true;
