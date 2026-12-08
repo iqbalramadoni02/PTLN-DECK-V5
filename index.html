@@ -4476,6 +4476,18 @@ label.al-cek input{width:auto!important;flex:none;margin:0}label.al-cek{display:
 .tr-lengkap{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:#1d7a46;white-space:nowrap}.tr-lengkap svg{width:14px;height:14px}.tr-semua-b{margin-left:auto}
 .ak-cek{width:30px;text-align:center}.ak-bar{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:13px}.ak-dipilih td{background:#fff6e5}.tag.ak-ganda{background:#fde9d4;color:#a5520c;font-size:10.5px;margin-left:4px}.ak-ganda-k{border-left:4px solid #E8A13C}.ak-grup{margin-top:12px;border:1px solid var(--line,#e2e2dc);border-radius:10px;overflow:hidden}.ak-grup-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 12px;background:var(--paper2,#f7f6f1)}.ak-grup-h span{font-size:12px;color:var(--muted,#667)}.ak-grup-h .btn{margin-left:auto}.ak-grup-t td,.ak-grup-t th{font-size:12.5px}.ak-hapus-l{max-height:180px;overflow:auto;margin:0 0 10px;padding-left:18px;font-size:13px}
 .as-kel-l{max-height:340px;overflow:auto;border:1px solid var(--line,#e2e2dc);border-radius:10px}.as-kel-b{display:grid;grid-template-columns:22px 1fr;gap:2px 8px;padding:8px 12px;border-bottom:1px solid var(--line,#eee);cursor:pointer}.as-kel-b input{grid-row:span 2;margin-top:3px}.as-kel-b span{font-size:12px;color:var(--muted,#667)}.as-kel-b:hover{background:var(--paper2,#f7f6f1)}
+.ni-baris{display:flex;gap:8px}.ni-baris input{flex:1;min-width:0;font-variant-numeric:tabular-nums;letter-spacing:.04em}.ni-baris .btn{width:auto;flex:none}
+.ni-kartu{display:flex;align-items:center;gap:10px;margin-top:8px;padding:10px 12px;border-radius:12px;border:1px solid #9ccfae;background:#eef8f1}.ni-kartu>div{flex:1;min-width:0;display:flex;flex-direction:column}.ni-kartu b{font-size:15px;letter-spacing:.01em}.ni-kartu span{font-size:12.5px;color:var(--muted,#5d6b66)}.ni-kartu .btn{width:auto}.ni-cek{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#2f8f5b;color:#fff;flex:none}.ni-cek svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2.6}
+.ni-kartu.ada{flex-direction:column;align-items:stretch;border-color:#f0c48a;background:#fff6e8}.ni-kartu.ada p{margin:4px 0 8px;font-size:13px}.ni-kartu.ada .pick{gap:8px}
+.putar.kecil{width:12px;height:12px;border-width:2px;display:inline-block;vertical-align:-2px}
+.ni-induk{margin-top:22px;padding-top:16px;border-top:1px solid var(--line,#e2e2dc)}.ni-induk h3{margin:0 0 4px}
+.pw-bungkus{position:relative;display:block}.pw-bungkus>input{width:100%;padding-right:46px!important}
+.pw-mata{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:38px;height:34px;display:grid;place-items:center;border:0;border-radius:8px;background:transparent;color:var(--muted,#5d6b66);cursor:pointer;padding:0}
+.pw-mata:hover{background:rgba(19,34,58,.07);color:var(--ink,#13223a)}.pw-mata:focus-visible{outline:2px solid #2f8f5b;outline-offset:1px}
+.pw-mata svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pw-mata[aria-pressed=true]{color:#2f8f5b}
+.pw-caps{margin-top:5px;font-size:12px;font-weight:700;color:#a5520c}.pw-caps::before{content:"⇪ "}
+input.pw-teks::-ms-reveal{display:none}input[type=password]::-ms-reveal{display:none}
 </style>
 </head>
 <body>
@@ -4657,7 +4669,7 @@ label.al-cek input{width:auto!important;flex:none;margin:0}label.al-cek{display:
     </form>
 
     <form id="formLupa" class="hidden" onsubmit="return doLupa(event)">
-      <div class="note">Enter the email you registered with. The administrator is notified, checks who you are, and gives you a new password.</div>
+      <div class="note">Enter the email you registered with (students may use their NIS or NISN). The administrator is notified, checks who you are, and gives you a new password.</div>
       <div class="f"><label for="lpEmail">Email</label><input id="lpEmail" type="email" autocomplete="username" required></div>
       <div class="f"><label for="lpCatatan">Message for the administrator</label>
         <textarea id="lpCatatan" placeholder="e.g. Naila Zahida, class XII.4 — I cannot sign in since changing my phone"></textarea>
@@ -4761,7 +4773,7 @@ var KEY='deckptln_token_v1';
    Ganti bila membuat deployment baru.
    ------------------------------------------------------- */
 var LAMBANG='<div class="lambang"><i class="logo-ptln" role="img" aria-label="PTLN DECK logo"></i></div>';
-var VERSI_UI='2026.12.08-56';
+var VERSI_UI='2026.12.08-58';
 var KUNCI_ALAMAT='deckptln_apiurl_v1';
 
 /* Alamat Web App boleh ditimpa dari dalam aplikasi. Berguna bila di Apps
@@ -4828,8 +4840,8 @@ function call(name){
    BATAS_KHUSUS-nya sendiri bila lebih panjang. */
 var BATAS_MASUK=45000, BATAS_UMUM=45000, TENGGAT_LUAR=0;
 var BATAS_PERCOBAAN={masukLengkap:22000,login:22000};
-var BATAS_TOTAL={ping:20000,cekKodeOrtu:30000,ajukanResetSandi:30000,bootstrap:60000};
-var API_MASUK={masukLengkap:1,login:1,register:1,ping:1,cekKodeOrtu:1,ajukanResetSandi:1};
+var BATAS_TOTAL={ping:20000,cekKodeOrtu:30000,ajukanResetSandi:30000,cekNomorInduk:30000,bootstrap:60000};
+var API_MASUK={masukLengkap:1,login:1,register:1,ping:1,cekKodeOrtu:1,ajukanResetSandi:1,cekNomorInduk:1};
 var API_BERKAS={kirimanKirim:1,kirimanTanggapi:1,dokumenKirim:1,templateSimpan:1,fotoSimpan:1,fotoSimpanBanyak:1,
   beritaGambar:1,beritaMediaSimpan:1,beritaMedia:1,beritaPortalGambar:1,ttdSimpan:1,ambilBerkas:1,ambilBerkasBagian:1,
   latarSimpan:1,setLogoSekolah:1,ambilReferensi:1,dokumenMini:1,fotoMini:1,kirimPesanKonsultasi:1,beritaImpor:1};
@@ -30021,6 +30033,226 @@ function asKeluarkanDialog(){
   M.q('[data-batal]').onclick=M.tutup;
   ok.onclick=function(){ var ids=Object.keys(pilih); ok.disabled=true; ok.textContent='Removing…'; var p=asKeluarkan(ids,M.tutup); if(p&&p.catch) p.catch(function(){ ok.disabled=false }) };
 }
+
+
+/* =======================================================
+   81. DAFTAR & MASUK DENGAN NIS / NISN
+   · Daftar (siswa): ketik NIS/NISN → nama & kelas terverifikasi dari
+     DATA INDUK SISWA → langsung email & sandi.
+   · Masuk: kolom pertama menerima email, NIS, atau NISN.
+   · Student database: siswa tanpa akun masuk daftar induk; ringkasan
+     siapa saja yang belum mendaftar.
+   ======================================================= */
+var NI={st:'',data:null,nomor:'',t:0};
+(function(){
+  /* --- formulir daftar: kolom NIS/NISN di atas nama --- */
+  var nama=q('upNama'); if(!nama) return;
+  var wNama=nama.closest('.f');
+  wNama.id='wrapNama';
+  wNama.insertAdjacentHTML('beforebegin','<div class="f" id="wrapNomor"><label for="upNomor">NIS or NISN</label>'+
+    '<div class="ni-baris"><input id="upNomor" type="text" inputmode="numeric" autocomplete="off" maxlength="30" placeholder="e.g. 0071234567" oninput="niKetik()" onkeydown="if(event.key===\'Enter\'){event.preventDefault();niCek()}">'+
+    '<button type="button" class="btn sea sm" id="btnNomor" onclick="niCek()">Check</button></div>'+
+    '<div class="hint" id="hintNomor">Your name and class are taken from the school database — you only add an email and a password.</div>'+
+    '<div id="niKartu"></div></div>');
+  /* --- formulir masuk: email / NIS / NISN --- */
+  var inE=q('inEmail');
+  if(inE){ inE.type='text'; inE.setAttribute('autocapitalize','none'); inE.setAttribute('spellcheck','false'); inE.placeholder='Email, NIS or NISN';
+    var lb=document.querySelector('label[for=inEmail]'); if(lb) lb.textContent='Email, NIS or NISN'; }
+  var lpE=q('lpEmail');
+  if(lpE){ lpE.type='text'; lpE.placeholder='Email, NIS or NISN'; var lb2=document.querySelector('label[for=lpEmail]'); if(lb2) lb2.textContent='Email, NIS or NISN'; }
+})();
+function niSiswa(){ return q('upRole')&&q('upRole').value==='siswa' }
+/** Mode siswa: 'cek' (belum terverifikasi), 'ok' (terverifikasi), 'manual' (data induk belum ada). */
+function niTerapkan(){
+  var siswa=niSiswa(), manual=NI.st==='manual', ok=NI.st==='ok';
+  var tampil=function(id,v){ var el=q(id); if(el) el.classList.toggle('hidden',!v) };
+  tampil('wrapNomor',siswa&&!manual);
+  tampil('wrapNama',!siswa||manual);
+  q('upNama').required=!siswa||manual;
+  var perluKelas=siswa&&(manual||(ok&&NI.data&&NI.data.perluKelas));
+  tampil('wrapKelas',perluKelas);
+  var langkahDua=!siswa||manual||ok;
+  ['upEmail','upPass'].forEach(function(id){ var el=q(id); if(el){ el.closest('.f').classList.toggle('hidden',!langkahDua); el.required=langkahDua } });
+  tampil('btnUp',langkahDua);
+}
+(function(){
+  var lamaCek=cekPeran;
+  cekPeran=function(){ var r=lamaCek.apply(this,arguments); niTerapkan(); return r };
+})();
+function niKetik(){
+  var el=q('upNomor'), v=String(el.value||'').replace(/\s+/g,'');
+  if(el.value!==v) el.value=v;
+  if(NI.st==='ok'&&v!==NI.nomor){ NI.st='cek'; NI.data=null; q('niKartu').innerHTML=''; niTerapkan() }
+  clearTimeout(NI.t);
+  /* NISN = 10 angka → langsung diperiksa; NIS lebih pendek → tunggu jeda ketik. */
+  if(/^\d{10}$/.test(v)) NI.t=setTimeout(niCek,250);
+  else if(v.length>=4) NI.t=setTimeout(niCek,1200);
+}
+function niCek(){
+  clearTimeout(NI.t);
+  var v=String(q('upNomor').value||'').replace(/\s+/g,''), h=q('hintNomor'), kartu=q('niKartu'), b=q('btnNomor');
+  if(v.length<3){ h.className='hint warn'; h.textContent='Type your NIS or NISN.'; return }
+  if(NI.sibuk===v) return;
+  NI.sibuk=v; b.disabled=true; h.className='hint'; h.innerHTML='<span class="putar kecil" aria-hidden="true"></span> Checking the school database…';
+  call('cekNomorInduk',v).then(function(r){
+    NI.sibuk=''; b.disabled=false;
+    if(String(q('upNomor').value||'').replace(/\s+/g,'')!==v) return;
+    if(r&&r.manual){ NI.st='manual'; NI.data=null; kartu.innerHTML=''; h.className='hint'; niTerapkan();
+      q('hintNomor').textContent=''; authInfo('The school student list has not been loaded yet, so type your full name and choose your class.'); return }
+    if(!r||!r.ok){ NI.st='cek'; NI.data=null; kartu.innerHTML=''; h.className='hint warn'; h.textContent=(r&&r.error)||'Could not check that number.'; niTerapkan(); return }
+    if(r.sudahAkun){
+      NI.st='cek'; NI.data=null; niTerapkan(); h.className='hint';h.textContent='';
+      kartu.innerHTML='<div class="ni-kartu ada"><div><b>'+esc(r.nama)+'</b><span>'+esc(r.kelas||'')+'</span></div>'+
+        '<p>This NIS/NISN already has an account'+(r.emailSamar?' (<span class="mono">'+esc(r.emailSamar)+'</span>)':'')+'. Sign in with your NIS/NISN and password.</p>'+
+        '<div class="pick"><button type="button" class="btn sea sm" onclick="niKeMasuk()">Sign in</button><button type="button" class="btn ghost sm" onclick="setAuthTab(\'lupa\');q(\'lpEmail\').value=q(\'upNomor\').value">Forgotten password</button></div></div>';
+      return;
+    }
+    NI.st='ok'; NI.data=r; NI.nomor=v;
+    q('upNama').value=r.nama; if(r.kelas) q('upKelas').value=r.kelas;
+    h.className='hint'; h.textContent='';
+    kartu.innerHTML='<div class="ni-kartu"><span class="ni-cek">'+ikon('centang')+'</span><div><b>'+esc(r.nama)+'</b><span>'+(r.kelas?'Class '+esc(r.kelas)+' · ':'')+(r.nisn?'NISN '+esc(r.nisn):'NIS '+esc(r.nis))+'</span></div>'+
+      '<button type="button" class="btn ghost xs" onclick="niUlang()">Not me</button></div>'+
+      (r.perluKelas?'<div class="hint warn">Your class is not in the school list yet — choose it below.</div>':'');
+    niTerapkan();
+    setTimeout(function(){ var e=q('upEmail'); if(e) e.focus() },50);
+  }).catch(function(e){ NI.sibuk=''; b.disabled=false; h.className='hint warn'; h.textContent=e.message });
+}
+function niUlang(){ NI.st='cek'; NI.data=null; NI.nomor=''; q('upNomor').value=''; q('niKartu').innerHTML=''; q('hintNomor').className='hint'; q('hintNomor').textContent='Type your own NIS or NISN as it appears on your report card.'; niTerapkan(); q('upNomor').focus() }
+function niKeMasuk(){ var v=q('upNomor').value; setAuthTab('in'); q('inEmail').value=v; q('inPass').focus() }
+function authInfo(m){ q('authMsg').innerHTML='<div class="note">'+esc(m)+'</div>' }
+(function(){
+  var lama=doRegister;
+  doRegister=function(ev){
+    if(!niSiswa()||NI.st==='manual') return lama.apply(this,arguments);
+    ev.preventDefault();
+    if(NI.st!=='ok'||!NI.data){ authErr('Type your NIS or NISN and press Check first.'); return false }
+    if(NI.data.perluKelas&&!q('upKelas').value){ authErr('Please choose your class from the list.'); return false }
+    var b=q('btnUp'); b.disabled=true; b.textContent='Creating account…';
+    call('register',{role:'siswa',nomor:NI.nomor,email:q('upEmail').value,pass:q('upPass').value,kelas:q('upKelas').value}).then(function(r){
+      if(!r.ok){ authErr(r.error); b.disabled=false; b.textContent='Create account'; return }
+      store(KEY,r.token); S.token=r.token; mulai();
+    }).catch(function(e){ authErr(e.message); b.disabled=false; b.textContent='Create account' });
+    return false;
+  };
+  var lamaTab=setAuthTab;
+  setAuthTab=function(t){ var r=lamaTab.apply(this,arguments); if(t==='up') niTerapkan(); return r };
+})();
+try{ niTerapkan() }catch(e){}
+
+/* ---------- Student database: data induk ---------- */
+(function(){
+  var lamaV=viewDataSiswa;
+  viewDataSiswa=function(){
+    var D=dsSt(), h=lamaV.apply(this,arguments);
+    if(D.analisa&&!D.memuat&&!D.hasil){
+      var R=D.analisa.ringkas||{};
+      if(R.induk) h=h.replace('<div class="tr-tabel-wrap tinggi">','<div class="note">'+ikon('kunci')+' <b>'+R.induk+'</b> student'+(R.induk===1?'':'s')+' in the file '+(R.induk===1?'has':'have')+' no account yet. They are added to the <b>registration list</b> so they can create an account with their NIS/NISN.</div><div class="tr-tabel-wrap tinggi">');
+      if(!R.ubah&&R.induk) h=h.replace('<div class="tr-kpis" style="grid-template-columns:repeat(4,minmax(0,1fr))">','<div class="pick" style="margin:8px 0 12px"><button class="btn gold" onclick="dsTerapkan()">'+ikon('centang')+'Add '+R.induk+' to the registration list</button><span class="hint">Nothing is written until you press this.</span></div><div class="tr-kpis" style="grid-template-columns:repeat(4,minmax(0,1fr))">');
+    }
+    if(D.hasil&&D.hasil.induk) h=h.replace('</div><div class="tr-kpis"','</div><div class="note ok">'+ikon('centang')+' Registration list: '+D.hasil.induk.baru+' added, '+D.hasil.induk.ubah+' updated.</div><div class="tr-kpis"');
+    return h.replace(/<\/div>$/,'')+niIndukHtml()+'</div>';
+  };
+  var lamaT=dsTerapkan;
+  dsTerapkan=function(){
+    var D=dsSt(); if(!D.analisa) return;
+    var n=D.analisa.ringkas.ubah||0, m=D.analisa.ringkas.induk||0;
+    if(n||!m) return lamaT.apply(this,arguments);
+    tanya('Add '+m+' student'+(m>1?'s':'')+' from “'+D.nama+'” to the registration list? They can then create an account by typing their NIS or NISN.',function(){
+      D.memuat='Adding '+m+' students…'; gambarView();
+      call('dataSiswaTerapkan',S.token,D.baris,D.nama).then(niSesudahTerapkan).catch(function(e){ D.memuat=''; D.galat=e.message; gambarView() });
+    },'Add to the list');
+  };
+})();
+function niSesudahTerapkan(r){
+  var D=dsSt(); D.memuat='';
+  if(!r||!r.ok){ if(r&&r.error==='SESI_HABIS'){ sesiHabis(); return } D.galat=(r&&r.error)||'The update failed.'; gambarView(); return }
+  if(r.idResmi) S.idResmi=r.idResmi; if(r.ringkasan) S.ringkasan=r.ringkasan;
+  D.analisa={hasil:r.hasil,ringkas:r.ringkas}; D.hasil={n:r.diterapkan,induk:r.induk};
+  if(r.indukRingkas) D.induk=r.indukRingkas;
+  toast((r.diterapkan?'Updated '+r.diterapkan+' student'+(r.diterapkan===1?'':'s')+'. ':'')+(r.induk?'Registration list: '+r.induk.baru+' added, '+r.induk.ubah+' updated.':''));
+  gambarView();
+}
+/* Hasil dsTerapkan asli juga membawa data induk. */
+(function(){
+  var lamaCall=call;
+  call=function(nama){
+    var p=lamaCall.apply(this,arguments);
+    if(nama==='dataSiswaTerapkan') p=p.then(function(r){ if(r&&r.ok){ var D=dsSt(); setTimeout(function(){ if(r.induk){ D.hasil=D.hasil||{n:r.diterapkan}; D.hasil.induk=r.induk } if(r.indukRingkas) D.induk=r.indukRingkas; if(S.tab==='datasiswa') gambarView() },0) } return r });
+    return p;
+  };
+})();
+function niIndukHtml(){
+  var D=dsSt(), I=D.induk;
+  if(!I){ if(!D.indukMuat){ D.indukMuat=true; call('indukDaftar',S.token).then(function(r){ if(r&&r.ok){ D.induk=r.induk; if(S.tab==='datasiswa') gambarView() } }).catch(function(){}) }
+    return '<div class="ni-induk"><h3>Registration list (NIS/NISN)</h3><div class="muted">Loading…</div></div>' }
+  var c=String(D.indukCari||'').toLowerCase(), saring=D.indukSaring||(I.belum?'belum':'semua');
+  var rows=I.daftar.filter(function(x){ return (saring==='semua'||(saring==='belum'?!x.akun:!!x.akun))&&(!c||(x.nama+' '+x.kelas+' '+x.nis+' '+x.nisn).toLowerCase().indexOf(c)>=0) });
+  var h='<div class="ni-induk"><div class="judul-baris"><div><h3>Registration list (NIS/NISN)</h3><div class="sub">Students in this list create their account by typing their NIS or NISN — the name and class come from here. Every student can also sign in with their NIS or NISN.</div></div>'+
+    (I.total?'<div class="pick"><button class="btn ghost sm" onclick="niIndukCsv()">'+ikon('unduh')+'Not registered (CSV)</button></div>':'')+'</div>';
+  if(!I.total) return h+'<div class="note">The list is empty, so students still type their own name when registering. Import the school’s student database above (with NIS/NISN for every student, including those without an account) to switch registration to NIS/NISN.</div></div>';
+  function kpi(n,l,st,cl){ return '<button type="button" class="tr-kpi '+cl+(saring===st?' on':'')+'" onclick="dsSt().indukSaring=\''+st+'\';gambarView()"><b>'+n+'</b><span>'+l+'</span></button>' }
+  h+='<div class="tr-kpis" style="grid-template-columns:repeat(3,minmax(0,1fr))">'+kpi(I.total,'In the list','semua','')+kpi(I.terdaftar,'Registered','sudah','ok')+kpi(I.belum,'Not registered yet','belum','awas')+'</div>'+
+    '<div class="filters"><input type="search" placeholder="Search name, class, NIS or NISN" value="'+esc(D.indukCari||'')+'" oninput="dsSt().indukCari=this.value;clearTimeout(dsSt().tc);dsSt().tc=setTimeout(function(){gambarView();var i=document.querySelector(\'.ni-induk input[type=search]\');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},300)"></div>'+
+    '<div class="tr-tabel-wrap"><table class="tbl tr-tabel"><thead><tr><th>Name</th><th>Class</th><th>NIS</th><th>NISN</th><th>Account</th></tr></thead><tbody>'+
+    rows.slice(0,300).map(function(x){ return '<tr><td><b>'+esc(x.nama)+'</b></td><td>'+esc(x.kelas||'—')+'</td><td class="mono">'+esc(x.nis||'—')+'</td><td class="mono">'+esc(x.nisn||'—')+'</td><td>'+(x.akun?'<span class="tag acc">Registered</span>':'<span class="tag no">Not yet</span>')+'</td></tr>' }).join('')+
+    (rows.length?'':'<tr><td colspan="5" class="muted">No student matches.</td></tr>')+'</tbody></table></div>'+(rows.length>300?'<div class="hint">Showing the first 300 of '+rows.length+'.</div>':'');
+  return h+'</div>';
+}
+function niIndukCsv(){
+  var I=dsSt().induk; if(!I) return;
+  var b=[['Name','Class','NIS','NISN']].concat(I.daftar.filter(function(x){ return !x.akun }).map(function(x){ return [x.nama,x.kelas,x.nis,x.nisn] }));
+  var t='﻿'+b.map(function(r){ return r.map(function(v){ v=String(v==null?'':v); return /[",\n;]/.test(v)||/^\d/.test(v)?'"'+v.replace(/"/g,'""')+'"':v }).join(',') }).join('\r\n');
+  unduhBlob(new Blob([t],{type:'text/csv;charset=utf-8'}),'not-registered-yet.csv');
+}
+
+
+/* =======================================================
+   82. LIHAT SANDI (ikon mata) + PERINGATAN CAPS LOCK
+   Dipasang otomatis pada SEMUA kolom sandi — masuk, daftar, ganti
+   sandi, dan kolom sandi yang muncul belakangan (MutationObserver).
+   Saat formulir dikirim, sandi disembunyikan lagi supaya peramban
+   tetap menawarkan menyimpannya.
+   ======================================================= */
+var MATA_BUKA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+var MATA_TUTUP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6A17.4 17.4 0 0 0 2 12s3.6 7 10 7a9.9 9.9 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+function mataSetel(inp,lihat){
+  var b=inp.parentNode.querySelector('.pw-mata'); if(!b) return;
+  var awal=inp.selectionStart, akhir=inp.selectionEnd, fokus=document.activeElement===inp;
+  inp.type=lihat?'text':'password';
+  b.innerHTML=lihat?MATA_TUTUP:MATA_BUKA;
+  b.setAttribute('aria-pressed',lihat?'true':'false');
+  b.setAttribute('aria-label',lihat?'Hide password':'Show password');
+  b.title=lihat?'Hide password':'Show password';
+  if(fokus){ inp.focus(); try{ inp.setSelectionRange(awal,akhir) }catch(e){} }
+}
+function mataPasang(inp){
+  if(!inp||inp.dataset.mata) return; inp.dataset.mata='1';
+  var w=document.createElement('span'); w.className='pw-bungkus';
+  inp.parentNode.insertBefore(w,inp); w.appendChild(inp);
+  var b=document.createElement('button'); b.type='button'; b.className='pw-mata'; b.tabIndex=0;
+  w.appendChild(b);
+  var caps=document.createElement('div'); caps.className='pw-caps hidden'; caps.setAttribute('role','status'); caps.textContent='Caps Lock is on';
+  w.parentNode.insertBefore(caps,w.nextSibling);
+  mataSetel(inp,false);
+  b.addEventListener('mousedown',function(e){ e.preventDefault() });   // kursor tetap di kolom sandi
+  b.addEventListener('click',function(){ mataSetel(inp,inp.type==='password') });
+  var cekCaps=function(e){ if(e.getModifierState) caps.classList.toggle('hidden',!e.getModifierState('CapsLock')) };
+  inp.addEventListener('keydown',cekCaps); inp.addEventListener('keyup',cekCaps);
+  inp.addEventListener('blur',function(){ caps.classList.add('hidden') });
+  var f=inp.form; if(f&&!f.dataset.mataKirim){ f.dataset.mataKirim='1';
+    f.addEventListener('submit',function(){ [].forEach.call(f.querySelectorAll('input[data-mata]'),function(x){ if(x.type==='text') mataSetel(x,false) }) },true) }
+}
+function mataPindai(akar){ [].forEach.call((akar||document).querySelectorAll('input[type=password]:not([data-mata])'),mataPasang) }
+(function(){
+  mataPindai(document);
+  try{
+    var t=0, ob=new MutationObserver(function(){ if(t) return; t=requestAnimationFrame(function(){ t=0; mataPindai(document) }) });
+    ob.observe(document.body,{childList:true,subtree:true});
+  }catch(e){}
+  /* Kolom sandi yang dikosongkan (keluar / ganti tab) kembali tersembunyi. */
+  var lamaTab=setAuthTab;
+  setAuthTab=function(){ [].forEach.call(document.querySelectorAll('input[data-mata]'),function(x){ if(x.type==='text') mataSetel(x,false) }); return lamaTab.apply(this,arguments) };
+})();
 
 /* @@V47-JS-SELESAI */
 
