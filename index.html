@@ -4761,7 +4761,7 @@ var KEY='deckptln_token_v1';
    Ganti bila membuat deployment baru.
    ------------------------------------------------------- */
 var LAMBANG='<div class="lambang"><i class="logo-ptln" role="img" aria-label="PTLN DECK logo"></i></div>';
-var VERSI_UI='2026.12.05-55';
+var VERSI_UI='2026.12.08-56';
 var KUNCI_ALAMAT='deckptln_apiurl_v1';
 
 /* Alamat Web App boleh ditimpa dari dalam aplikasi. Berguna bila di Apps
@@ -4815,29 +4815,40 @@ function call(name){
 }
 
 /* ---------- batas waktu ----------
-   Server dibatasi 20 dtk per proses dan 10 dtk untuk masuk (lihat
-   BATAS_UMUM_MS di Code.gs); halaman memakai angka yang sama sebagai
-   tenggat total, termasuk pengulangan. Unggah/unduh berkas mendapat
-   tambahan waktu transfer sesuai ukurannya — lamanya bergantung pada
-   jaringan pemakai, bukan pada server. */
-var BATAS_MASUK=10000, BATAS_UMUM=20000, TENGGAT_LUAR=0;
+   Server tetap bekerja ≤ 10 dtk untuk masuk dan ≤ 20 dtk per proses
+   (BATAS_MASUK_MS / BATAS_UMUM_MS di Code.gs). Tetapi tenggat di peramban
+   TIDAK boleh sama ketatnya: waktu yang dilihat peramban juga memuat
+   Apps Script yang baru "bangun" (5–25 dtk setelah sepi atau setelah
+   versi baru di-deploy) dan pengalihan ke googleusercontent. Dengan
+   tenggat 10 dtk, masuk pertama di pagi hari selalu gagal walau server
+   sebenarnya sehat (v2026.12.08-56).
+   Kini: masuk menunggu sampai 45 dtk — percobaan pertama diputus di
+   22 dtk lalu diulang sekali (yang kedua mengenai server yang sudah
+   bangun) — dan panggilan lain 45 dtk. Fungsi berat memakai
+   BATAS_KHUSUS-nya sendiri bila lebih panjang. */
+var BATAS_MASUK=45000, BATAS_UMUM=45000, TENGGAT_LUAR=0;
+var BATAS_PERCOBAAN={masukLengkap:22000,login:22000};
+var BATAS_TOTAL={ping:20000,cekKodeOrtu:30000,ajukanResetSandi:30000,bootstrap:60000};
 var API_MASUK={masukLengkap:1,login:1,register:1,ping:1,cekKodeOrtu:1,ajukanResetSandi:1};
 var API_BERKAS={kirimanKirim:1,kirimanTanggapi:1,dokumenKirim:1,templateSimpan:1,fotoSimpan:1,fotoSimpanBanyak:1,
   beritaGambar:1,beritaMediaSimpan:1,beritaMedia:1,beritaPortalGambar:1,ttdSimpan:1,ambilBerkas:1,ambilBerkasBagian:1,
   latarSimpan:1,setLogoSekolah:1,ambilReferensi:1,dokumenMini:1,fotoMini:1,kirimPesanKonsultasi:1,beritaImpor:1};
 function batasTotal(name,args){
+  if(BATAS_TOTAL[name]) return BATAS_TOTAL[name];
   if(API_MASUK[name]) return BATAS_MASUK;
+  var dasar=Math.max(BATAS_UMUM,(typeof BATAS_KHUSUS!=='undefined'&&BATAS_KHUSUS[name])||0);
   if(API_BERKAS[name]){
     var n=0; try{ n=JSON.stringify(args||[]).length }catch(e){}
     /* ±60 KB/dtk untuk unggahan (jaringan sekolah terlambat), +20 dtk untuk unduhan. */
-    return BATAS_UMUM+20000+Math.min(120000,Math.round(n/60));
+    return dasar+20000+Math.min(120000,Math.round(n/60));
   }
-  return BATAS_UMUM;
+  return dasar;
 }
 function pesanLewatWaktu(name){
-  if(API_MASUK[name]) return 'The server did not answer within 10 seconds. Please try again — the second attempt is usually faster.';
+  var dtk=Math.round(batasTotal(name,[])/1000);
+  if(API_MASUK[name]) return 'The school server took longer than '+dtk+' seconds to wake up. Please press Sign in again — the next attempt is usually much faster.';
   if(API_BERKAS[name]) return 'The file transfer took too long. Check your connection and try again.';
-  return 'The server did not answer within 20 seconds. Please try again in a moment — if you were saving something, refresh first: it may already be saved.';
+  return 'The server did not answer within '+dtk+' seconds. Please try again in a moment — if you were saving something, refresh first: it may already be saved.';
 }
 
 /* Batas waktu sekali panggil. Lewat dari ini dianggap gagal, supaya
@@ -4867,8 +4878,11 @@ function panggilJaringan(name,args,percobaan,tenggat){
   var API_URL=alamatApi();
   if(!tenggat) tenggat=Date.now()+batasTotal(name,args);
   var pemutus=(typeof AbortController!=='undefined')?new AbortController():null;
-  /* Satu percobaan tidak pernah melewati tenggat total panggilan. */
-  var jam=setTimeout(function(){ if(pemutus) pemutus.abort() },Math.max(1000,tenggat-Date.now()));
+  /* Satu percobaan tidak pernah melewati tenggat total panggilan. Masuk:
+     percobaan pertama diputus lebih awal lalu diulang sekali. */
+  var batasIni=tenggat-Date.now();
+  if(!percobaan&&BATAS_PERCOBAAN[name]) batasIni=Math.min(batasIni,BATAS_PERCOBAAN[name]);
+  var jam=setTimeout(function(){ if(pemutus) pemutus.abort() },Math.max(1000,batasIni));
   var alamat=API_URL+(API_URL.indexOf('?')<0?'?':'&')+'t='+Date.now()+'_'+Math.random().toString(36).slice(2,8);
   return fetch(alamat,{
     method:'POST', redirect:'follow', cache:'no-store',
@@ -20538,7 +20552,7 @@ function portalContoh(jenis){
    berganti dan pemakai tidak dibiarkan menebak. Saat halaman masuk
    dibuka, server dibangunkan lebih dulu dengan panggilan ringan.
    ======================================================= */
-var PESAN_TUNGGU=[[0,'Checking your account…'],[2500,'Loading your deck…'],[7000,'Waking up the school server — almost there…'],[16000,'Still working — the server is busy. Please keep this page open.'],[35000,'This is taking unusually long. You can wait, or press Sign in again.']];
+var PESAN_TUNGGU=[[0,'Checking your account…'],[2500,'Loading your deck…'],[7000,'Waking up the school server — almost there…'],[15000,'Still waking up — please keep this page open.'],[22000,'Trying again — the second attempt is usually faster…'],[34000,'Almost there — the server is very busy right now.']];
 function tahapTunggu(el,cb){
   var mulai=Date.now(), i=0;
   function langkah(){
@@ -20549,11 +20563,14 @@ function tahapTunggu(el,cb){
   var jam=setInterval(langkah,500);
   return function(){ clearInterval(jam) };
 }
+/* Dibangunkan saat halaman masuk dibuka dan lagi saat kolom email/sandi
+   disentuh bila sudah > 4 menit — Apps Script kembali "tidur" bila sepi. */
 function bangunkanServer(){
-  if(bangunkanServer._ok) return;
-  bangunkanServer._ok=true;
-  call('ping').catch(function(){ bangunkanServer._ok=false });
+  if(bangunkanServer._t&&Date.now()-bangunkanServer._t<240000) return;
+  bangunkanServer._t=Date.now();
+  call('ping').catch(function(){ bangunkanServer._t=0 });
 }
+try{ document.addEventListener('focusin',function(e){ var id=e.target&&e.target.id; if(id==='inEmail'||id==='inPass'||id==='upEmail'||id==='upNama') bangunkanServer() }) }catch(eF){}
 function doLogin(ev){
   ev.preventDefault();
   var b=q('btnIn'), form=q('formIn');
@@ -23848,7 +23865,7 @@ function pesanSibukKlien(t){ return /^SIBUK$|lock timeout|another process was ho
   var JEDA=[1500,3000,5000,8000,12000];
   call=function(nama){
     var args=arguments, ke=0;
-    /* Semua pengulangan "server sibuk" berbagi satu tenggat (20 dtk, masuk 10 dtk). */
+    /* Semua pengulangan "server sibuk" berbagi satu tenggat panggilan itu. */
     var tenggat=Date.now()+batasTotal(nama,[].slice.call(args,1));
     function coba(){
       TENGGAT_LUAR=tenggat;
