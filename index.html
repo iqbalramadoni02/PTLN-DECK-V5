@@ -4488,6 +4488,9 @@ label.al-cek input{width:auto!important;flex:none;margin:0}label.al-cek{display:
 .pw-mata[aria-pressed=true]{color:#2f8f5b}
 .pw-caps{margin-top:5px;font-size:12px;font-weight:700;color:#a5520c}.pw-caps::before{content:"⇪ "}
 input.pw-teks::-ms-reveal{display:none}input[type=password]::-ms-reveal{display:none}
+.vb-kepala{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.vb-kepala h3{margin:0}.vb-tombol{margin-left:auto}
+.sp-resmi .sp-no{background:#a5520c}.sp-resmi tr.sp-st-tidak td{background:#fff1e6}
+.vs-prog{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:12.5px}.vs-prog .vs-p{flex:1}
 </style>
 </head>
 <body>
@@ -4773,7 +4776,7 @@ var KEY='deckptln_token_v1';
    Ganti bila membuat deployment baru.
    ------------------------------------------------------- */
 var LAMBANG='<div class="lambang"><i class="logo-ptln" role="img" aria-label="PTLN DECK logo"></i></div>';
-var VERSI_UI='2026.12.08-58';
+var VERSI_UI='2026.12.17-60';
 var KUNCI_ALAMAT='deckptln_apiurl_v1';
 
 /* Alamat Web App boleh ditimpa dari dalam aplikasi. Berguna bila di Apps
@@ -11352,7 +11355,7 @@ function cetakPdf(namaBerkas,judul,metaBaris,isi,kepala){
     '. Use your browser\'s "Save as PDF" option in the print dialog.</div></body></html>');
   w.document.close();
   w.focus();
-  setTimeout(function(){ try{ w.print() }catch(e){} },650);
+  cetakSetelahGambar(w);
 }
 
 /* =======================================================
@@ -11570,7 +11573,7 @@ function cetakSapp(namaBerkas,isi){
     gayaSapp()+'</head><body>'+isi+'</body></html>');
   w.document.close();
   w.focus();
-  setTimeout(function(){ try{ w.print() }catch(e){} },700);
+  cetakSetelahGambar(w);
 }
 
 /** Radar dengan skala bebas (IELTS 0–9, nilai 0–100) dan angka di tiap titik. */
@@ -11636,7 +11639,7 @@ function susunLaporanProgres(d){
       '<tr><td>Tahun Ajaran</td><td>:</td><td>'+esc(d.tahunAjaran||'')+'</td></tr>'+
       '<tr><td>Target Berangkat</td><td>:</td><td>'+esc(s.tahunBerangkat?'Intake '+s.tahunBerangkat:'Belum diisi')+'</td></tr>'+
     '</table></div>'+
-    '<div class="pasfoto">'+(/^data:image\/(jpeg|png|webp);base64,/.test(d.fotoSiswa||'')?'<img src="'+d.fotoSiswa+'" alt="Foto '+esc(s.nama||'')+'">':'<span>Pas foto<br>3 × 4</span>')+'</div></div>';
+    '<div class="pasfoto">'+(/^data:image\/(jpe?g|png|webp|gif);base64,/.test(d.fotoSiswa||'')?'<img src="'+d.fotoSiswa+'" alt="Foto '+esc(s.nama||'')+'">':'<span>Pas foto<br>3 × 4</span>')+'</div></div>';
 
   var sk=d.kesiapan||{}, rp=d.rapor||{};
   h+='<div class="kartu">'+
@@ -27555,7 +27558,7 @@ function spCetak(ids){
     M.tutup();
     if(gagal.length) toast(gagal.length+' report'+(gagal.length>1?'s':'')+' skipped: '+gagal.slice(0,3).map(function(g){ return g.error }).join('; '),true);
     else toast(hasil.length+' SAPP report'+(hasil.length>1?'s':'')+' ready — choose “Save as PDF” or your printer.');
-    setTimeout(function(){ try{ w.focus(); w.print() }catch(e){} },800);
+    cetakSetelahGambar(w,300);
   }).catch(function(e){
     M.tutup(); try{ w.close() }catch(x){}
     if(e&&e.message==='SESI_HABIS') return;
@@ -27770,7 +27773,7 @@ function spRekapHtml(o){
 function spRekapCetak(o){
   var w=spJendela('Rekap SAPP'); if(!w) return;
   w.document.open(); w.document.write(spRekapHtml(o)); w.document.close();
-  setTimeout(function(){ try{ w.focus(); w.print() }catch(e){} },600);
+  cetakSetelahGambar(w);
 }
 function spRekapExcel(o){
   return muatLib('xlsx',function(){ return !!window.XLSX }).then(function(){
@@ -27853,7 +27856,7 @@ function spIePakaiLembar(n){
   I.mentah=a.rows.slice(a.i+1).map(function(r,j){ return {no:a.i+j+2,r:r} });
   gambarView();
 }
-function spIeSel(v){ if(v instanceof Date) return v.getFullYear()+'-'+String(v.getMonth()+1).padStart(2,'0')+'-'+String(v.getDate()).padStart(2,'0'); return v==null?'':v }
+function spIeSel(v){ if(v instanceof Date){ if(v.getHours()>=12) v=new Date(v.getFullYear(),v.getMonth(),v.getDate()+1); return v.getFullYear()+'-'+String(v.getMonth()+1).padStart(2,'0')+'-'+String(v.getDate()).padStart(2,'0') } return v==null?'':v }
 function spIeBaris(){
   var I=spIeSt(), p=I.peta;
   return I.mentah.map(function(m){
@@ -27891,7 +27894,7 @@ function spIeTerapkan(btn){
   var I=spIeSt(), h=I.hasil; if(!h) return;
   var n=h.hitung.baru+h.hitung.ganti;
   if(!n){ toast(h.hitung.sama?'Every result is already in the students’ decks.':'No row is ready to import.',true); return }
-  tanya('Put '+n+' IELTS result'+(n>1?'s':'')+' from “'+I.label+'” into the students’ decks'+(I.kabari?' and notify them':'')+'? '+(h.hitung.ganti?h.hitung.ganti+' existing row'+(h.hitung.ganti>1?'s':'')+' with the same test name and date will be replaced. ':'')+'You can undo this import afterwards.',function(){
+  tanya('Put '+n+' IELTS result'+(n>1?'s':'')+' from '+(String(I.label).trim()?'“'+I.label+'”':'the recap file')+' into the students’ decks'+(I.kabari?' and notify them':'')+'? '+(h.hitung.ganti?h.hitung.ganti+' existing row'+(h.hitung.ganti>1?'s':'')+' with the same test name and date will be replaced. ':'')+'You can undo this import afterwards.',function(){
     if(btn){ btn.disabled=true; btn.textContent='Importing…' }
     I.sibuk=true;
     call('ieltsImporTerapkan',S.token,spIeData()).then(function(r){
@@ -30253,6 +30256,665 @@ function mataPindai(akar){ [].forEach.call((akar||document).querySelectorAll('in
   var lamaTab=setAuthTab;
   setAuthTab=function(){ [].forEach.call(document.querySelectorAll('input[data-mata]'),function(x){ if(x.type==='text') mataSetel(x,false) }); return lamaTab.apply(this,arguments) };
 })();
+
+
+
+/* =======================================================
+   83. SAPP HEMAT KERTAS · PORTOFOLIO · REKAP IELTS · VERIFIKASI
+   · Rekap IELTS mock: satu file boleh berisi banyak tes (kolom Nama
+     Tes & Tanggal Tes). "Download recap to update" mengekspor semua
+     nilai sekolah → diedit → diunggah lagi = nilai di deck & SAPP
+     ikut diperbarui. Template Excel rapi (petunjuk + pilihan band).
+   · Hapus nilai IELTS resmi siswa yang belum tes resmi (per siswa di
+     Gerbang C, atau banyak sekaligus di SAPP).
+   · SAPP: bagian & halaman kosong tidak dicetak; halaman rincian
+     menyambung (tanpa ganti kertas); halaman "Bahan yang sudah
+     disiapkan" & Portofolio (CV/esai Final dicetak utuh).
+   · Verifikasi: "Verify all filled rows" di Gerbang A, dan
+     Validate all untuk banyak siswa dari SAPP.
+   ======================================================= */
+
+/* ---------- impor IELTS: kolom Nama Tes & Tanggal Tes ---------- */
+(function(){
+  var i=-1; SP_IE_BIDANG.forEach(function(b,j){ if(b[0]==='label') i=j }); if(i>=0) SP_IE_BIDANG.splice(i,1);
+  var iTgl=-1; SP_IE_BIDANG.forEach(function(b,j){ if(b[0]==='tgl') iTgl=j });
+  /* Nama tes dikenali SEBELUM kolom nama siswa ("Nama Tes" mengandung "nama"). */
+  SP_IE_BIDANG.splice(Math.max(0,iTgl+1),0,['label',/^(nama tes|nama test|nama ujian|test name|test|tes|mock test|mock|try ?out|label|sesi|session|jenis tes)$/]);
+  SP_IE_BIDANG.forEach(function(b){ if(b[0]==='tgl') b[1]=/(tanggal|date|tgl)/ });
+})();
+var SP_IE_PERBARIS='(nama tes dari file)';
+function spIeAdaKolom(k){ var p=spIeSt().peta; return p&&p[k]!==undefined }
+(function(){
+  var lamaPeriksa=spIePeriksa;
+  spIePeriksa=function(btn){
+    var I=spIeSt();
+    /* File rekap berisi kolom nama tes & tanggal → isian di langkah 1 hanya cadangan untuk sel kosong. */
+    if(spIeAdaKolom('label')&&spIeAdaKolom('tgl')){
+      var simpanL=I.label, simpanT=I.tgl;
+      if(!String(I.label).trim()) I.label=SP_IE_PERBARIS;
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(I.tgl)) I.tgl=hariIniStr();
+      var r=lamaPeriksa.apply(this,arguments); I.label=simpanL; I.tgl=simpanT; return r;
+    }
+    return lamaPeriksa.apply(this,arguments);
+  };
+  var lamaData=spIeData;
+  spIeData=function(){
+    var d=lamaData.apply(this,arguments); d.label=String(d.label||'').trim(); if(d.label===SP_IE_PERBARIS) d.label='';
+    /* Tanggal dari Excel kadang terbaca sebagai nomor seri (mis. 46296) → YYYY-MM-DD. */
+    (d.baris||[]).forEach(function(b){ var n=typeof b.tgl==='number'?b.tgl:(/^\d{5}(\.\d+)?$/.test(String(b.tgl||''))?Number(b.tgl):NaN);
+      if(n>20000&&n<80000){ var t=new Date(Date.UTC(1899,11,30)+Math.round(n)*864e5); b.tgl=t.toISOString().slice(0,10) } });
+    return d;
+  };
+  var lamaView=viewSpIelts;
+  viewSpIelts=function(){
+    var h=lamaView.apply(this,arguments), I=spIeSt();
+    /* Pemetaan kolom: tambah Nama tes & Tanggal tes. */
+    if(I.buku&&I.judul.length){
+      var opsi=function(k){ return '<select onchange="spIeSetPeta(\''+k+'\',this.value)"><option value="">—</option>'+I.judul.map(function(j,i){ return '<option value="'+i+'"'+(I.peta[k]===i?' selected':'')+'>'+esc(j||('Column '+(i+1)))+'</option>' }).join('')+'</select>' };
+      h=h.replace('<div class="sp-peta">','<div class="sp-peta"><label>Test name'+opsi('label')+'</label><label>Test date'+opsi('tgl')+'</label>');
+      if(spIeAdaKolom('label')&&spIeAdaKolom('tgl')) h=h.replace('<div class="sp-peta">','<div class="note ok" style="margin:8px 0">'+ikon('centang')+' This file has its own <b>test name</b> and <b>test date</b> columns, so it can hold several mock tests at once. The name and date in step 1 are only used for rows where those cells are empty.</div><div class="sp-peta">');
+    }
+    h=h.replace('<button class="btn ghost sm" onclick="spIeTemplat()">','<button class="btn ghost sm" onclick="spIeRekapUnduh()" title="Every school mock-test score already in the decks, in the import format: edit it and upload it again to update the decks and SAPP">'+ikon('unduh')+'Download recap to update</button><button class="btn ghost sm" onclick="spIeTemplat()">');
+    h=h.replace('<p class="hint">The test name and date identify the sitting','<p class="hint">To <b>update a recap</b>: download it, correct or add scores (one row per student per test), and upload it again — changed scores replace the old ones in the deck and in SAPP; unchanged rows are skipped. The test name and date identify the sitting');
+    return h.replace(/<\/div>$/,'')+spIeResmiHtml()+'</div>';
+  };
+})();
+/* Template Excel rapi: kolom tes, petunjuk, pilihan band, contoh. */
+function spIeKolomTemplat(){ return [['No',5],['NIS',11],['NISN',13],['Nama',32],['Kelas',9],['Email',26],['Nama Tes',24],['Tanggal Tes',13],['Listening',11],['Reading',11],['Writing',10],['Speaking',10],['Overall',10]] }
+function spIeTulisXlsx(baris,namaBerkas,judul){
+  return muatLib('exceljs',function(){ return !!window.ExcelJS }).then(function(){
+    var wb=new ExcelJS.Workbook(); wb.creator='DECK PTLN'; wb.created=new Date();
+    var ws=wb.addWorksheet('IELTS mock',{views:[{state:'frozen',ySplit:3,showGridLines:false}]}), K=spIeKolomTemplat(), n=K.length;
+    ws.columns=K.map(function(k){ return {width:k[1]} });
+    ws.mergeCells(1,1,1,n); var t=ws.getCell(1,1); t.value=judul; t.font={bold:true,size:14,color:{argb:'FF10302A'}};
+    ws.mergeCells(2,1,2,n); var s2=ws.getCell(2,1); s2.value='Satu baris = satu siswa untuk satu tes. Band 0–9 (kelipatan 0,5); Listening & Reading boleh jumlah benar /40. Overall boleh dikosongkan — dihitung otomatis. Jangan ubah nama kolom.'; s2.font={italic:true,size:9,color:{argb:'FF5D6B66'}};
+    var hr=ws.getRow(3); K.forEach(function(k,i){ var c=hr.getCell(i+1); c.value=k[0]; c.font={bold:true,color:{argb:'FFFFFFFF'}}; c.fill={type:'pattern',pattern:'solid',fgColor:{argb:i>=8?'FF1F4FA3':(i>=6?'FFB7791F':'FF10302A')}}; c.alignment={horizontal:'center',vertical:'middle',wrapText:true}; c.border={bottom:{style:'medium',color:{argb:'FFE8A13C'}}} });
+    hr.height=24;
+    var bandList='"'+['9','8.5','8','7.5','7','6.5','6','5.5','5','4.5','4','3.5','3','2.5','2','1.5','1','0.5','0'].join(',')+'"';
+    var akhir=Math.max(baris.length,1)+3+60;
+    baris.forEach(function(b,j){ var r=ws.getRow(4+j); b.forEach(function(v,i){ r.getCell(i+1).value=v===''?null:v }) });
+    for(var r=4;r<=akhir;r++){
+      var row=ws.getRow(r);
+      for(var c=1;c<=n;c++){ var cl=row.getCell(c); cl.border={bottom:{style:'thin',color:{argb:'FFDCE3DD'}}}; if((r-4)%2) cl.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFF6F8F5'}}; if(c===2||c===3) cl.numFmt='@'; if(c>=9) cl.alignment={horizontal:'center'} }
+      row.getCell(8).numFmt='yyyy-mm-dd';
+      [11,12,13].forEach(function(c){ row.getCell(c).dataValidation={type:'list',allowBlank:true,formulae:[bandList],showErrorMessage:true,errorTitle:'Band IELTS',error:'Isi band 0–9 dengan kelipatan 0,5.'} });
+      [9,10].forEach(function(c){ row.getCell(c).dataValidation={type:'decimal',operator:'between',allowBlank:true,formulae:[0,40],showErrorMessage:true,errorTitle:'Listening / Reading',error:'Isi band 0–9 atau jumlah benar 0–40.'} });
+      row.getCell(8).dataValidation={type:'date',operator:'greaterThan',allowBlank:true,formulae:[new Date(2020,0,1)],showErrorMessage:true,error:'Isi tanggal tes (mis. 2026-12-15).'};
+    }
+    ws.autoFilter={from:{row:3,column:1},to:{row:3,column:n}};
+    var p=wb.addWorksheet('Petunjuk',{views:[{showGridLines:false}]}); p.columns=[{width:4},{width:110}];
+    [['','Cara mengisi template impor IELTS Mock Test — DECK PTLN'],['1','Satu baris = satu siswa untuk satu tes. Rekap berisi beberapa tes (Mock 1, Mock 2, …)? Tulis setiap tes di baris sendiri dengan Nama Tes dan Tanggal Tes masing-masing.'],
+     ['2','Siswa dicocokkan lewat NISN, NIS, atau Email lebih dulu; bila kosong, lewat Nama + Kelas. Jangan mengubah ejaan nama dari aplikasi.'],
+     ['3','Listening & Reading: band 0–9, atau jumlah jawaban benar 0–40 (dikonversi otomatis ke band resmi). Writing & Speaking: band 0–9 kelipatan 0,5.'],
+     ['4','Overall boleh dikosongkan — dihitung dengan pembulatan resmi IELTS. Bila diisi, nilai di file yang dipakai.'],
+     ['5','Nama Tes + Tanggal Tes adalah kunci satu tes. Mengunggah ulang tes yang sama MEMPERBARUI nilainya (tidak menambah baris ganda). Baris yang tidak berubah dilewati.'],
+     ['6','Untuk memperbarui rekap: SAPP → Import IELTS mock test → "Download recap to update", perbaiki/ tambah nilai, lalu unggah kembali. Nilai baru langsung tampil di deck siswa (Gerbang C) dan di laporan SAPP.'],
+     ['7','Setiap impor bisa dibatalkan (Undo) dari daftar "Recent imports".']].forEach(function(x,i){ var r=p.getRow(i+1); r.getCell(1).value=x[0]; r.getCell(2).value=x[1]; r.getCell(2).alignment={wrapText:true,vertical:'top'}; r.getCell(1).alignment={vertical:'top'}; if(!i){ r.getCell(2).font={bold:true,size:13,color:{argb:'FF10302A'}} } else { r.getCell(1).font={bold:true,color:{argb:'FFB7791F'}}; r.height=32 } });
+    return wb.xlsx.writeBuffer();
+  }).then(function(buf){ unduhBlob(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),namaBerkas) });
+}
+/* Tanggal untuk sel Excel: tengah malam UTC supaya nomor serinya bulat (tidak bergeser sehari). */
+function spIeTglSel(t){ var m=String(t).split('-'); return new Date(Date.UTC(+m[0],+m[1]-1,+m[2])) }
+spIeTemplat=function(){
+  var P=spSt(), I=spIeSt(), idr=S.idResmi||{};
+  var daftar=((P.data&&P.data.siswa)||[]).filter(function(x){ return !P.kelas||x.kelas===P.kelas });
+  var tgl=/^\d{4}-\d{2}-\d{2}$/.test(I.tgl)?I.tgl:'', lb=String(I.label||'').trim();
+  var baris=daftar.map(function(x,i){ var r=idr[x.id]||{}; return [i+1,r.nis||'',r.nisn||'',x.nama,x.kelas,'',lb,tgl?spIeTglSel(tgl):'','','','','',''] });
+  spIeTulisXlsx(baris,slug('template-impor-ielts-mock '+(P.kelas||'semua-kelas'))+'.xlsx','Template Impor IELTS Mock Test'+(P.kelas?' · '+P.kelas:'')).then(function(){ toast('Template downloaded — '+baris.length+' student'+(baris.length===1?'':'s')+' listed.') }).catch(function(e){ toast(e.message,true) });
+};
+/** Semua nilai mock sekolah yang sudah ada, dalam format impor → edit → unggah ulang. */
+function spIeRekapUnduh(){
+  var P=spSt(); if(!P.data){ toast('Still loading the students — try again in a moment.',true); spMuat(); return }
+  var idr=S.idResmi||{}, baris=[], n=0;
+  P.data.siswa.filter(function(x){ return !P.kelas||x.kelas===P.kelas }).forEach(function(x){
+    var r=idr[x.id]||{};
+    (x.ielts||[]).filter(function(y){ return y.sekolah }).forEach(function(y){
+      n++; baris.push([n,r.nis||'',r.nisn||'',x.nama,x.kelas,'',y.label||'',/^\d{4}-\d{2}-\d{2}$/.test(y.tgl)?spIeTglSel(y.tgl):(y.tgl||''),
+        y.l===''?'':Number(y.l),y.r===''?'':Number(y.r),y.w===''?'':Number(y.w),y.s===''?'':Number(y.s),y.o===''?'':Number(y.o)].map(function(v){ return typeof v==='number'&&isNaN(v)?'':v }));
+    });
+  });
+  if(!baris.length){ toast('No school mock-test score yet'+(P.kelas?' in '+P.kelas:'')+'. Use the template to make the first one.',true); return }
+  spIeTulisXlsx(baris,slug('rekap-ielts-mock '+(P.kelas||'semua-kelas')+' '+new Date().toISOString().slice(0,10))+'.xlsx','Rekap IELTS Mock Test'+(P.kelas?' · '+P.kelas:'')+' — edit lalu unggah ulang').then(function(){ toast('Recap downloaded — '+baris.length+' score row'+(baris.length===1?'':'s')+'. Edit it and upload it here again.') }).catch(function(e){ toast(e.message,true) });
+}
+
+/* ---------- nilai IELTS resmi yang diisi siswa ---------- */
+function spIeResmiDaftar(){
+  var P=spSt(); if(!P.data) return [];
+  return P.data.siswa.filter(function(x){ return !P.kelas||x.kelas===P.kelas }).map(function(x){
+    var t=(x.tes||[]).filter(function(y){ return /ielts/i.test(y.jenis)&&(y.skor||y.tgl) });
+    return t.length?{id:x.id,nama:x.nama,kelas:x.kelas,tes:t}:null;
+  }).filter(Boolean);
+}
+function spIeResmiHtml(){
+  var P=spSt(); if(!P.data) return '';
+  var d=spIeResmiDaftar(), R=P.resmiPilih=P.resmiPilih||{}, n=d.filter(function(x){ return R[x.id] }).length;
+  var h='<div class="sp-langkah sp-resmi"><div class="sp-no">!</div><div class="sp-isi"><h3>Official IELTS scores entered by students'+(P.kelas?' · '+esc(P.kelas):'')+'</h3>'+
+    '<p class="hint">Students fill these in themselves (Gate C · Standardised tests). Tick the students who have <b>not taken the official IELTS yet</b> and remove the score — the row goes back to “Not started”, the student is notified, and SAPP stops showing it. School mock-test results are not touched.</p>';
+  if(!d.length) return h+'<div class="muted" style="padding:6px 0">No student'+(P.kelas?' in '+esc(P.kelas):'')+' has an official IELTS score in their deck.</div></div></div>';
+  h+='<div class="sp-ie-tabel"><table class="tbl"><thead><tr><th style="width:34px"><input type="checkbox" aria-label="Select all" onchange="spIeResmiSemua(this.checked)"'+(n&&n===d.length?' checked':'')+'></th><th>Student</th><th>Test</th><th>Score</th><th>Test date</th><th>Valid until</th></tr></thead><tbody>'+
+    d.map(function(x){ return x.tes.map(function(t,i){ return '<tr'+(R[x.id]?' class="sp-st-tidak"':'')+'>'+(i?'<td></td><td></td>':'<td><input type="checkbox"'+(R[x.id]?' checked':'')+' onchange="spIeResmiPilih(\''+esc(x.id)+'\',this.checked)" aria-label="Select '+esc(x.nama)+'"></td><td><b>'+esc(x.nama)+'</b><span class="muted"> '+esc(x.kelas||'')+'</span></td>')+
+      '<td>'+esc(t.jenis)+'</td><td class="mono"><b>'+esc(t.skor||'—')+'</b></td><td class="mono">'+esc(t.tgl||'—')+'</td><td class="mono">'+esc(t.valid||'—')+'</td></tr>' }).join('') }).join('')+'</tbody></table></div>'+
+    '<div class="pick"><button class="btn danger sm" '+(n?'':'disabled ')+'onclick="spIeResmiHapus()">'+ikon('hapus')+'Remove official IELTS score'+(n?' ('+n+')':'')+'</button></div></div></div>';
+  return h;
+}
+function spIeResmiPilih(id,v){ var R=spSt().resmiPilih=spSt().resmiPilih||{}; if(v) R[id]=1; else delete R[id]; gambarView() }
+function spIeResmiSemua(v){ var R=spSt().resmiPilih={}; if(v) spIeResmiDaftar().forEach(function(x){ R[x.id]=1 }); gambarView() }
+function spIeResmiHapus(ids,lanjut){
+  var P=spSt(); ids=ids||Object.keys(P.resmiPilih||{});
+  if(!ids.length){ toast('Tick at least one student.',true); return }
+  tanya('Remove the official IELTS score of '+ids.length+' student'+(ids.length>1?'s':'')+'? Use this only for students who have not taken the official IELTS yet. The test row goes back to “Not started” and the student is notified; school mock-test results stay.',function(){
+    call('ieltsResmiHapus',S.token,ids).then(function(r){
+      if(!r||!r.ok){ if(r&&r.error==='SESI_HABIS'){ sesiHabis(); return } toast(r&&r.sibuk?'Many people are saving right now. Try again in a moment.':((r&&r.error)||'Could not remove the scores.'),true); return }
+      P.resmiPilih={}; P.data=null; spMuat(true);
+      toast(r.dihapus?'Official IELTS score removed for '+r.dihapus+' student'+(r.dihapus===1?'':'s')+'.':'Nothing to remove — those students had no official IELTS score.');
+      if(lanjut) lanjut(r); gambarView();
+    }).catch(tangani);
+  },'Remove score',true);
+}
+
+/* ---------- Gerbang A & C di deck siswa (mentor) ---------- */
+function vbIsi(r){ return r&&sv(r.detail) }
+function vbVerifSemua(tk){
+  var deck=targetDeck(); if(!deck) return;
+  var rows=(deck[tk]||[]).filter(function(r){ return vbIsi(r)&&r.st!=='Verified' });
+  if(!rows.length){ toast('Every filled row is already Verified.'); return }
+  rows.forEach(function(r){ r.st='Verified' });
+  if(bimbing()&&S.detail){ S.detailDirty=true; gambarView(); toast(rows.length+' row'+(rows.length===1?'':'s')+' marked Verified — press Save corrections to keep them.') }
+}
+function vbHapusResmi(){
+  if(!S.detail) return;
+  var deck=S.detail.deck, rows=(deck.tes||[]).filter(function(r){ return /ielts/i.test(sv(r.jenis))&&(sv(r.skor)||sv(r.tgl)) });
+  if(!rows.length){ toast('There is no official IELTS score to remove.'); return }
+  if(S.detailDirty){ toast('Save your corrections first, then remove the score.',true); return }
+  spIeResmiHapus([S.detail.siswa.id],function(){ bukaSiswa(S.detail.siswa.id) });
+}
+(function(){
+  var lama=viewSeksi;
+  viewSeksi=function(s,deck,ro){
+    var h=lama.apply(this,arguments);
+    if(!(bimbing()&&S.detail&&!ro)) return h;
+    (s.tables||[]).forEach(function(t){
+      var m='<h3>'+esc(t.label)+'</h3>', tombol='';
+      if(t.skor==='validasiDetail'){
+        var belum=(deck[t.k]||[]).filter(function(r){ return vbIsi(r)&&r.st!=='Verified' }).length;
+        tombol=belum?'<button class="btn gold sm vb-tombol" onclick="vbVerifSemua(\''+t.k+'\')">'+ikon('centang')+'Verify all filled rows ('+belum+')</button>':'';
+      }
+      if(t.k==='tes'&&(deck.tes||[]).some(function(r){ return /ielts/i.test(sv(r.jenis))&&(sv(r.skor)||sv(r.tgl)) }))
+        tombol='<button class="btn danger sm vb-tombol" onclick="vbHapusResmi()" title="Use when the student has not taken the official IELTS yet">'+ikon('hapus')+'Remove official IELTS score</button>';
+      if(tombol&&h.indexOf(m)>=0) h=h.replace(m,'<div class="vb-kepala">'+m+tombol+'</div>');
+    });
+    return h;
+  };
+})();
+/* Validate all: juga menandai baris profil & portofolio yang terisi. */
+(function(){
+  var lama=vsDialog;
+  vsDialog=function(){
+    var r=lama.apply(this,arguments), M=document.querySelector('.tr-modal [data-kunci]');
+    if(!M||!S.detail) return r;
+    var deck=S.detail.deck, n=['profil','porto'].reduce(function(a,k){ return a+(deck[k]||[]).filter(function(x){ return vbIsi(x)&&x.st!=='Verified' }).length },0);
+    var lb=M.closest('label');
+    lb.insertAdjacentHTML('afterend','<label class="al-cek" style="margin-top:6px"><input type="checkbox" data-verifbaris'+(n?' checked':' disabled')+'> <span>Also mark every filled row of the student profile &amp; portfolio <b>Verified</b> <span class="muted">('+(n?n+' row'+(n===1?'':'s'):'already done')+')</span></span></label>');
+    return r;
+  };
+  var lamaCall=call;
+  call=function(nama){
+    if(nama==='validasiSemua'&&arguments[4]&&typeof arguments[4]==='object'&&arguments[4].verifBaris===undefined){
+      var c=document.querySelector('.tr-modal [data-verifbaris]'); arguments[4].verifBaris=c?c.checked:false;
+    }
+    return lamaCall.apply(this,arguments);
+  };
+})();
+
+/* ---------- Validate all untuk banyak siswa sekaligus (SAPP) ---------- */
+(function(){
+  var lama=spAlatHtml;
+  spAlatHtml=function(){
+    var h=lama.apply(this,arguments), n=spDipilih().length;
+    if(!S.user||S.user.role!=='guru') return h;
+    return h.replace('<button class="btn sea sm" onclick="spRekapDialog()">','<button class="btn gold sm sp-valid" '+(n?'':'disabled ')+'onclick="spValidasiBanyak()" title="Stamp every gate Validated, lock graded semesters and verify filled profile rows — for every selected student">'+ikon('centang')+'Validate all data'+(n>1?' ('+n+')':'')+'</button><button class="btn sea sm" onclick="spRekapDialog()">');
+  };
+})();
+function spValidasiBanyak(){
+  var ids=spDipilih(), P=spSt(); if(!ids.length) return;
+  var nama={}; (P.data.siswa||[]).forEach(function(x){ nama[x.id]=x.nama });
+  var isi='<p style="margin-top:0">Validate <b>all data</b> of <b>'+ids.length+'</b> selected student'+(ids.length>1?'s':'')+' — use this only after you have checked them. For each student:</p>'+
+    '<ul class="ak-hapus-l"><li>every gate (A–F + Transcript) is stamped <b>Validated</b> and they get one email;</li><li>every semester that has grades is verified &amp; locked;</li><li>every filled row of the profile &amp; portfolio is marked <b>Verified</b>.</li></ul>'+
+    '<label class="bidang"><span>Note to the students (optional)</span><textarea data-cat rows="2" placeholder="e.g. All data checked with the original documents."></textarea></label><div data-prog class="vs-prog hidden"><div class="vs-p"><i style="width:0"></i></div><span>0 / '+ids.length+'</span></div>';
+  var M=trModal('Validate all data — '+ids.length+' student'+(ids.length>1?'s':''),isi,'<button class="btn ghost sm" data-batal>Cancel</button><button class="btn gold sm" data-ok>'+ikon('centang')+'Validate '+ids.length+'</button>','tr-sedang');
+  M.q('[data-batal]').onclick=M.tutup;
+  M.q('[data-ok]').onclick=function(){
+    var b=this, cat=M.q('[data-cat]').value, ok=0, gagal=[], i=0, pr=M.q('[data-prog]');
+    b.disabled=true; M.q('[data-batal]').disabled=true; pr.classList.remove('hidden');
+    function langkah(){
+      if(i>=ids.length){
+        M.tutup(); P.data=null; spMuat(true); gambarView();
+        toast(ok+' student'+(ok===1?'':'s')+' validated'+(gagal.length?' · '+gagal.length+' failed: '+gagal.join(', '):'')+'.',!!gagal.length); return;
+      }
+      var id=ids[i];
+      call('validasiSemua',S.token,id,cat,{kunciNilai:true,verifBaris:true}).then(function(r){ if(r&&r.ok) ok++; else gagal.push((nama[id]||id)+(r&&r.error?' ('+r.error+')':'')) })
+        .catch(function(e){ gagal.push((nama[id]||id)+' ('+e.message+')') })
+        .then(function(){ i++; pr.querySelector('i').style.width=Math.round(i/ids.length*100)+'%'; pr.querySelector('span').textContent=i+' / '+ids.length+' · '+(nama[ids[i-1]]||''); langkah() });
+    }
+    langkah();
+  };
+}
+
+/* ---------- SAPP: halaman rincian ringkas & portofolio ---------- */
+var SAPP_SAMBUNG={'Pelacak Target & Daftar Persiapan':1,'Dokumen & Berkas':1,'Tulisan, Persiapan Seleksi & Konsultasi':1,'Portofolio Siswa':1,'Riwayat Pencapaian Lengkap':1};
+function sappBab(judul,isi){ return isi?'<div class="bab">'+judul+'</div>'+isi:'' }
+function sappTabelAda(kepala,baris,kelas){ return baris.length?sappTabel(kepala,baris,kelas):'' }
+function sappBahanDisiapkan(d){
+  var R=d.rinci||{}, T=R.tabel||{}, out=[];
+  function tambah(tgl,jenis,teks){ out.push({tgl:String(tgl||'').slice(0,10),jenis:jenis,teks:teks}) }
+  (T.dok||[]).filter(function(r){ return r.st==='Done' }).forEach(function(r){ tambah(r.tgl,'Dokumen',r.nama) });
+  (R.portofolio||[]).forEach(function(x){ tambah(x.diperbarui,'Tulisan',x.label+(x.judul&&x.judul!==x.label?' — '+x.judul:'')+' (final)') });
+  (T.esai||[]).filter(function(r){ return r.st==='Final' }).forEach(function(r){ tambah('','Esai',(r.judul||'Esai')+(r.untuk?' — untuk '+r.untuk:'')) });
+  (R.kiriman||[]).filter(function(k){ return k.status==='Approved' }).forEach(function(k){ tambah(k.disetujui,'Dari sekolah',k.judul) });
+  (R.unggahan||[]).filter(function(x){ return x.status==='Selesai' }).forEach(function(x){ tambah(x.tanggal,'Berkas',x.judul) });
+  (T.tes||[]).filter(function(r){ return sv(r.skor) }).forEach(function(r){ tambah(r.tgl,'Tes resmi',r.jenis+' — '+r.skor) });
+  (T.porto||[]).filter(function(r){ return sv(r.item)||sv(r.detail) }).forEach(function(r){ tambah('','Prestasi',(r.item||'')+(r.detail?' — '+r.detail:'')+(r.st==='Verified'?' ✓':'')) });
+  var sudah={};
+  (R.pelacak||[]).forEach(function(p){ (p.siap||[]).filter(function(x){ return x.ok }).forEach(function(x){ var k=p.pelacak+'|'+x.t; if(sudah[k]) return; sudah[k]=1; tambah(x.tgl,'Persiapan',p.pelacak+': '+x.t) }) });
+  return out.sort(function(a,b){ return a.tgl<b.tgl?1:a.tgl>b.tgl?-1:0 });
+}
+sappRinciHalaman=function(d){
+  var R=d.rinci||{}, T=R.tabel||{}, hari=new Date(), batas=new Date(hari.getTime()-30*864e5).toISOString().slice(0,10), hal=[];
+  var dok=(T.dok||[]).filter(function(r){return r.st!=='Not required'}), dokOk=dok.filter(function(r){return r.st==='Done'}).length;
+  var pel=R.pelacak||[], siapN=0, siapT=0, sudah={};
+  pel.forEach(function(p){ var k=p.pelacak; if(sudah[k]) return; sudah[k]=1; siapT+=p.siap.length; siapN+=p.siap.filter(function(x){return x.ok}).length });
+  var km=R.kiriman||[], tl=R.tulisan||[], un=R.unggahan||[], ks=R.konsultasi||[], pf=R.portofolio||[];
+  var baru=(R.riwayat||[]).filter(function(e){return e.tgl>=batas});
+  var bahan=sappBahanDisiapkan(d);
+  /* 1. Update — kartu yang ada isinya saja */
+  var kartu=[
+    [dok.length,'Dokumen Gerbang B',dokOk+'/'+dok.length,'dokumen selesai'],
+    [siapT,'Daftar persiapan',siapN+'/'+siapT,'persyaratan beasiswa siap'],
+    [pel.length,'Pelacak target',pel.length,'rata-rata progres '+(pel.length?Math.round(pel.reduce(function(s,p){return s+(p.progres||0)},0)/pel.length):0)+'%'],
+    [km.length,'Berkas dari sekolah',km.filter(function(k){return k.status==='Approved'}).length+'/'+km.length,'disetujui'],
+    [tl.length,'CV &amp; esai',tl.filter(function(x){return x.status==='Final'}).length+'/'+tl.length,'tulisan final (portofolio)'],
+    [un.length,'Berkas diunggah',un.length,un.filter(function(x){return x.status==='Selesai'}).length+' diterima mentor'],
+    [ks.length,'Konsultasi',ks.filter(function(x){return x.status==='Completed'}).length,'sesi selesai dari '+ks.length+' permintaan'],
+    [baru.length,'Pencapaian 30 hari',baru.length,'sejak '+esc(sappTgl(batas))]
+  ].filter(function(k){ return k[0]&&!/^0(\/|$)/.test(String(k[2])) });
+  var h='<div class="hal"><div class="hjudul">Update &amp; Pencapaian Terbaru</div>';
+  for(var i=0;i<kartu.length;i+=4) h+='<div class="kartu">'+kartu.slice(i,i+4).map(function(k){ return '<div><div class="l">'+k[1]+'</div><div class="v">'+k[2]+'</div><div class="k">'+k[3]+'</div></div>' }).join('')+'</div>';
+  h+=sappBab('BAHAN YANG SUDAH DISIAPKAN SISWA',sappTabelAda(['No','Tanggal','Jenis','Bahan'],bahan.map(function(e,i){ return [i+1,e.tgl?sappTgl(e.tgl):'—',e.jenis,e.teks] }),['c','c','c',null]));
+  h+=sappBab('YANG BARU DICAPAI (30 HARI TERAKHIR)',sappTabelAda(['Tanggal','Bidang','Pencapaian'],baru.map(function(e){return [sappTgl(e.tgl),e.jenis,e.teks]}),['c','c',null]));
+  hal.push(h+'</div>');
+  /* 2. Pelacak */
+  if(pel.length){
+    h='<div class="hal"><div class="hjudul">Pelacak Target &amp; Daftar Persiapan</div>';
+    var siapTampil={};
+    pel.forEach(function(p){
+      h+='<div class="bab">'+esc(p.pelacak)+' · '+esc(p.kampus)+(p.program?' — '+esc(p.program):'')+'</div>'+
+        sappTabel(['Status','Progres','Fase aktif','Tenggat admisi','Tindak lanjut','Catatan mentor'],[[sappSt(p.status),p.progres+'%',p.fase,p.tenggat?sappTgl(p.tenggat):'—',p.tindakLanjut?sappTgl(p.tindakLanjut):'—',p.catatan||'—']],['c','c',null,'c','c',null]);
+      var lk=p.langkah.filter(function(l){ return l.ok });
+      if(lk.length) h+=sappTabel(['Fase','Langkah yang sudah selesai','Tanggal'],lk.map(function(l){return [l.fase,l.t,l.tgl?sappTgl(l.tgl):'']}),[null,null,'c']);
+      if(p.siap.length&&!siapTampil[p.pelacak]){
+        siapTampil[p.pelacak]=1;
+        h+='<div style="font-weight:700;font-size:9pt;margin:2mm 0 1mm">Daftar persiapan — '+p.siap.filter(function(x){return x.ok}).length+' dari '+p.siap.length+' siap</div>'+
+          sappTabel(['No','Persyaratan','Siap','Tanggal siap','Tenggat'],p.siap.map(function(x,i){return [i+1,x.t,sappCentang(x.ok),x.tgl?sappTgl(x.tgl):'',x.tenggat?sappTgl(x.tenggat):'']}),['c',null,'c','c','c']);
+      }
+    });
+    hal.push(h+'</div>');
+  }
+  /* 3. Dokumen & berkas — hanya bab yang berisi */
+  var isi3=sappBab('DOKUMEN &amp; BERKAS LEGAL (GERBANG B)',sappTabelAda(['Dokumen','Format / syarat','Status','Tanggal selesai','Catatan'],(T.dok||[]).filter(function(r){ return r.st&&r.st!=='Not started'&&r.st!=='Not required' }).map(function(r){return [r.nama,r.format,sappSt(r.st),r.tgl?sappTgl(r.tgl):'',String(r.cat||'').replace(/\[Letters & files\]\s*/g,'Dari sekolah: ')]}),[null,null,'c','c',null]))+
+    sappBab('SURAT REKOMENDASI',sappTabelAda(['Pemberi','Peran','Diminta','Status','Dibutuhkan','Untuk'],(T.rekom||[]).map(function(r){return [r.guru,r.peran,r.diminta?sappTgl(r.diminta):'',sappSt(r.st),r.tenggat?sappTgl(r.tenggat):'',r.untuk]}),[null,null,'c','c','c',null]))+
+    sappBab('CEKLIS BERKAS PER PENDAFTARAN',sappTabelAda(['Untuk','Item','Status','Tenggat'],(T.berkas||[]).map(function(r){return [r.untuk,r.item,sappSt(r.st),r.tenggat?sappTgl(r.tenggat):'']}),[null,null,'c','c']))+
+    sappBab('BERKAS DARI SEKOLAH',sappTabelAda(['Judul','Jenis','Status','Versi','Dikirim','Disetujui','Pengirim'],km.map(function(k){return [k.judul,k.jenis,sappSt(k.status),k.versi,sappTgl(k.dikirim),k.disetujui?sappTgl(k.disetujui):'—',k.guru]}),[null,null,'c','c','c','c',null]))+
+    sappBab('BERKAS YANG DIUNGGAH SISWA',sappTabelAda(['Judul','Jenis','Status','Tanggal','Catatan mentor'],un.map(function(x){return [x.judul,x.jenis,sappSt(x.status),sappTgl(x.tanggal),x.catatan]}),[null,null,'c','c',null]));
+  if(isi3) hal.push('<div class="hal"><div class="hjudul">Dokumen &amp; Berkas</div>'+isi3+'</div>');
+  /* 4. Tulisan, wawancara, konsultasi */
+  var jenisTl={cv:'CV',ps:'Personal statement',ml:'Motivation letter',es:'Essay',sp:'Study plan'};
+  var isi4=sappBab('CV &amp; ESAI',sappTabelAda(['Jenis','Judul','Bahasa','Status','Kelengkapan','Kata','Diperbarui'],tl.map(function(x){return [jenisTl[x.jenis]||x.jenis,x.judul,x.bahasa==='id'?'Indonesia':'Inggris',sappSt(x.status),(x.progres||0)+'%',x.kata||0,sappTgl(x.diperbarui)]}),[null,null,'c','c','c','c','c']))+
+    sappBab('ESAI &amp; SURAT MOTIVASI (GERBANG E)',sappTabelAda(sappKepala('esai'),(T.esai||[]).map(function(r){return sappBaris('esai',r)})))+
+    sappBab('PERSIAPAN WAWANCARA',sappTabelAda(sappKepala('wawancara'),(T.wawancara||[]).map(function(r){return sappBaris('wawancara',r)})))+
+    (ks.length?sappBab('RIWAYAT KONSULTASI',sappTabel(['Tanggal','Kategori','Topik','Mentor','Status'],ks.map(function(x){return [sappTgl(x.tanggal),x.kategori,x.topik,x.mentor,sappSt(x.status)]}),['c',null,null,null,'c']))+'<div class="catat">Isi percakapan konsultasi bersifat pribadi; laporan hanya memuat topik, tanggal, dan statusnya.</div>':'');
+  if(isi4) hal.push('<div class="hal"><div class="hjudul">Tulisan, Persiapan Seleksi &amp; Konsultasi</div>'+isi4+'</div>');
+  /* 5. Portofolio: CV & esai final dicetak utuh + prestasi */
+  var porto=(T.porto||[]).filter(function(r){ return sv(r.item)||sv(r.detail) }), esFinal=(T.esai||[]).filter(function(r){ return r.st==='Final' });
+  if(pf.length||porto.length||esFinal.length){
+    h='<div class="hal"><div class="hjudul">Portofolio Siswa</div>';
+    h+=sappBab('CV &amp; ESAI YANG SUDAH SELESAI (FINAL)',sappTabelAda(['No','Jenis','Judul','Bahasa','Kata','Final'],pf.map(function(x,i){ return [i+1,x.label,x.judul,x.bahasa==='id'?'Indonesia':'Inggris',x.kata||'—',sappTgl(x.diperbarui)] }),['c','c',null,'c','c','c']));
+    h+=sappBab('ESAI FINAL DI GERBANG E',sappTabelAda(['Esai','Untuk','Batas kata'],esFinal.map(function(r){ return [r.judul,r.untuk,r.kata] })));
+    h+=sappBab('PRESTASI &amp; PORTOFOLIO (GERBANG A)',sappTabelAda(['No','Butir','Keterangan','Verifikasi'],porto.map(function(r,i){ return [i+1,r.item,r.detail,sappSt(r.st)] }),['c',null,null,'c']));
+    pf.forEach(function(x,i){
+      if(!x.data) return;
+      var badan=''; try{ badan=htmlTulisan(modelTulisan({jenis:x.jenis,bahasa:x.bahasa,data:x.data})) }catch(e){ badan='' }
+      if(!badan) return;
+      h+='<div class="porto-dok"><div class="porto-kepala"><b>Lampiran portofolio '+(i+1)+' · '+esc(x.label)+'</b><span>'+esc(x.judul||'')+' · '+(x.bahasa==='id'?'Bahasa Indonesia':'English')+(x.kata?' · '+x.kata+' kata':'')+' · final '+esc(sappTgl(x.diperbarui))+'</span></div>'+badan+'</div>';
+    });
+    hal.push(h+'</div>');
+  }
+  /* 6. Riwayat lengkap */
+  var rw=R.riwayat||[];
+  if(rw.length>baru.length) hal.push('<div class="hal"><div class="hjudul">Riwayat Pencapaian Lengkap</div>'+sappTabel(['No','Tanggal','Bidang','Pencapaian'],rw.map(function(e,i){return [i+1,sappTgl(e.tgl),e.jenis,e.teks]}),['c','c','c',null])+'</div>');
+  return hal;
+};
+var SAPP_ST_AWAL={'Not started':1,'Not checked':1,'Not asked yet':1,'Not scheduled':1,'Pending':1,'':1};
+function sappBarisIsi(t,r){
+  var kunci=t.kunci||[];
+  return t.cols.some(function(c){
+    var v=String(r[c.k]==null?'':r[c.k]).trim(); if(!v||v==='—') return false;
+    if(c.t==='link') return false;
+    if(c.t==='select') return !SAPP_ST_AWAL[v];
+    return kunci.indexOf(c.k)<0;
+  });
+}
+sappLampiran=function(d){
+  var T=(d.rinci||{}).tabel||{}, sc=(S.schema||{}).sections||[], h='', ada=false;
+  sc.forEach(function(sec){
+    var tabs=(sec.tables||[]).map(function(t){ return {t:t,rows:(T[t.k]||[]).filter(function(r){ return sappBarisIsi(t,r) })} }).filter(function(x){ return x.rows.length });
+    if(!tabs.length) return; ada=true;
+    h+='<div class="bab">'+esc(sec.kode+' · '+sec.label)+'</div>';
+    tabs.forEach(function(x){ h+='<div style="font-weight:700;font-size:9pt;margin:2mm 0 1mm">'+esc(x.t.label)+'</div>'+sappTabel(sappKepala(x.t.k),x.rows.map(function(r){return sappBaris(x.t.k,r)})) });
+  });
+  return ada?'<div class="hal"><div class="hjudul">Lampiran — Isi Deck yang Sudah Terisi</div>'+h+'<div class="catat">Hanya baris yang sudah diisi yang dicetak. Kolom tautan berkas tidak dicetak; berkasnya tetap ada di DECK PTLN.</div></div>':'';
+};
+/** Hemat kertas: bagian kosong tidak dicetak, halaman tanpa isi dibuang, halaman rincian menyambung. */
+function sappRingkas(html,d){
+  var doc=new DOMParser().parseFromString('<div id="akar">'+html+'</div>','text/html'), akar=doc.getElementById('akar');
+  [].slice.call(akar.querySelectorAll('.kosong')).forEach(function(k){
+    var kot=k.closest('.kotak');
+    if(kot&&!kot.querySelector('table,svg,img,.kartu')){ kot.remove(); return }
+    var p=k.previousElementSibling; if(p&&p.classList.contains('bab')) p.remove();
+    k.remove();
+  });
+  [].slice.call(akar.querySelectorAll('.bab')).forEach(function(b){ var n=b.nextElementSibling; if(!n||n.classList.contains('bab')||n.classList.contains('kaki')) b.remove() });
+  var anak=[].slice.call(akar.children);
+  anak.forEach(function(el,i){
+    if(!el.classList.contains('hal')) return;
+    var isi=el.querySelector('table,svg,img,.kartu,.kotak,.idn,.ttd,.porto-dok,.bk-isi');
+    var sebelum=anak[i-1], judul=(el.querySelector('.hjudul')||{}).textContent||'';
+    if(/^Psikometri$/i.test(judul.trim())&&d){ var ps=d.psi||{}; if(!ps.iq&&!(ps.rumpun||[]).some(function(x){ return x.skor!==null&&x.skor!==undefined })&&!(d.analisa||[]).some(function(x){ return x.jurusan })) isi=null }
+    if(!isi){ el.remove(); if(sebelum&&sebelum.classList.contains('kaki')) sebelum.remove(); return }
+    if(SAPP_SAMBUNG[judul.trim()]){ el.classList.add('sambung'); if(sebelum&&sebelum.classList.contains('kaki')&&sebelum.parentNode) sebelum.remove() }
+  });
+  /* Penanda kaki terakhir sesudah lampiran tidak perlu (sering tumpah jadi satu halaman kosong). */
+  var akhir=akar.lastElementChild, pra=akhir&&akhir.previousElementSibling;
+  if(akhir&&akhir.classList.contains('kaki')&&pra&&/Lampiran/.test(((pra.querySelector('.hjudul')||{}).textContent)||'')) akhir.remove();
+  return akar.innerHTML;
+}
+(function(){
+  var lama=susunLaporanProgres;
+  susunLaporanProgres=function(d){ var l=lama.apply(this,arguments); try{ l.html=sappRingkas(l.html,d) }catch(e){} return l };
+  var lamaGaya=gayaSapp;
+  gayaSapp=function(){
+    return lamaGaya.apply(this,arguments)+'<style>'+
+      '.hal.sambung{page-break-before:auto;break-before:auto;margin-top:7mm;padding-top:4mm;border-top:1px solid #cfd6d1}'+
+      '.porto-dok{margin-top:6mm;border:1px solid #9aa7a0;border-radius:2mm;padding:0 0 3mm}'+
+      '.porto-kepala{display:flex;flex-direction:column;gap:.5mm;background:#EEF2EF;padding:2mm 3mm;border-bottom:1px solid #9aa7a0;font-size:8.5pt;page-break-after:avoid}.porto-kepala span{color:#555}'+
+      '.porto-dok .tl-kertas{padding:4mm 6mm 0;font-size:9pt;line-height:1.35}'+
+      '.tl-nama{text-align:center;font-weight:700;color:#1F3864;font-size:16pt;line-height:1.1;margin-bottom:1mm}.tl-kontak{text-align:center;font-size:8.5pt;margin-bottom:1mm}'+
+      '.tl-judul{font-weight:700;color:#1F3864;font-size:10.5pt;border-bottom:1px solid #1F3864;margin:3mm 0 1mm;page-break-after:avoid}'+
+      '.tl-judul-besar{font-weight:700;color:#1F3864;font-size:13pt;border-bottom:1.3px solid #1F3864;margin:3mm 0 2mm}.tl-subjudul{font-weight:700;color:#1F3864;margin:3mm 0 1mm}'+
+      '.tl-b2{display:flex;justify-content:space-between;gap:4mm}.tl-b2.tl-tebal span:first-child{font-weight:700}.tl-b2.tl-miring{font-style:italic}.tl-b2.jarak{margin-top:1.5mm}.tl-b2 span:last-child{text-align:right;flex:0 0 auto;max-width:45%}'+
+      '.tl-butir{display:flex;justify-content:space-between;gap:4mm;padding-left:6mm;position:relative}.tl-butir::before{content:"\\25CF";position:absolute;left:2mm;font-size:5pt;top:.5em}'+
+      '.tl-para{margin:.6mm 0}.tl-surat{min-height:1.2em}.tl-surat.isi{text-align:justify;margin-bottom:2mm}.tl-surat.kanan{text-align:right;margin-top:2mm}.tl-tab{display:inline-block;width:3.2em}.tl-kertas mark{background:none;color:#999}'+
+      '</style>';
+  };
+})();
+
+/* ---------- Catatan BK di halaman Rekomendasi ----------
+   Ada catatan konseling (dan yang mencetak mentor/admin) → dicetak.
+   Tidak ada → ringkasan otomatis dari data deck: progres, nilai, IQ &
+   psikometri, jurusan, bahasa, dan progres Target tracker. Semua kalimat
+   diturunkan dari angka yang tercetak di laporan ini (tidak mengarang),
+   dengan bahasa yang positif. */
+function bkAngka(v,d){ var n=parseFloat(v); return isNaN(n)?null:(d===undefined?n:Number(n.toFixed(d))) }
+function bkGabung(a){ a=a.filter(Boolean); return a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+' dan '+a[a.length-1] }
+function sappRingkasanBk(d){
+  var s=d.siswa||{}, p=d.progres||{}, pr=d.proyeksi||{gerbang:{},fokus:[]}, rp=d.rapor||{}, ps=d.psi||{}, sk=d.kesiapan||{};
+  var nama=String(s.nama||'Ananda').toLowerCase().replace(/\b\w/g,function(c){ return c.toUpperCase() }).split(' ')[0];
+  var kuat=[], tumbuh=[], ringkas=[];
+  /* progres deck */
+  var gate=['a','b','c','d','e','f'].map(function(g){ return {g:g,v:Number(p[g])||0,l:GERBANG_ID[g]||g} });
+  var tinggi=gate.filter(function(x){ return x.v>=70 }).sort(function(a,b){ return b.v-a.v });
+  ringkas.push('Progres persiapan studi lanjut '+nama+' di DECK PTLN saat ini '+(p.total||0)+'%'+(sk.skor!==undefined&&sk.skor!==null?' dengan skor kesiapan berkas '+sk.skor+'/100':'')+(pr.sisaBulan!==null&&pr.sisaBulan!==undefined?', dan masih ada sekitar '+pr.sisaBulan+' bulan menuju keberangkatan '+(s.tahunBerangkat||pr.tahun||'')+'.':'.'));
+  if(tinggi.length) kuat.push('Bagian yang sudah kuat: '+bkGabung(tinggi.slice(0,3).map(function(x){ return x.l+' ('+x.v+'%)' }))+'.');
+  var fk=(pr.fokus||[]).slice(0,3);
+  if(fk.length) tumbuh.push('Prioritas bulan depan: '+bkGabung(fk.map(function(f){ return (GERBANG_ID[f.id]||f.id)+' ('+(f.kini||0)+'%)' }))+' — langkahnya ada di Rekomendasi otomatis di atas.');
+  /* nilai */
+  var gpa=bkAngka(rp.gpa,2), pk=((d.peringkat||{}).kumulatif||{}).angkatan;
+  if(gpa!==null){
+    var t='CGPA '+gpa.toFixed(2)+(rp.predikat?' ('+rp.predikat+')':'')+(pk&&pk.rank?', peringkat '+pk.rank+' dari '+pk.dari+' di angkatan':'');
+    if(rp.tren>0) t+=', dengan tren nilai yang terus naik';
+    (gpa>=3.5||(pk&&pk.rank&&pk.rank<=Math.ceil(pk.dari*0.3))?kuat:ringkas).push((gpa>=3.5?'Prestasi akademik sangat baik: ':'Capaian akademik: ')+t+'.');
+    if(rp.tren<0) tumbuh.push('Nilai semester terakhir sedikit turun — jaga konsistensi belajar agar CGPA kembali naik.');
+  }
+  var mi=(d.mapelInti||[]).filter(function(x){ return bkAngka(x.v)!==null }).slice().sort(function(a,b){ return b.v-a.v });
+  if(mi.length>=3){
+    kuat.push('Mata pelajaran terkuat: '+bkGabung(mi.slice(0,3).map(function(x){ return x.l+' ('+x.v+')' }))+'.');
+    var rendah=mi.slice(-2).filter(function(x){ return x.v<mi[0].v-3 });
+    if(rendah.length) tumbuh.push('Mata pelajaran yang masih bisa ditingkatkan: '+bkGabung(rendah.map(function(x){ return x.l+' ('+x.v+')' }))+'.');
+  }
+  /* IQ & psikometri */
+  if(ps.iq) (Number(ps.iq)>=110?kuat:ringkas).push('Hasil tes IQ '+ps.iq+(ps.labelIq?' ('+ps.labelIq+')':'')+(Number(ps.iq)>=110?' — modal kemampuan belajar yang sangat baik untuk kuliah di luar negeri.':'.'));
+  var top=(ps.teratas||[]).filter(function(x){ return x.skor!==null&&x.skor!==undefined });
+  if(top.length) ringkas.push('Rumpun jurusan yang paling sesuai menurut nilai, IQ, dan minat: '+bkGabung(top.slice(0,2).map(function(x){ return x.label+' ('+x.skor+')' }))+'.');
+  var rs=(ps.rincianSelaras||[]).filter(function(x){ return x.jurusan });
+  if(rs.length){
+    var cocok=rs.filter(function(x){ return top.slice(0,2).some(function(t){ return t.label===x.rumpun }) }), lain=rs.filter(function(x){ return cocok.indexOf(x)<0 });
+    var jur=function(a){ var u=[]; a.forEach(function(x){ if(u.indexOf(x.jurusan)<0) u.push(x.jurusan) }); return u };
+    if(cocok.length) kuat.push('Pilihan jurusan '+bkGabung(jur(cocok))+' selaras dengan rumpun terkuatnya'+(ps.labelSelaras?' (keselarasan: '+ps.labelSelaras+')':'')+'.');
+    if(lain.length) tumbuh.push('Jurusan '+bkGabung(jur(lain))+' belum berada di dua rumpun terkuat — layak didiskusikan bersama orang tua dan mentor agar pilihannya makin mantap.');
+  } else if(top.length) tumbuh.push('Jurusan tujuan belum diisi di Gerbang D — rumpun '+top[0].label+' bisa menjadi titik awal memilih jurusan.');
+  else if(!ps.iq) tumbuh.push('Data psikometri (IQ & minat) belum diisi — lengkapi agar arah jurusan bisa dianalisis.');
+  /* bahasa */
+  var ie=(d.ielts||[]).filter(function(x){ return bkAngka(x.overall)!==null }), resmi=(d.tes||[]).filter(function(x){ return /ielts|toefl|duolingo/i.test(x.jenis)&&x.skor });
+  if(resmi.length) kuat.push('Sudah memiliki skor tes bahasa resmi: '+bkGabung(resmi.map(function(x){ return x.jenis.split('/')[0].trim()+' '+x.skor }))+'.');
+  if(ie.length){
+    var akhir=ie[ie.length-1], awal=ie[0], o=bkAngka(akhir.overall);
+    var tk='IELTS mock terakhir overall '+o.toFixed(1)+(ie.length>1&&bkAngka(akhir.overall)>bkAngka(awal.overall)?' (naik dari '+bkAngka(awal.overall).toFixed(1)+')':'');
+    (o>=6.5?kuat:tumbuh).push(o>=6.5?tk+' — sudah memenuhi syarat banyak kampus.':tk+'; targetkan band 6.5 agar memenuhi syarat sebagian besar kampus tujuan.');
+  } else if(!resmi.length) tumbuh.push('Belum ada skor IELTS (mock maupun resmi) — ikuti mock test sekolah untuk memetakan kemampuan bahasa Inggris.');
+  /* target & tracker */
+  var an=(d.analisa||[]).filter(function(x){ return x.kampus }), bea=d.beasiswa||[];
+  if(an.length||bea.length) ringkas.push('Target yang sudah dipilih: '+(an.length?an.length+' universitas':'')+(an.length&&bea.length?' dan ':'')+(bea.length?bea.length+' beasiswa':'')+'.');
+  var pel=((d.rinci||{}).pelacak)||[], tr=[], sudahP={};
+  pel.forEach(function(t){
+    var lk=t.langkah||[], ok=lk.filter(function(l){ return l.ok }).length;
+    var x=t.pelacak+' · '+t.kampus+': progres '+(t.progres||0)+'%'+(lk.length?' ('+ok+' dari '+lk.length+' langkah)':'')+(t.fase?', tahap '+t.fase:'');
+    if(!sudahP[t.pelacak]&&(t.siap||[]).length){ sudahP[t.pelacak]=1; x+='; dokumen persiapan '+t.siap.filter(function(y){ return y.ok }).length+' dari '+t.siap.length+' siap' }
+    tr.push(x+'.');
+  });
+  if(!pel.length) tumbuh.push('Belum bergabung di Target tracker mana pun — bergabung di pelacak beasiswa/kampus tujuan agar setiap langkah dan tenggat terpantau.');
+  else { var rata=Math.round(pel.reduce(function(a,t){ return a+(t.progres||0) },0)/pel.length); (rata>=50?kuat:ringkas).push('Aktif di '+pel.length+' target pada Target tracker dengan rata-rata progres '+rata+'%.') }
+  return {ringkas:ringkas,kuat:kuat,tumbuh:tumbuh,tracker:tr,nama:nama};
+}
+function sappCatatanBkHtml(d){
+  var cat=(d.catatanBk||[]).filter(function(c){ return c.ringkasan||c.kesepakatan });
+  var h='<div class="bab">Catatan BK</div>';
+  if(cat.length){
+    h+='<table><tr><th style="width:18%">Tanggal</th><th>Yang dibahas</th><th style="width:34%">Kesepakatan</th></tr>'+cat.map(function(c){ return '<tr><td class="c">'+esc(sappTgl(c.tanggal))+'<br><span style="font-size:7.5pt;color:#666">'+esc(c.jenis||'')+'</span></td><td>'+esc(c.ringkasan||'—')+'</td><td>'+esc(c.kesepakatan||'—')+'</td></tr>' }).join('')+'</table>';
+  }
+  var r=sappRingkasanBk(d);
+  h+=(cat.length?'<div style="font-weight:700;font-size:9pt;margin:3mm 0 1mm">Ringkasan dari data DECK</div>':'<div class="catat" style="margin:0 0 2mm">Disusun otomatis dari data DECK PTLN pada '+esc(d.tanggalLaporan||tglIndo(new Date()))+' karena belum ada catatan konseling.</div>')+
+    '<div class="bk-isi"><p>'+esc(r.ringkas.join(' '))+'</p>'+
+    (r.kuat.length?'<div class="bk-sub">Kelebihan</div><ul>'+r.kuat.map(function(x){ return '<li>'+esc(x)+'</li>' }).join('')+'</ul>':'')+
+    (r.tumbuh.length?'<div class="bk-sub">Yang perlu ditingkatkan</div><ul>'+r.tumbuh.map(function(x){ return '<li>'+esc(x)+'</li>' }).join('')+'</ul>':'')+
+    (r.tracker.length?'<div class="bk-sub">Progres Target tracker</div><ul>'+r.tracker.map(function(x){ return '<li>'+esc(x)+'</li>' }).join('')+'</ul>':'')+
+    '<p class="bk-penutup">Dengan modal yang sudah dimiliki, '+esc(r.nama)+' berada di jalur yang baik. Fokus pada poin di atas secara bertahap akan membuat berkasnya makin siap. Semangat!</p></div>';
+  return h+'<div class="bab" style="margin-top:4mm">Kesepakatan konsultasi</div><div class="garis"></div><div class="garis"></div><div class="garis"></div>';
+}
+(function(){
+  var lama=susunLaporanProgres;
+  susunLaporanProgres=function(d){
+    var l=lama.apply(this,arguments);
+    try{
+      l.html=l.html.replace(/<div class="bab">Catatan &(?:amp;)? ?kesepakatan konsultasi<\/div>(?:<div class="garis"><\/div>)+/,function(){ return sappCatatanBkHtml(d) });
+      if(!(d.psi&&d.psi.catatan)) l.html=l.html.replace('<tr><td>Catatan</td><td>:</td><td>—</td></tr>','<tr><td>Catatan</td><td>:</td><td>Lihat Catatan BK di halaman Rekomendasi</td></tr>');
+    }catch(e){}
+    return l;
+  };
+  var lamaGaya=gayaSapp;
+  gayaSapp=function(){ return lamaGaya.apply(this,arguments)+'<style>.bk-isi{font-size:8.6pt;line-height:1.38;border:1px solid #9aa7a0;border-radius:2mm;padding:2.5mm 4mm;page-break-inside:auto}.bk-isi p{margin:0 0 1.5mm;text-align:justify}.bk-isi ul{margin:0 0 1.5mm;padding-left:5mm}.bk-isi li{margin:.4mm 0}.bk-sub{font-weight:700;color:#10302A;margin-top:1.5mm}.bk-penutup{font-style:italic;color:#1F5A3D}</style>' };
+})();
+
+/* =======================================================
+   84. FOTO SISWA STABIL (v59)
+   - Foto dari cache dipasang SEBELUM tampilan pertama digambar.
+   - Cache foto: localStorage + IndexedDB (cadangan bila localStorage penuh).
+   - Foto dimuat ulang otomatis bila ada yang berganti (REV_FOTO).
+   - Elemen <img> yang sudah tampil dipakai ulang saat tampilan digambar
+     ulang → tidak didekode ulang, tidak berkedip.
+   - Cetak (SAPP & laporan) menunggu semua foto siap sebelum dialog cetak.
+   ======================================================= */
+var FOTO_DB='deckptln_foto_db';
+function fotoIdb(mode,fn){
+  return new Promise(function(res){
+    try{
+      if(!window.indexedDB) return res(null);
+      var rq=indexedDB.open(FOTO_DB,1);
+      rq.onupgradeneeded=function(){ try{ rq.result.createObjectStore('f') }catch(e){} };
+      rq.onerror=function(){ res(null) };
+      rq.onsuccess=function(){
+        try{
+          var db=rq.result, tx=db.transaction('f',mode), st=tx.objectStore('f'), hasil=null;
+          var r2=fn(st); if(r2) r2.onsuccess=function(){ hasil=r2.result };
+          tx.oncomplete=function(){ db.close(); res(hasil) };
+          tx.onerror=tx.onabort=function(){ db.close(); res(null) };
+        }catch(e){ res(null) }
+      };
+    }catch(e){ res(null) }
+  });
+}
+function fotoPaket(){ return {u:S.user&&S.user.id,rev:S._fotoRevLokal||S.revFoto||'',foto:S.fotoMini||{},surel:S.fotoSurel||{}} }
+function fotoSimpanSemua(){
+  if(!S.user) return;
+  var p=fotoPaket(), s=JSON.stringify(p);
+  try{ localStorage.setItem(KUNCI_FOTO,s) }
+  catch(e){ try{ localStorage.removeItem(KUNCI_FOTO) }catch(e2){} }   // penuh: jangan biarkan salinan lama tertinggal
+  fotoIdb('readwrite',function(st){ return st.put(p,'peta') });
+}
+/* Pasang peta foto; gambar ulang hanya bila isinya benar-benar berubah. */
+function fotoTerapkan(peta,surel,rev){
+  var s=JSON.stringify(peta||{}), beda=s!==S._fotoSidik;
+  S.fotoMini=peta||{}; S.fotoSurel=surel||{}; S._fotoSidik=s; if(rev) S._fotoRevLokal=rev;
+  if(beda&&S._fotoSudahRender) fotoGambarUlang();
+  return beda;
+}
+function fotoGambarUlang(){
+  if(S._fotoJadwal) return;
+  S._fotoJadwal=true;
+  (window.requestAnimationFrame||setTimeout)(function(){
+    S._fotoJadwal=false;
+    if(!S.user||q('app').classList.contains('hidden')) return;
+    try{ gambarKaki() }catch(e){}
+    try{ gambarView() }catch(e){}
+  });
+}
+/* Cadangan IndexedDB dibaca sekali sejak halaman dimuat — biasanya sudah siap sebelum masuk selesai. */
+var FOTO_IDB_AWAL, FOTO_IDB_JANJI=fotoIdb('readonly',function(st){ return st.get('peta') }).then(function(t){
+  FOTO_IDB_AWAL=t||null;
+  try{ if(t&&S.user&&t.u===S.user.id&&S._fotoUser===S.user.id&&!S._fotoRevLokal&&t.foto) fotoTerapkan(t.foto,t.surel,t.rev||'x') }catch(e){}
+  return FOTO_IDB_AWAL;
+});
+/* Pasang foto dari cache perangkat (sinkron bila bisa) — dipakai sebelum gambar pertama. */
+function fotoMuatLokal(){
+  if(!S.user) return false;
+  S._fotoUser=S.user.id;
+  try{
+    var t=JSON.parse(localStorage.getItem(KUNCI_FOTO)||'null');
+    if(t&&t.u===S.user.id&&t.foto){ fotoTerapkan(t.foto,t.surel,t.rev||'x'); return true }
+  }catch(e){}
+  var d=FOTO_IDB_AWAL;
+  if(d&&d.u===S.user.id&&d.foto){ fotoTerapkan(d.foto,d.surel,d.rev||'x'); return true }
+  return false;
+}
+muatFotoMini=function(paksa){
+  if(!S.user||!S.token) return Promise.resolve();
+  var langkah=Promise.resolve();
+  if(S._fotoUser!==S.user.id){ S.fotoMini={}; S.fotoSurel={}; S._fotoSidik=undefined; S._fotoRevLokal=''; fotoMuatLokal() }
+  if(!S._fotoRevLokal) langkah=FOTO_IDB_JANJI;   // tunggu cadangan IndexedDB (beberapa milidetik) sebelum ke server
+  return langkah.then(function(){
+    if(!S.user) return;
+    if(!paksa&&S._fotoRevLokal&&S.revFoto&&S._fotoRevLokal===S.revFoto) return;
+    if(S._fotoAmbil) return S._fotoAmbil;
+    var uid=S.user.id;
+    S._fotoAmbil=call('fotoMini',S.token).then(function(r){
+      S._fotoAmbil=null;
+      if(!r||!r.ok||!S.user||S.user.id!==uid) return;
+      fotoTerapkan(r.foto||{},r.surel||{},r.revFoto||S.revFoto||'x');
+      if(r.revFoto) S.revFoto=r.revFoto;
+      fotoSimpanSemua();
+    }).catch(function(){ S._fotoAmbil=null });
+    return S._fotoAmbil;
+  });
+};
+fsSimpanLokal=function(){ S._fotoRevLokal=S.revFoto; S._fotoSidik=JSON.stringify(S.fotoMini||{}); fotoSimpanSemua() };
+
+/* ---------- <img> yang sudah tampil dipakai ulang ---------- */
+function fotoKumpul(akar){
+  var m={};
+  if(!akar) return m;
+  [].forEach.call(akar.querySelectorAll('img'),function(im){
+    var s=im.getAttribute('src'); if(!s||!im.complete||!im.naturalWidth) return;
+    (m[s]=m[s]||[]).push(im);
+    var k=fotoKunciData(im); if(k) (m[k]=m[k]||[]).push(im);
+  });
+  return m;
+}
+/* Gambar yang src-nya dipasang belakangan (pratinjau dokumen, gambar berita) dikenali lewat atribut datanya. */
+function fotoKunciData(im){ var a=im.getAttribute('data-mini-dok'), b=im.getAttribute('data-br-gb'); return a?'\u0001dok:'+a:(b?'\u0001br:'+b:'') }
+function fotoPulihkan(akar,m){
+  if(!akar) return;
+  [].forEach.call(akar.querySelectorAll('img'),function(im){
+    var s=im.getAttribute('src')||fotoKunciData(im), a=s&&m[s]; if(!a) return;
+    var lama=null; while(a.length&&!lama){ var c=a.shift(); if(!c.isConnected) lama=c }
+    if(!lama||lama===im) return;
+    [].slice.call(lama.attributes).forEach(function(at){ if(at.name!=='src') lama.removeAttribute(at.name) });
+    [].slice.call(im.attributes).forEach(function(at){ if(at.name!=='src') lama.setAttribute(at.name,at.value) });
+    im.parentNode.replaceChild(lama,im);
+  });
+}
+function denganFotoTetap(fn){
+  return function(){
+    var akar=document.getElementById('app')||document.body, m=fotoKumpul(akar);
+    var r=fn.apply(this,arguments);
+    try{ fotoPulihkan(akar,m) }catch(e){}
+    return r;
+  };
+}
+(function(){
+  ['gambarView','gambarKaki','gambarTopbar','gambarHeader','gambarNav','asGambarIsi'].forEach(function(n){
+    if(typeof window[n]==='function') window[n]=denganFotoTetap(window[n]);
+  });
+  /* Foto lokal dipasang sebelum gambar pertama. */
+  var lamaRender=render;
+  render=function(){
+    if(S.user&&S._fotoUser!==S.user.id) fotoMuatLokal();
+    var r=lamaRender.apply(this,arguments); S._fotoSudahRender=true; return r;
+  };
+  /* Foto berganti di perangkat lain → muat ulang petanya. */
+  var lamaTerapkan=terapkanBootstrap;
+  terapkanBootstrap=function(r,awal){
+    var x=lamaTerapkan.apply(this,arguments);
+    try{ if(!awal&&S.user&&S._fotoUser===S.user.id&&S.revFoto&&S._fotoRevLokal&&S.revFoto!==S._fotoRevLokal) setTimeout(function(){ muatFotoMini() },0) }catch(e){}
+    return x;
+  };
+  var lamaKeluar=keluar;
+  keluar=function(){ S._fotoUser=null; S._fotoSidik=undefined; S._fotoRevLokal=''; S._fotoSudahRender=false; return lamaKeluar.apply(this,arguments) };
+})();
+
+/* ---------- cetak menunggu foto ---------- */
+function tungguGambar(doc,maks){
+  maks=maks||12000;
+  return new Promise(function(res){
+    var t0=Date.now();
+    (function cek(){
+      var im=[].slice.call((doc&&doc.images)||[]);
+      if(im.some(function(i){ return !i.complete })&&Date.now()-t0<maks){ setTimeout(cek,120); return }
+      var dek=im.map(function(i){ return i.decode&&i.naturalWidth?i.decode().catch(function(){}):null });
+      Promise.race([Promise.all(dek),new Promise(function(r){ setTimeout(r,3000) })]).then(function(){ res() });
+    })();
+  });
+}
+function cetakSetelahGambar(w,jeda){
+  tungguGambar(w.document).then(function(){ setTimeout(function(){ try{ w.focus(); w.print() }catch(e){} },jeda||150) });
+}
 
 /* @@V47-JS-SELESAI */
 
