@@ -4776,7 +4776,7 @@ var KEY='deckptln_token_v1';
    Ganti bila membuat deployment baru.
    ------------------------------------------------------- */
 var LAMBANG='<div class="lambang"><i class="logo-ptln" role="img" aria-label="PTLN DECK logo"></i></div>';
-var VERSI_UI='2026.12.17-60';
+var VERSI_UI='2026.12.17-61';
 var KUNCI_ALAMAT='deckptln_apiurl_v1';
 
 /* Alamat Web App boleh ditimpa dari dalam aplikasi. Berguna bila di Apps
@@ -30916,6 +30916,66 @@ function cetakSetelahGambar(w,jeda){
   tungguGambar(w.document).then(function(){ setTimeout(function(){ try{ w.focus(); w.print() }catch(e){} },jeda||150) });
 }
 
+/* =======================================================
+   85. PENYELARASAN MAPEL DENGAN NAMA SETARA (v61)
+   Cermin selaraskanSemester_ (Code.gs §85): nama mapel lama/Indonesia
+   ("Pancasila and Civic Education", "Arts", "Matematika") dikenali
+   sebagai baris kurikulum yang sama, jadi nilainya tidak menjadi baris
+   tambahan tanpa SKS.
+   ======================================================= */
+var ALIAS_MAPEL_KLIEN=[
+  [/(matematika|mtk|math(ematics)?)\s*(tingkat\s*)?lanjut(an)?|advanced\s*math/,'advanced mathematics'],
+  [/(bahasa\s*inggris|b\.?\s*ing(gris)?|english)\s*(tingkat\s*)?lanjut(an)?|advanced\s*english/,'advanced english'],
+  [/^(matematika|mtk|math(ematics)?)(\s*(umum|wajib|general))?$/,'mathematics'],
+  [/^(bahasa\s*inggris|b\.?\s*inggris|bing|english)$/,'english'],
+  [/^(bahasa\s*indonesia|b\.?\s*indonesia|bindo|indonesian(\s*language)?)$/,'indonesian language'],
+  [/^(bahasa\s*arab|b\.?\s*arab|arabic(\s*language)?)$/,'arabic language'],
+  [/^(fisika|physics)$/,'physics'],[/^(kimia|chemistry)$/,'chemistry'],[/^(biologi|biology)$/,'biology'],
+  [/^(sosiologi|sociology)$/,'sociology'],[/^(ekonomi|economics?)$/,'economics'],[/^(geografi|geography)$/,'geography'],
+  [/^(sejarah(\s*indonesia)?|history)$/,'history'],
+  [/pjok|penjas|pendidikan\s*jasmani|olahraga|physical\s*education/,'physical education'],
+  [/^(informatika|tik|informatics)/,'informatics'],
+  [/seni\s*budaya|prakarya|^seni$|^arts?(\s*culture)?/,'arts. culture & crafts'],
+  [/budaya\s*melayu|bmr|riau\s*malay/,'riau malay culture'],
+  [/pendidikan\s*agama|^pai$|^agama|islamic\s*religious/,'islamic religious education and character building'],
+  [/ppkn|^pkn$|pendidikan\s*pancasila|pancasila/,'pancasila education'],
+  [/al\s*-?\s*qur\s*an|alquran|tahfi(d|z)/,"al-qur'an"],
+  [/bimbingan\s*(dan\s*)?konseling|^bk$|guidance/,'guidance & counselling']
+];
+function kunciMapelKlien(s){
+  var t=String(s==null?'':s).toLowerCase().replace(/[\u2019']/g,'').replace(/\([^)]*\)/g,' ').replace(/[^a-z0-9.& ]+/g,' ').replace(/\s+/g,' ').trim();
+  for(var i=0;i<ALIAS_MAPEL_KLIEN.length;i++) if(ALIAS_MAPEL_KLIEN[i][0].test(t)) return ALIAS_MAPEL_KLIEN[i][1];
+  return t;
+}
+selaraskanSemesterKlien=function(rapor,sem){
+  var K=S.kurikulum||{isi:{}};
+  var ju=rapor.jurusan||{};
+  var al=sv(ju.aliran)?ju.aliran:(sv(ju.xii)?ju.xii:(ju.xi||''));
+  var kunci=(sem==='s1'||sem==='s2')?'X':(al?al+'|'+((sem==='s3'||sem==='s4')?'XI':'XII'):'');
+  var baku=(K.isi||{})[kunci]||[];
+  var lama=rapor.sem[sem]||[];
+  if(!baku.length) return lama.filter(function(r){return r.nilai!==''&&r.nilai!=null});
+  var pakai={}, kLama=lama.map(function(r){return kunciMapelKlien(r.mapel)});
+  var cocok=baku.map(function(b){
+    for(var i=0;i<lama.length;i++) if(!pakai[i]&&String(lama[i].mapel||'').toLowerCase()===String(b.mapel).toLowerCase()){pakai[i]=1;return lama[i]}
+    return null;
+  });
+  baku.forEach(function(b,bi){
+    if(cocok[bi]) return;
+    var kb=kunciMapelKlien(b.mapel);
+    for(var i=0;i<lama.length;i++) if(!pakai[i]&&kLama[i]===kb){pakai[i]=1;cocok[bi]=lama[i];break}
+  });
+  var hasil=baku.map(function(b,bi){ var c=cocok[bi]; return {mapel:b.mapel,sks:b.sks,grup:b.grup,nilai:c&&c.nilai!==undefined?c.nilai:''} });
+  var kunciBaku={}; baku.forEach(function(b,bi){ kunciBaku[kunciMapelKlien(b.mapel)]=bi });
+  lama.forEach(function(r,i){
+    if(pakai[i]) return;
+    if(!(r.nilai!==''&&r.nilai!=null&&sv(r.mapel))) return;
+    var bi=kunciBaku[kLama[i]];
+    if(bi!==undefined){ if(hasil[bi].nilai===''||hasil[bi].nilai==null) hasil[bi].nilai=r.nilai; return }
+    hasil.push({mapel:r.mapel,sks:r.sks,nilai:r.nilai,grup:'Additional'});
+  });
+  return hasil;
+};
 /* @@V47-JS-SELESAI */
 
 /* =======================================================
