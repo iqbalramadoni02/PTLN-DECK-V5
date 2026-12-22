@@ -4532,6 +4532,56 @@ input.pw-teks::-ms-reveal{display:none}input[type=password]::-ms-reveal{display:
 .btn.wa{background:#25D366;color:#fff;border-color:#25D366}.btn.wa:hover{filter:brightness(.95)}
 .pt-umum textarea{min-height:150px}.pt-umum-ok{border:1px solid rgba(46,127,109,.35);background:rgba(46,127,109,.07);border-radius:10px;padding:10px 12px;font-size:12.5px}
 .pt-wa-prev{display:flex;flex-direction:column;gap:4px}.pt-wa-gelembung{background:#DCF8C6;color:#111;border-radius:10px 10px 10px 2px;padding:10px 12px;font-size:13px;line-height:1.5;max-height:240px;overflow:auto}
+.lg-grid.lg-logo{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:14px}
+.lg-t{position:relative}
+.lg-t>a{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16%;box-sizing:border-box;text-decoration:none;transition:transform .15s,box-shadow .15s,border-color .15s;overflow:hidden}
+.lg-t>a img{width:100%;height:100%;object-fit:contain;display:block}
+.lg-t>a:hover,.lg-t>a:focus-visible{transform:translateY(-3px);border-color:var(--sea);box-shadow:0 12px 26px -14px rgba(16,48,42,.5);outline:none}
+.lg-t>a::after{content:attr(data-nama);position:absolute;left:6px;right:6px;bottom:6px;background:rgba(16,48,42,.9);color:#fff;font-size:10.5px;line-height:1.25;padding:4px 6px;border-radius:8px;text-align:center;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s;pointer-events:none}
+.lg-t>a:hover::after,.lg-t>a:focus-visible::after{opacity:1;transform:none}
+.lg-inisial{font-weight:800;font-size:22px;letter-spacing:.04em;color:#3E5A53}
+.lg-t-adm{position:absolute;top:5px;right:5px;left:5px;display:flex;justify-content:flex-end;align-items:center;gap:4px;opacity:0;transition:opacity .15s}
+.lg-t:hover .lg-t-adm,.lg-t:focus-within .lg-t-adm{opacity:1}
+@media (hover:none){.lg-t-adm{opacity:1}}
+.lg-t-adm .lg-ubah,.lg-t-adm .lg-hapus{position:static;width:24px;height:24px}
+.lg-t-tanpa{margin-right:auto;background:#B4442F;color:#fff;font-size:9.5px;font-weight:700;border-radius:6px;padding:2px 5px;text-transform:uppercase;letter-spacing:.03em}
+.lg-t.tanpa>a{border-style:dashed}
+.lg-sisa{display:flex;flex-direction:column;gap:6px;max-height:50vh;overflow:auto}.lg-sisa>div{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:5px 0}
+.modal.tr-modal.pt-kelola-modal{max-width:min(1100px,96vw);width:96vw}
+.ptk-atas{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.ptk-massal{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin:8px 0 12px}
+.ptk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;max-height:62vh;overflow:auto;padding:2px}
+.ptk-k{position:relative;border:1px solid var(--line);border-radius:12px;background:var(--kartu);overflow:hidden;display:flex;flex-direction:column}
+.ptk-k.on{border-color:var(--gold);box-shadow:0 0 0 2px rgba(199,125,26,.3)}.ptk-k.rusak{border-color:rgba(180,68,47,.55)}.ptk-k.sem .ptk-img{opacity:.45}
+.ptk-cek{position:absolute;top:6px;left:6px;z-index:1;background:rgba(255,255,255,.92);border-radius:6px;padding:2px 4px;display:flex}
+.ptk-img{aspect-ratio:4/5;background:#EEF1F0;display:flex;align-items:center;justify-content:center;color:var(--tinta-2);font-size:12px}.ptk-img img{width:100%;height:100%;object-fit:cover;display:block}
+.ptk-t{padding:7px 9px 4px;display:flex;flex-direction:column;gap:4px}.ptk-t b{font-size:12.5px}
+.ptk-ls{display:flex;flex-wrap:wrap;gap:4px}.ptk-l{font-size:10px;font-weight:700;border-radius:6px;padding:2px 6px;background:#E8EDEB;color:#3E5A53}
+.ptk-l.ok{background:#E3F1EC;color:#2E7F6D}.ptk-l.sem{background:#EEE;color:#666}.ptk-l.kus{background:#FBF0DF;color:#A0661A}.ptk-l.rusak{background:#B4442F;color:#fff}.ptk-l.per{background:#FBF0DF;color:#A0661A}.ptk-l.sehat{background:#2E7F6D;color:#fff}
+.ptk-al{font-size:11px;color:#B4442F;line-height:1.3}
+.ptk-massal .btn:disabled{opacity:.45;background:var(--kartu);color:var(--tinta);border-color:var(--line)}
+.ptk-aksi{display:flex;gap:6px;padding:4px 9px 9px;margin-top:auto}.btn.bahaya,.btn.ghost.bahaya{color:#B4442F;border-color:rgba(180,68,47,.4)}
+.modal.tr-modal.ptr-modal .pc-l canvas{max-height:72vh;width:auto;cursor:move;background:#F3F5F4}
+.ptr .pc-r{max-height:74vh;overflow:auto}
+.pt-unis .pt-uni{border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:6px;background:rgba(0,0,0,.015)}
+.pt-unis .pt-uni+.pt-uni{margin-top:8px}.pt-uni input{width:100%;min-width:0}
+.pt-uni-h{display:flex;align-items:center;gap:8px}.pt-uni-a{margin-left:auto;display:flex;gap:4px}
+.pt-uni-a button{width:28px;height:26px;border:1px solid var(--line);border-radius:7px;background:var(--kartu);color:var(--tinta);cursor:pointer}.pt-uni-a button:disabled{opacity:.35;cursor:default}.pt-uni-a button.bahaya{color:#B4442F}
+.pt-unis .fl-pil{margin-top:8px}
+.lw .lw-rel{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x proximity}
+.lw-t{flex:0 0 150px;scroll-snap-align:start;border:1px solid var(--line);border-radius:12px;background:var(--kartu);padding:0;overflow:hidden;cursor:pointer;text-align:left;font:inherit;color:var(--tinta);transition:transform .15s,box-shadow .15s}
+.lw-t:hover,.lw-t:focus-visible{transform:translateY(-3px);box-shadow:0 12px 24px -14px rgba(16,48,42,.5);outline:none;border-color:var(--sea)}
+.lw-t img{width:100%;aspect-ratio:1080/1422;object-fit:cover;display:block;background:#EEF1F0}
+.lw-t span{display:flex;flex-direction:column;padding:6px 8px 8px;gap:1px}.lw-t b{font-size:12px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lw-t em{font-style:normal;font-size:11px;color:var(--tinta-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.modal.tr-modal.lw-modal{max-width:min(1100px,96vw);width:96vw}.modal.tr-modal.lw-modal-1{max-width:min(960px,96vw)}
+.lw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;max-height:68vh;overflow:auto;padding:2px}.lw-grid .lw-t{flex:auto}
+.lw-lihat{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+.lw-img{position:relative;flex:1 1 380px;display:flex;justify-content:center}.lw-img img{max-width:100%;max-height:74vh;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);display:block}
+.lw-img .spin{position:absolute;top:50%;left:50%;margin:-14px 0 0 -14px}
+.lw-nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(16,48,42,.78);color:#fff;font-size:26px;line-height:1;cursor:pointer}.lw-nav.kiri{left:6px}.lw-nav.kanan{right:6px}
+.lw-info{flex:1 1 240px;display:flex;flex-direction:column;gap:6px}.lw-info>b{font-size:18px}
+.lw-info ul{list-style:none;margin:4px 0;padding:0;display:flex;flex-direction:column;gap:8px}.lw-info li{display:flex;gap:8px;align-items:flex-start}.lw-info li span{display:flex;flex-direction:column}.lw-info small{color:var(--tinta-2);font-size:12px}
+.lw-aksi{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -4817,7 +4867,7 @@ var KEY='deckptln_token_v1';
    Ganti bila membuat deployment baru.
    ------------------------------------------------------- */
 var LAMBANG='<div class="lambang"><i class="logo-ptln" role="img" aria-label="PTLN DECK logo"></i></div>';
-var VERSI_UI='2026.12.21-65';
+var VERSI_UI='2026.12.22-67';
 var KUNCI_ALAMAT='deckptln_apiurl_v1';
 
 /* Alamat Web App boleh ditimpa dari dalam aplikasi. Berguna bila di Apps
@@ -31169,11 +31219,11 @@ function ptAset(id){
     if(lok&&lok.latar) return lok;
     return call('posterTemplatGambar',S.token,id).then(function(r){
       if(!r||!r.ok) throw new Error((r&&r.error)||'The poster design could not be downloaded.');
-      var v={latar:r.latar,depan:r.depan,logoS:r.logoS||''}; ptIdbSimpan('img:'+kunci,v); return v;
+      var v={latar:r.latar,depan:r.depan,logoS:r.logoS||'',kartu:r.kartu||''}; ptIdbSimpan('img:'+kunci,v); return v;
     });
   }).then(function(v){
-    return Promise.all([ptMuatGambar(v.latar),ptMuatGambar(v.depan),ptMuatGambar(v.logoS||'')]).then(function(im){
-      var o={id:id,meta:t.meta,latar:im[0],depan:im[1],logoS:im[2],nama:t.nama};
+    return Promise.all([ptMuatGambar(v.latar),ptMuatGambar(v.depan),ptMuatGambar(v.logoS||''),ptMuatGambar(v.kartu||'')]).then(function(im){
+      var o={id:id,meta:t.meta,latar:im[0],depan:im[1],logoS:im[2],kartu:im[3],nama:t.nama};
       try{ var c=document.createElement('canvas'); c.width=1; c.height=1; var g=c.getContext('2d'); g.drawImage(im[0],0,im[0].naturalHeight-6,im[0].naturalWidth,6,0,0,1,1); var d=g.getImageData(0,0,1,1).data; o.warnaBawah='rgb('+d[0]+','+d[1]+','+d[2]+')' }catch(e){ o.warnaBawah='#ffffff' }
       return o;
     });
@@ -31390,7 +31440,7 @@ function ptGambarFoto(g,meta,p,a,tahap){
   else if(tata==='menonjol'){ g.beginPath(); g.rect(0,0,meta.w,D.y+D.h); g.clip() }
   if(tata==='desain'&&p.hapusLatar) ptIsiLatarFoto(g,meta,p);
   if(!src){
-    if(f.jenis==='bingkai'){ g.fillStyle='rgba(0,0,0,.18)'; g.fillRect(f.x,f.y,f.w,f.h); g.fillStyle='rgba(255,255,255,.85)'; g.font='600 34px "Plus Jakarta Sans",Arial,sans-serif'; g.textAlign='center'; g.textBaseline='middle'; g.fillText('Photo',f.x+f.w/2,f.y+f.h/2) }
+    if(f.jenis==='bingkai'&&g.canvas&&g.canvas.id==='flKanvas'){ g.fillStyle='rgba(0,0,0,.18)'; g.fillRect(f.x,f.y,f.w,f.h); g.fillStyle='rgba(255,255,255,.85)'; g.font='600 34px "Plus Jakarta Sans",Arial,sans-serif'; g.textAlign='center'; g.textBaseline='middle'; g.fillText('Photo',f.x+f.w/2,f.y+f.h/2) }
     g.restore(); return;
   }
   var L=ptTaruh(meta,p,src);
@@ -31520,6 +31570,7 @@ function ptGambar(c,p,a){
   ptGambarFoto(g,meta,p,a,'bawah');
   if(T.depan) g.drawImage(T.depan,meta.depan.x,meta.depan.y,meta.depan.w,meta.depan.h);
   ptGambarFoto(g,meta,p,a,'atas');
+  try{ ptKartu(g,meta,p,a) }catch(e){ console.warn('kartu',e) }
   var kotak=[];
   try{ var src=ptFotoSumber(a,p); if(src){ var L=ptTaruh(meta,p,src), r=Math.abs(L.rot*Math.PI/180), w=Math.abs(L.w*Math.cos(r))+Math.abs(L.h*Math.sin(r)), h=Math.abs(L.w*Math.sin(r))+Math.abs(L.h*Math.cos(r));
     var bx0=L.cx-w/2, by0=L.cy-h/2, bx1=L.cx+w/2, by1=L.cy+h/2;
@@ -31762,7 +31813,7 @@ function ptImporBaca(file){
     if(!d||!d.length) throw new Error('This file is not a DECK PTLN poster template pack.');
     d=d.filter(function(x){ return x&&x.id&&x.meta&&x.latar });
     if(!d.length) throw new Error('No usable template in the pack.');
-    P.imp={berkas:file.name,antre:d,total:d.length,selesai:0,ok:0,lewat:0,gagal:[],sibuk:false,st:d.length+' designs ready to import.'};
+    P.imp={berkas:file.name,antre:d,total:d.length,selesai:0,ok:0,lewat:0,gagal:[],sibuk:false,st:d.length+' designs ready to import.'}; P.imp.hanyaIni=!!j.hanyaIni; P.imp.ids=d.map(function(x){ return x.id });
     s(); gambarView(); return ptImporJalan(false);
   }).catch(function(e){ s(true); toast(e instanceof SyntaxError?'This is not a valid JSON file.':e.message,true) });
 }
@@ -31772,7 +31823,7 @@ function ptImporJalan(ulang){
   I.sibuk=true; var daftar=I.antre.slice(), idx=0;
   function st(t){ I.st=t; var e=q('ptImpSt'); if(e) e.textContent=t; var b=document.querySelector('.pt-imp-bar div'); if(b) b.style.width=Math.round(100*I.selesai/Math.max(1,I.total))+'%' }
   function satu(t,coba){
-    return call('posterTemplatSimpan',S.token,{id:t.id,nama:t.nama,urut:t.urut,meta:t.meta,thumb:t.thumb,latar:t.latar,depan:t.depan,logoS:t.logoS||'',sidik:t.sidik}).then(function(r){
+    return call('posterTemplatSimpan',S.token,{id:t.id,nama:t.nama,urut:t.urut,meta:t.meta,thumb:t.thumb,latar:t.latar,depan:t.depan,logoS:t.logoS||'',kartu:t.kartu||'',sidik:t.sidik}).then(function(r){
       if(r&&r.ok) return r;
       if(r&&(r.sibuk||r.error==='SIBUK')&&coba<4) return new Promise(function(res){ setTimeout(res,1500*coba) }).then(function(){ return satu(t,coba+1) });
       throw new Error((r&&r.error)||'Not saved');
@@ -32471,7 +32522,7 @@ function ptUmumkan(b){
     prgSet(0.25,'Saving the flyer…');
     call('flyerSimpan',S.token,{kunci:F.kunci,pengaturan:Object.assign({},F.p),status:'Published'}).then(function(r){
       if(!r||!r.ok) throw new Error((r&&r.error)||'The flyer could not be saved.');
-      F.status=r.status; F.ubah=false; prgSet(0.5,'Publishing the announcement…');
+      F.status=r.status; F.ubah=false; prgSet(0.5,'Publishing the announcement…'); galeriKirimKanvas(F,c).catch(function(){});
       return call('posterUmumkan',S.token,{kunci:F.kunci,judul:judul,isi:isi,tujuan:tujuan,gambar:data,email:email});
     }).then(function(r){
       if(!r||!r.ok) throw new Error((r&&r.error)||'The announcement could not be published.');
@@ -32554,6 +32605,824 @@ function ptIsiPosterKabar(){
         '<label class="fl-geser">School logo border (follows the logo shape) <b id="ptLogoSBV">'+(Number(B.bingkai)||0)+'%</b><input type="range" min="0" max="15" step="0.5" value="'+(Number(B.bingkai)||0)+'" oninput="flSt().ptPilih={jenis:\'logoS\'};ptSetPilih(\'bingkai\',parseFloat(this.value));q(\'ptLogoSBV\').textContent=this.value+\'%\'"></label>':'')+'<label class="fl-geser">University logo size <b id="ptLogoSkV">'+Math.round(sk*100)+'%</b><input type="range" min="0.3" max="2.5" step="0.01" value="'+sk+'" oninput="flSt().ptPilih={jenis:\'logo\'};ptSetPilih(\'skala\',parseFloat(this.value));q(\'ptLogoSkV\').textContent=Math.round(this.value*100)+\'%\'"></label>'+h.slice(iL) }
     var iS=h.indexOf('<div class="fl-simpan">'); if(iS>=0) h=h.slice(0,iS)+ptUmumHtml()+h.slice(iS);
     return h;
+  };
+})();
+
+/* =======================================================
+   88. DIREKTORI LOGO KAMPUS · KELOLA & TAMBAH DESAIN POSTER (v66)
+   · Direktori universitas: hanya logo (kotak seragam), klik → situs resmi.
+     Kampus tanpa situs tersimpan → pencarian situs resmi (langsung ke hasil teratas).
+     Logo HD dimuat bertahap dan disimpan di peramban.
+   · Admin: "Find missing websites" mengisi situs resmi otomatis.
+   · Desain poster: kelola (cek kesehatan, sembunyikan, hapus satu/banyak)
+     dan tambah desain sendiri dari gambar (penyusun desain).
+   ======================================================= */
+['logoKampusBesarBanyak'].forEach(function(n){ API_BERKAS[n]=1 });
+function lgTautan(o){
+  var w=lgWeb(o); if(w) return {url:w,resmi:true};
+  return {url:'https://duckduckgo.com/?q='+encodeURIComponent('!ducky '+(o&&o.nama||'')+(o&&o.negara?' '+o.negara:'')+' official website'),resmi:false};
+}
+logoKampusHtml=function(nama,ukuran,kelas){
+  var o=cariLogo(nama); if(!o) return '';
+  var u=ukuran||22, t=lgTautan(o), img=o.kecil?'<img src="'+o.kecil+'" alt="" width="'+u+'" height="'+u+'" loading="lazy">':'<span class="lg-glob">'+ikon('kampus')+'</span>';
+  return '<a class="lg-a '+(kelas||'')+'" href="'+esc(t.url)+'" target="_blank" rel="noopener noreferrer" title="'+esc(o.nama)+(t.resmi?' — open the official website':' — find the official website')+'" style="--lg:'+u+'px" onclick="event.stopPropagation()">'+img+'</a>';
+};
+function lgSaring(){
+  var L=lgSt(), c=lgNorm(L.cari);
+  return L.daftar.filter(function(o){ return (!L.negara||o.negara===L.negara)&&(!c||lgNorm(o.nama+' '+(o.alias||[]).join(' ')+' '+o.negara).indexOf(c)>=0) })
+    .sort(function(a,b){ return (a.negara||'').localeCompare(b.negara||'')||a.nama.localeCompare(b.nama) });
+}
+lgGridHtml=function(d){
+  var admin=S.user&&S.user.role==='admin', L=lgSt(), B=L.besar||{};
+  if(L.muat&&!L.daftar.length) return '<div class="load" style="min-height:140px;grid-column:1/-1"><div class="spin"></div></div>';
+  if(!d.length) return '<div class="empty" style="grid-column:1/-1"><b>'+(L.daftar.length?'No university matches':'No university logos yet')+'</b>'+(L.daftar.length?'Change the search or the country.':(admin?'Import a JSON file with name, website and logo for each university.':'Your administrator will add them.'))+'</div>';
+  setTimeout(lgIsiBesar,30);
+  return d.map(function(o){
+    var t=lgTautan(o), src=B[o.id]||o.kecil, label=o.nama+(o.negara?' · '+o.negara:'');
+    var img=src?'<img src="'+src+'" alt="'+esc(o.nama)+'" loading="lazy" decoding="async" data-lgid="'+esc(o.id)+'">':'<span class="lg-inisial">'+esc(ptSingkatan(o.nama))+'</span>';
+    return '<div class="lg-t'+(t.resmi?'':' tanpa')+'"><a href="'+esc(t.url)+'" target="_blank" rel="noopener noreferrer" title="'+esc(label)+(t.resmi?' — open the official website':' — find the official website')+'" aria-label="'+esc(label)+'" data-nama="'+esc(o.nama)+'">'+img+'</a>'+
+      (admin?'<div class="lg-t-adm">'+(t.resmi?'':'<span class="lg-t-tanpa" title="No official website saved yet">no website</span>')+
+        '<button class="lg-ubah" title="Edit '+esc(o.nama)+'" onclick="lgTambahSatu(\''+esc(o.id)+'\')">✎</button><button class="lg-hapus" title="Remove '+esc(o.nama)+'" onclick="lgHapus(\''+esc(o.id)+'\')">×</button></div>':'')+'</div>';
+  }).join('');
+};
+lgSegarGrid=function(){ var g=q('lgGrid'); if(g) g.innerHTML=lgGridHtml(lgSaring()) };
+(function(){
+  var lamaView=viewKampusLogo;
+  viewKampusLogo=function(){
+    var h=lamaView.apply(this,arguments), L=lgSt(), admin=S.user&&S.user.role==='admin';
+    h=h.replace('Tap a logo to open the university’s official website. The same logos appear next to university names across DECK PTLN.','Tap a logo to go straight to the university’s official website.');
+    h=h.replace('class="lg-grid" id="lgGrid"','class="lg-grid lg-logo" id="lgGrid"');
+    if(admin){
+      var tanpa=L.daftar.filter(function(o){ return !lgWeb(o) }).length;
+      h=h.replace('<button class="btn ghost sm" onclick="lgTambahSatu()">','<button class="btn ghost sm" onclick="lgIsiWeb(this)" title="Fill the official websites that are still empty">'+ikon('segar')+'Find missing websites'+(tanpa?' ('+tanpa+')':'')+'</button><button class="btn ghost sm" onclick="lgTambahSatu()">');
+    }
+    return h;
+  };
+})();
+/** Logo HD (≤320 px) untuk kotak direktori — bertahap 30 per panggilan, disimpan di IndexedDB. */
+function lgIsiBesar(){
+  var L=lgSt(); if(L.besarSibuk||!S.token||!q('lgGrid')) return;
+  if(L.besarVersi!==L.versi){ L.besar={}; L.besarVersi=L.versi; L.besarIdb=false }
+  L.besar=L.besar||{};
+  var mulai=L.besarIdb?Promise.resolve():ptIdbAmbil('lgbesar').then(function(v){ L.besarIdb=true; if(v&&v.versi===L.versi&&v.peta){ Object.keys(v.peta).forEach(function(k){ if(!L.besar[k]) L.besar[k]=v.peta[k] }); lgTukarBesar() } });
+  L.besarSibuk=true;
+  mulai.then(function(){
+    var perlu=lgSaring().filter(function(o){ return !L.besar[o.id] }).map(function(o){ return o.id });
+    var grup=[]; for(var i=0;i<perlu.length;i+=30) grup.push(perlu.slice(i,i+30));
+    return grup.reduce(function(pr,ids){ return pr.then(function(){
+      if(!q('lgGrid')) return;
+      return call('logoKampusBesarBanyak',S.token,ids).then(function(r){ if(!r||!r.ok) return; Object.keys(r.besar||{}).forEach(function(k){ L.besar[k]=r.besar[k]||'' }); ids.forEach(function(k){ if(L.besar[k]===undefined) L.besar[k]='' }); lgTukarBesar() });
+    }) },Promise.resolve()).then(function(){ if(grup.length) ptIdbSimpan('lgbesar',{versi:L.versi,peta:L.besar}) });
+  }).catch(function(){}).then(function(){ L.besarSibuk=false });
+}
+function lgTukarBesar(){ var B=lgSt().besar||{}; document.querySelectorAll('#lgGrid img[data-lgid]').forEach(function(im){ var s=B[im.getAttribute('data-lgid')]; if(s&&im.getAttribute('src')!==s) im.src=s }) }
+function lgIsiWeb(btn,diam){
+  if(btn) btn.disabled=true;
+  var s=diam?function(){}:prgMulai('Finding the official websites…');
+  return call('logoKampusIsiWeb',S.token).then(function(r){
+    if(!r||!r.ok) throw new Error((r&&r.error)||'Websites could not be filled.');
+    s();
+    if(!diam){
+      if(!r.isi&&!r.sisa.length) toast('Every university already has its official website.');
+      else toast(r.isi+' website'+(r.isi===1?'':'s')+' filled.'+(r.sisa.length?' '+r.sisa.length+' still need one — use ✎ to add it.':''),!!r.sisa.length&&!r.isi);
+      if(r.sisa.length) lgSisaModal(r.sisa);
+    }
+    return lgMuat('',true);
+  }).catch(function(e){ s(true); if(!diam) toast(e.message,true) }).then(function(){ if(btn) btn.disabled=false; if(S.tab==='kampuslogo') gambarView() });
+}
+function lgSisaModal(nama){
+  var L=lgSt(), isi='<p class="hint">These universities still have no official website. Add it once and every logo across DECK PTLN opens it directly.</p><div class="lg-sisa">'+
+    nama.map(function(n){ var o=L.daftar.filter(function(x){ return x.nama===n })[0]; return '<div><span>'+esc(n)+'</span>'+(o?'<button class="btn ghost xs" data-id="'+esc(o.id)+'">✎ Add website</button>':'')+'</div>' }).join('')+'</div>';
+  var M=trModal('Universities without a website',isi,'<button class="btn gold" data-tutup2>Done</button>');
+  M.q('[data-tutup2]').onclick=M.tutup;
+  M.v.querySelectorAll('[data-id]').forEach(function(b){ b.onclick=function(){ M.tutup(); lgTambahSatu(b.getAttribute('data-id')) } });
+}
+(function(){
+  var lamaSimpan=lgImporSimpan;
+  lgImporSimpan=function(){ var r=lamaSimpan.apply(this,arguments); Promise.resolve(r).then(function(){ setTimeout(function(){ if(lgSt().daftar.some(function(o){ return !lgWeb(o) })) lgIsiWeb(null,true) },1500) }); return r };
+})();
+
+/* ---------- 88b. desain poster: pindah otomatis bila desain flyer sudah dihapus ---------- */
+(function(){
+  var lamaAset=flAset;
+  flAset=function(d,p){
+    if(ptAktif(p)){
+      var P=ptSt();
+      return ptDaftar().then(function(){
+        var ada=(P.daftar||[]).filter(function(t){ return t.aktif!==false });
+        if(!ptCari(ptId(p))&&ada.length){ p.templat='pt:'+ada[0].id; var F=flSt(); if(F.p===p) F.ubah=true }
+        return lamaAset.call(this,d,p);
+      });
+    }
+    return lamaAset.apply(this,arguments);
+  };
+})();
+
+/* ---------- 88c. kelola desain (admin) ---------- */
+function ptKSt(){ return S.ptK=S.ptK||{pilih:{},cek:{},filter:'semua',sibuk:false} }
+(function(){
+  var lamaPanel=ptPanelHtml;
+  ptPanelHtml=function(){
+    var h=lamaPanel.apply(this,arguments); if(!h) return h;
+    var P=ptSt(), n=(P.daftar||[]).length, sem=(P.daftar||[]).filter(function(t){ return t.aktif===false }).length;
+    return h.replace('<button class="btn ghost sm" onclick="ptDaftar(true)','<button class="btn ghost sm" onclick="ptRancangBuka()">'+ikon('plus')+'Add design</button>'+
+      '<button class="btn ghost sm" onclick="ptKelolaBuka()">'+ikon('perisai')+'Manage designs'+(n?' ('+n+(sem?' · '+sem+' hidden':'')+')':'')+'</button><button class="btn ghost sm" onclick="ptDaftar(true)');
+  };
+})();
+function ptKelolaBuka(){
+  var M=trModal('Manage poster designs','<div id="ptKIsi"></div>','<button class="btn ghost" data-tutup2>Close</button>','pt-kelola-modal');
+  M.q('[data-tutup2]').onclick=M.tutup; ptKSt().M=M;
+  ptDaftar(true).then(ptKelolaSegar);
+  ptKelolaSegar();
+}
+function ptKelolaSegar(){
+  var e=q('ptKIsi'); if(!e) return;
+  var K=ptKSt(), P=ptSt(), d=P.daftar||[], f=K.filter;
+  var rusak=function(t){ var c=K.cek[t.id]; return c&&c.st==='rusak' };
+  var n={semua:d.length,aktif:d.filter(function(t){ return t.aktif!==false }).length,sembunyi:d.filter(function(t){ return t.aktif===false }).length,rusak:d.filter(rusak).length,kustom:d.filter(function(t){ return /^kustom-/.test(t.id) }).length};
+  var tampil=d.filter(function(t){ return f==='semua'||(f==='aktif'&&t.aktif!==false)||(f==='sembunyi'&&t.aktif===false)||(f==='rusak'&&rusak(t))||(f==='kustom'&&/^kustom-/.test(t.id)) });
+  var dipilih=Object.keys(K.pilih).filter(function(k){ return K.pilih[k]&&ptCari(k) });
+  var sudahCek=Object.keys(K.cek).length;
+  var h='<div class="ptk-atas"><div class="fl-pil">'+[['semua','All'],['aktif','Shown'],['sembunyi','Hidden'],['rusak','Broken'],['kustom','Added by you']].map(function(x){ return '<button type="button" class="'+(f===x[0]?'on':'')+'" onclick="ptKSt().filter=\''+x[0]+'\';ptKelolaSegar()">'+x[1]+' ('+n[x[0]]+')</button>' }).join('')+'</div>'+
+    '<div class="pick"><button class="btn ghost sm" '+(K.sibuk?'disabled ':'')+'onclick="ptCekSemua()">'+ikon('perisai')+(sudahCek?'Check again':'Check all designs')+'</button><button class="btn ghost sm" onclick="ptRancangBuka()">'+ikon('plus')+'Add design</button></div></div>'+
+    '<p class="hint">Hidden designs stay saved but mentors no longer see them. Deleting removes the design and its pictures from Google Drive; flyers that used it switch to another design automatically.'+(sudahCek?'':' Press “Check all designs” to find broken ones.')+'</p>'+
+    '<div class="ptk-massal"><label class="al-cek"><input type="checkbox" '+(tampil.length&&tampil.every(function(t){ return K.pilih[t.id] })?'checked ':'')+'onchange="ptKPilihSemua(this.checked)"> Select all shown</label>'+
+      (n.rusak?'<button class="btn ghost xs" onclick="ptKPilihRusak()">Select the '+n.rusak+' broken</button>':'')+
+      '<span class="muted kecil">'+dipilih.length+' selected</span>'+
+      '<button class="btn ghost xs" '+(dipilih.length?'':'disabled ')+'onclick="ptKMassal(\'nonaktif\')">Hide</button><button class="btn ghost xs" '+(dipilih.length?'':'disabled ')+'onclick="ptKMassal(\'aktif\')">Show</button>'+
+      '<button class="btn ghost xs bahaya" '+(dipilih.length?'':'disabled ')+'onclick="ptKMassal(\'hapus\')">Delete</button></div>';
+  if(!P.daftar) h+='<div class="load" style="min-height:140px"><div class="spin"></div></div>';
+  else if(!tampil.length) h+='<div class="empty"><b>No design here</b>'+(f==='rusak'?(sudahCek?'All checked designs are fine.':'Check the designs first.'):'Change the filter or add a design.')+'</div>';
+  else h+='<div class="ptk-grid">'+tampil.map(function(t){
+    var c=K.cek[t.id], st=c?c.st:'', sem=t.aktif===false;
+    var lencana=(sem?'<span class="ptk-l sem">Hidden</span>':'<span class="ptk-l ok">Shown</span>')+(/^kustom-/.test(t.id)?'<span class="ptk-l kus">Yours</span>':'')+
+      (st==='rusak'?'<span class="ptk-l rusak" title="'+esc(c.alasan)+'">Broken</span>':st==='peringatan'?'<span class="ptk-l per" title="'+esc(c.alasan)+'">Check</span>':st==='ok'?'<span class="ptk-l sehat">OK</span>':st==='cek'?'<span class="ptk-l">Checking…</span>':'');
+    return '<div class="ptk-k'+(K.pilih[t.id]?' on':'')+(st==='rusak'?' rusak':'')+(sem?' sem':'')+'"><label class="ptk-cek"><input type="checkbox" '+(K.pilih[t.id]?'checked ':'')+'onchange="ptKSt().pilih[\''+esc(t.id)+'\']=this.checked;ptKelolaSegar()" aria-label="Select '+esc(t.nama)+'"></label>'+
+      '<div class="ptk-img">'+(t.thumb?'<img src="'+t.thumb+'" alt="" loading="lazy" onerror="ptKTandai(\''+esc(t.id)+'\',\'rusak\',\'The preview picture is broken.\')">':'<span>No preview</span>')+'</div>'+
+      '<div class="ptk-t"><b>'+esc(t.nama)+'</b><div class="ptk-ls">'+lencana+'</div>'+(c&&c.alasan&&st!=='ok'?'<div class="ptk-al">'+esc(c.alasan)+'</div>':'')+'</div>'+
+      '<div class="ptk-aksi">'+(sem?'<button class="btn ghost xs" onclick="ptKAtur(\''+esc(t.id)+'\',\'aktif\')">Show</button>':'<button class="btn ghost xs" onclick="ptKAtur(\''+esc(t.id)+'\',\'nonaktif\')">Hide</button>')+
+        '<button class="btn ghost xs bahaya" onclick="ptKAtur(\''+esc(t.id)+'\',\'hapus\')">Delete</button></div></div>';
+  }).join('')+'</div>';
+  e.innerHTML=h;
+}
+function ptKTandai(id,st,alasan){ var K=ptKSt(); K.cek[id]={st:st,alasan:alasan||''}; clearTimeout(K._t); K._t=setTimeout(ptKelolaSegar,60) }
+function ptKPilihSemua(v){ var K=ptKSt(); (ptSt().daftar||[]).forEach(function(t){ var f=K.filter, c=K.cek[t.id];
+  if(f==='semua'||(f==='aktif'&&t.aktif!==false)||(f==='sembunyi'&&t.aktif===false)||(f==='rusak'&&c&&c.st==='rusak')||(f==='kustom'&&/^kustom-/.test(t.id))) K.pilih[t.id]=v }); ptKelolaSegar() }
+function ptKPilihRusak(){ var K=ptKSt(); K.pilih={}; Object.keys(K.cek).forEach(function(k){ if(K.cek[k].st==='rusak') K.pilih[k]=true }); K.filter='rusak'; ptKelolaSegar() }
+var PT_K_KATA={aktif:'Show',nonaktif:'Hide',hapus:'Delete'};
+function ptKSelesai(r,pesan){
+  if(!r||!r.ok) throw new Error((r&&r.error)||'Not saved.');
+  var K=ptKSt(); Object.keys(K.pilih).forEach(function(k){ if(!K.pilih[k]) delete K.pilih[k] });
+  return ptDaftar(true).then(function(){ (ptSt().daftar||[]); Object.keys(K.pilih).forEach(function(k){ if(!ptCari(k)) delete K.pilih[k] }); Object.keys(K.cek).forEach(function(k){ if(!ptCari(k)) delete K.cek[k] });
+    toast(pesan); ptKelolaSegar(); if(S.tab==='flyer'&&!(flSt().kunci&&flSt().d)) gambarView() });
+}
+function ptKAtur(id,aksi){
+  var t=ptCari(id); if(!t) return;
+  function jalan(){ var s=prgMulai(PT_K_KATA[aksi]+' '+t.nama+'…');
+    call('posterTemplatAtur',S.token,id,aksi).then(function(r){ s(!(r&&r.ok)); return ptKSelesai(r,t.nama+(aksi==='hapus'?' deleted.':aksi==='nonaktif'?' hidden from mentors.':' shown to mentors.')) }).catch(function(e){ s(true); toast(e.message,true) }) }
+  if(aksi==='hapus') tanya('Delete the design “'+t.nama+'”? Its pictures are removed from Google Drive. This cannot be undone.',jalan,'Delete',true); else jalan();
+}
+function ptKMassal(aksi){
+  var K=ptKSt(), ids=Object.keys(K.pilih).filter(function(k){ return K.pilih[k]&&ptCari(k) }); if(!ids.length) return;
+  function jalan(){ var s=prgMulai(PT_K_KATA[aksi]+' '+ids.length+' design'+(ids.length===1?'':'s')+'…');
+    call('posterTemplatAturBanyak',S.token,ids,aksi).then(function(r){ s(!(r&&r.ok)); if(r&&r.ok&&aksi==='hapus') K.pilih={};
+      return ptKSelesai(r,ids.length+' design'+(ids.length===1?'':'s')+(aksi==='hapus'?' deleted.':aksi==='nonaktif'?' hidden.':' shown.')) }).catch(function(e){ s(true); toast(e.message,true) }) }
+  if(aksi==='hapus') tanya('Delete '+ids.length+' design'+(ids.length===1?'':'s')+'? Their pictures are removed from Google Drive. This cannot be undone.',jalan,'Delete',true); else jalan();
+}
+/** Cek kesehatan setiap desain: data tata letak, gambar latar & lapisan bisa dibuka, gambar tidak kosong. */
+function ptCekSatu(t){
+  var m=t.meta||{}, masalah=[], catat=[];
+  if(!(m.w>0&&m.h>0)) masalah.push('Size is missing.');
+  var f=m.foto; if(!f||!(f.w>20&&f.h>20)||f.x<-f.w||f.y<-f.h||f.x>m.w||f.y>m.h) masalah.push('The photo area is missing or outside the poster.');
+  var teks=m.teks||[]; if(!teks.some(function(s){ return s.f==='nama' })) catat.push('No student-name text.');
+  if(!teks.some(function(s){ return s.f==='kampus' })) catat.push('No university text.');
+  if(!t.thumb) catat.push('No preview picture.');
+  if(masalah.length) return Promise.resolve({st:'rusak',alasan:masalah.join(' ')});
+  return ptAset(t.id).then(function(T){
+    var L=T&&T.latar; if(!L||!(L.naturalWidth||L.width)) return {st:'rusak',alasan:'The background picture cannot be opened.'};
+    var c=document.createElement('canvas'); c.width=48; c.height=60; var g=c.getContext('2d'); g.drawImage(L,0,0,48,60); if(T.depan) g.drawImage(T.depan,m.depan.x*48/m.w,m.depan.y*60/m.h,m.depan.w*48/m.w,m.depan.h*60/m.h);
+    var dt=g.getImageData(0,0,48,60).data, mn=[255,255,255], mx=[0,0,0];
+    for(var i=0;i<dt.length;i+=4) for(var k=0;k<3;k++){ mn[k]=Math.min(mn[k],dt[i+k]); mx[k]=Math.max(mx[k],dt[i+k]) }
+    if(Math.max(mx[0]-mn[0],mx[1]-mn[1],mx[2]-mn[2])<12) return {st:'rusak',alasan:'The picture is blank (one flat colour).'};
+    return catat.length?{st:'peringatan',alasan:catat.join(' ')}:{st:'ok',alasan:''};
+  },function(e){ var P=ptSt(); Object.keys(P.aset).forEach(function(k){ if(k.indexOf(t.id+'|')===0) delete P.aset[k] }); return {st:'rusak',alasan:'The pictures cannot be downloaded ('+e.message+').'} });
+}
+function ptCekSemua(){
+  var K=ptKSt(); if(K.sibuk) return;
+  var d=(ptSt().daftar||[]).slice(); if(!d.length) return;
+  K.sibuk=true; var s=prgMulai('Checking designs…'), i=0, n=d.length;
+  d.forEach(function(t){ K.cek[t.id]={st:'cek',alasan:''} }); ptKelolaSegar();
+  d.reduce(function(pr,t){ return pr.then(function(){ return ptCekSatu(t).then(function(h){ K.cek[t.id]=h; i++; prgSet(i/n,'Checking designs '+i+'/'+n+'…'); ptKelolaSegar() }) }) },Promise.resolve())
+    .then(function(){ K.sibuk=false; s(); var r=d.filter(function(t){ return K.cek[t.id].st==='rusak' }).length;
+      toast(r?r+' broken design'+(r===1?'':'s')+' found — select them and delete or hide.':'All '+n+' designs are fine.',!!r); if(r) K.filter='rusak'; ptKelolaSegar() })
+    .catch(function(e){ K.sibuk=false; s(true); toast(e.message,true); ptKelolaSegar() });
+}
+
+/* ---------- 88d. tambah desain sendiri (penyusun desain) ---------- */
+var PT_R_TEKS=[
+  {f:'sekolah',label:'School name',on:true,ry:0.075,uk:28,berat:700,kapital:true},
+  {f:'nama',label:'Student name',on:true,ry:0.775,uk:50,berat:800,kapital:true},
+  {f:'kampus',label:'University',on:true,ry:0.835,uk:36,berat:700,kapital:false},
+  {f:'jurusan',label:'Major / programme',on:true,ry:0.88,uk:28,berat:500,kapital:false},
+  {f:'negaraIntake',label:'Country & intake',on:true,ry:0.92,uk:26,berat:500,kapital:false},
+  {f:'status',label:'Status tag',on:false,ry:0.16,uk:40,berat:800,kapital:true},
+  {f:'kaki',label:'Footer (class of)',on:false,ry:0.965,uk:22,berat:500,kapital:false,tpl:'Class of {tahun} · Overseas Study Program'}
+];
+var PT_R_CONTOH={nama:'Muhammad Fadhil Rahman',kampus:'Universiti Teknologi Malaysia (UTM)',program:'Computer Science',lokasi:'Malaysia · Intake 2027',negara:'Malaysia',kodeNegara:'MYS',statusTag:'Accepted',tahun:'2027',
+  sekolahNama:'SMAIT AL ITTIHAD',kakiTeks:'',logoKampus:true,bilahSosial:'sembunyi',fotoTata:'desain',hapusLatar:false,zoom:1,fx:0,fy:0,putar:0};
+function ptRSt(){ return S.ptR }
+function ptRancangBuka(){
+  S.ptR={img:null,mode:'',W:1080,H:1350,nama:'',pilih:'foto',logoSImg:null,
+    foto:{x:290,y:290,w:500,h:620,bentuk:'bulat',tepi:0,warnaTepi:'#FFFFFF'},
+    logo:{on:true,x:840,y:40,w:190,h:190},logoS:{on:false,x:50,y:40,w:200,h:130},
+    teks:PT_R_TEKS.map(function(t){ return {f:t.f,label:t.label,on:t.on,tpl:t.tpl||'',ry:t.ry,x:540,y:Math.round(1350*t.ry),uk:t.uk,berat:t.berat,kapital:t.kapital,warna:'#FFFFFF',huruf:'Montserrat',rata:'center',maks:920,bayang:false} })};
+  var isi='<div class="pc ptr"><div class="pc-l"><canvas id="ptRK" width="1080" height="1350" tabindex="0" aria-label="Design preview — drag the boxes to place them"></canvas><p class="hint" id="ptRHint">Choose the design picture to begin.</p></div><div class="pc-r" id="ptRPanel"></div></div>';
+  var M=trModal('Add a poster design',isi,'<button class="btn ghost" data-batal>Cancel</button><button class="btn gold" data-simpan disabled>'+ikon('centang')+'Save design</button>','pc-modal ptr-modal');
+  M.v.onclick=null; S.ptR.M=M;
+  M.q('[data-batal]').onclick=M.tutup;
+  M.q('[data-simpan]').onclick=function(){ ptRSimpan(this) };
+  ptRPanel(); ptRPasang(); ptRGambar();
+  /* logo sekolah dari desain yang sudah terpasang */
+  var ada=(ptSt().daftar||[]).filter(function(t){ return t.meta&&(t.meta.logoSekolah||[]).length })[0];
+  if(ada) ptAset(ada.id).then(function(T){ if(S.ptR&&T&&T.logoS){ S.ptR.logoSImg=T.logoS; S.ptR.logoS.on=true; var r=T.logoS.naturalWidth/T.logoS.naturalHeight||1.6; S.ptR.logoS.h=Math.round(S.ptR.logoS.w/r); ptRPanel(); ptRGambar() } }).catch(function(){});
+}
+function ptRLabel(k){ var R=ptRSt(); if(k==='foto') return 'Photo'; if(k==='logo') return 'University logo'; if(k==='logoS') return 'School logo'; var t=R.teks[+k.slice(2)]; return t?(t.f==='bebas'?'Text: '+(t.tpl||'').slice(0,18):t.label):'' }
+function ptRPanel(){
+  var R=ptRSt(), e=q('ptRPanel'); if(!R||!e) return;
+  var h='<label>Design picture (PNG or JPG — 1080×1350 recommended)<input type="file" id="ptRBerkas" accept="image/png,image/jpeg,image/webp"></label>'+
+    (R.mode==='transparan'?'<p class="pt-umum-ok">Transparent window found — the student photo shows through it.</p>':R.img?'<p class="hint">The photo is placed in the box you set. A PNG with a transparent window also works.</p>':'')+
+    '<label>Design name<input type="text" id="ptRNama" maxlength="60" value="'+esc(R.nama)+'" placeholder="e.g. Green Campus 2027"></label>';
+  if(R.img){
+    var chips=['foto','logo','logoS'].concat(R.teks.map(function(t,i){ return 't:'+i }));
+    h+='<div class="pt-sub">Parts of the design — tap to select, drag on the preview</div><div class="pt-chips">'+chips.map(function(k){
+      var on=k==='foto'?true:k==='logo'?R.logo.on:k==='logoS'?R.logoS.on:R.teks[+k.slice(2)].on;
+      if(k==='logoS'&&!R.logoSImg) return '';
+      return '<button type="button" class="pt-chip'+(R.pilih===k?' on':'')+(on?'':' redup')+'" onclick="ptRPilih(\''+k+'\')">'+esc(ptRLabel(k))+'</button>' }).join('')+
+      '<button type="button" class="pt-chip tambah" onclick="ptRTambahTeks()">+ Text</button></div>'+ptRAturHtml();
+  }
+  e.innerHTML=h;
+  var b=q('ptRBerkas'); if(b) b.onchange=function(){ ptRBaca(this.files[0]) };
+  var n=q('ptRNama'); if(n) n.oninput=function(){ R.nama=this.value; ptRSiap() };
+  ptRSiap();
+}
+function ptRAngka(id,l,v,ubah){ return '<label>'+l+'<input type="number" id="'+id+'" step="1" value="'+Math.round(v)+'" oninput="'+ubah+'"></label>' }
+function ptRAturHtml(){
+  var R=ptRSt(), k=R.pilih, h='<div class="pt-atur"><div class="pt-atur-j"><b>'+esc(ptRLabel(k))+'</b></div>';
+  if(k==='foto'){
+    var F=R.foto;
+    if(R.mode!=='transparan') h+='<div class="pt-sub">Frame shape</div><div class="fl-pil">'+[['kotak','Rectangle'],['bulat','Rounded'],['lingkaran','Circle'],['lengkung','Arch']].map(function(x){ return '<button type="button" class="'+(F.bentuk===x[0]?'on':'')+'" onclick="ptRSet(\'foto\',\'bentuk\',\''+x[0]+'\');ptRPanel()">'+x[1]+'</button>' }).join('')+'</div>'+
+      '<div class="pt-baris2"><label class="fl-geser">Border <b>'+F.tepi+' px</b><input type="range" min="0" max="30" step="1" value="'+F.tepi+'" oninput="ptRSet(\'foto\',\'tepi\',+this.value);this.previousElementSibling.textContent=this.value+\' px\'"></label><label>Border colour<input type="color" value="'+esc(F.warnaTepi)+'" oninput="ptRSet(\'foto\',\'warnaTepi\',this.value)"></label></div>';
+    h+='<div class="pc-ang">'+ptRAngka('ptRX','X',F.x,"ptRSet('foto','x',+this.value)")+ptRAngka('ptRY','Y',F.y,"ptRSet('foto','y',+this.value)")+ptRAngka('ptRW','Width',F.w,"ptRSet('foto','w',+this.value)")+ptRAngka('ptRH','Height',F.h,"ptRSet('foto','h',+this.value)")+'</div>'+
+      '<p class="hint">Drag the box to move it; drag a corner to resize.</p>';
+  } else if(k==='logo'||k==='logoS'){
+    var L=R[k];
+    h+='<label class="al-cek"><input type="checkbox"'+(L.on?' checked':'')+' onchange="ptRSet(\''+k+'\',\'on\',this.checked);ptRPanel()"> Show on this design</label>'+
+      '<div class="pc-ang">'+ptRAngka('ptRX','X',L.x,"ptRSet('"+k+"','x',+this.value)")+ptRAngka('ptRY','Y',L.y,"ptRSet('"+k+"','y',+this.value)")+ptRAngka('ptRW','Width',L.w,"ptRSet('"+k+"','w',+this.value)")+ptRAngka('ptRH','Height',L.h,"ptRSet('"+k+"','h',+this.value)")+'</div>';
+  } else {
+    var i=+k.slice(2), t=R.teks[i], set=function(kk,v){ return "ptRSet('"+k+"','"+kk+"',"+v+")" };
+    h+='<label class="al-cek"><input type="checkbox"'+(t.on?' checked':'')+' onchange="'+set('on','this.checked')+';ptRPanel()"> Show on this design</label>'+
+      (t.f==='bebas'||t.f==='kaki'?'<label>Text<input type="text" value="'+esc(t.tpl)+'" oninput="'+set('tpl','this.value')+'"><span class="hint">You can use {nama} {kampus} {jurusan} {negara} {tahun} {sekolah}.</span></label>':'')+
+      '<div class="pt-baris2"><label>Font<select onchange="'+set('huruf','this.value')+'">'+PT_HURUF_PILIH.map(function(f){ return '<option'+(f===t.huruf?' selected':'')+'>'+esc(f)+'</option>' }).join('')+'</select></label>'+
+      '<label>Colour<input type="color" value="'+esc(t.warna)+'" oninput="'+set('warna','this.value')+'"></label></div>'+
+      '<label class="fl-geser">Size <b>'+t.uk+' px</b><input type="range" min="12" max="140" step="1" value="'+t.uk+'" oninput="'+set('uk','+this.value')+';this.previousElementSibling.textContent=this.value+\' px\'"></label>'+
+      '<div class="fl-pil">'+[['left','Left'],['center','Centre'],['right','Right']].map(function(x){ return '<button type="button" class="'+(t.rata===x[0]?'on':'')+'" onclick="'+set('rata',"'"+x[0]+"'")+';ptRPanel()">'+x[1]+'</button>' }).join('')+
+        '<button type="button" class="'+(t.berat>=700?'on':'')+'" onclick="'+set('berat',t.berat>=700?400:800)+';ptRPanel()"><b>B</b></button><button type="button" class="'+(t.kapital?'on':'')+'" onclick="'+set('kapital',!t.kapital)+';ptRPanel()">AA</button>'+
+        '<button type="button" class="'+(t.bayang?'on':'')+'" onclick="'+set('bayang',!t.bayang)+';ptRPanel()">Shadow</button></div>'+
+      '<div class="pc-ang">'+ptRAngka('ptRX','X',t.x,set('x','+this.value'))+ptRAngka('ptRY','Y',t.y,set('y','+this.value'))+'</div>'+
+      '<label class="fl-geser">Max width <b>'+Math.round(t.maks)+' px</b><input type="range" min="120" max="'+R.W+'" step="10" value="'+t.maks+'" oninput="'+set('maks','+this.value')+';this.previousElementSibling.textContent=this.value+\' px\'"></label>'+
+      (t.f==='bebas'?'<div class="fl-pil"><button type="button" onclick="ptRHapusTeks('+i+')">Remove this text</button></div>':'');
+  }
+  return h+'</div>';
+}
+function ptRSet(k,kk,v){
+  var R=ptRSt(); if(!R) return;
+  var o=k==='foto'?R.foto:k==='logo'?R.logo:k==='logoS'?R.logoS:R.teks[+k.slice(2)];
+  if(typeof v==='number'&&!isFinite(v)) return;
+  o[kk]=v; if(kk==='w'||kk==='h') o[kk]=Math.max(30,v);
+  if(kk==='huruf'){ ptHuruf({teks:[{huruf:v,berat:o.berat}]}).then(ptRGambar) }
+  if(kk==='berat') ptHuruf({teks:[{huruf:o.huruf,berat:v}]}).then(ptRGambar);
+  ptRGambar();
+}
+function ptRPilih(k){ var R=ptRSt(); R.pilih=k; ptRPanel(); ptRGambar() }
+function ptRTambahTeks(){ var R=ptRSt(); R.teks.push({f:'bebas',label:'Text',on:true,tpl:'Barakallahu fiik',x:R.W/2,y:Math.round(R.H*0.5),uk:34,berat:700,kapital:false,warna:'#FFFFFF',huruf:'Montserrat',rata:'center',maks:Math.round(R.W*0.8),bayang:false}); R.pilih='t:'+(R.teks.length-1); ptRPanel(); ptRGambar() }
+function ptRHapusTeks(i){ var R=ptRSt(); R.teks.splice(i,1); R.pilih='foto'; ptRPanel(); ptRGambar() }
+function ptRSiap(){ var R=ptRSt(), b=R&&R.M&&R.M.q('[data-simpan]'); if(b) b.disabled=!(R.img&&String(R.nama).trim().length>=2) }
+/** Baca gambar desain → lebar 1080 px; PNG berjendela transparan → jendela menjadi bingkai foto. */
+function ptRBaca(file){
+  var R=ptRSt(); if(!file||!R) return;
+  if(!/^image\//.test(file.type||'')){ toast('Choose a PNG or JPG picture.',true); return }
+  var s=prgMulai('Reading the design…'), fr=new FileReader();
+  fr.onerror=function(){ s(true); toast('That picture could not be read.',true) };
+  fr.onload=function(){ ptMuatGambar(fr.result).then(function(im){
+    var iw=im.naturalWidth, ih=im.naturalHeight; if(iw<400||ih<400) throw new Error('The picture is too small — use at least 1080 px wide.');
+    var W=1080, H=Math.round(W*ih/iw); if(H<700||H>2000) throw new Error('Use a portrait or square poster (for example 1080×1350).');
+    var c=document.createElement('canvas'); c.width=W; c.height=H; var g=c.getContext('2d'); g.imageSmoothingQuality='high'; g.drawImage(im,0,0,W,H);
+    R.img=c; R.W=W; R.H=H; R.mode='gambar'; if(!R.nama) R.nama=String(file.name||'').replace(/\.[a-z0-9]+$/i,'').replace(/[_-]+/g,' ').slice(0,60);
+    /* jendela transparan */
+    if(/png|webp/.test(file.type)){
+      var sk=4, w2=Math.round(W/sk), h2=Math.round(H/sk), c2=document.createElement('canvas'); c2.width=w2; c2.height=h2; var g2=c2.getContext('2d'); g2.drawImage(c,0,0,w2,h2);
+      var dt=g2.getImageData(0,0,w2,h2).data, x0=w2, y0=h2, x1=-1, y1=-1, n=0;
+      for(var y=0;y<h2;y++) for(var x=0;x<w2;x++){ if(dt[(y*w2+x)*4+3]<40){ n++; if(x<x0) x0=x; if(y<y0) y0=y; if(x>x1) x1=x; if(y>y1) y1=y } }
+      if(n>w2*h2*0.02&&n<w2*h2*0.85){ R.mode='transparan'; R.foto={x:x0*sk,y:y0*sk,w:(x1-x0+1)*sk,h:(y1-y0+1)*sk,bentuk:'kotak',tepi:0,warnaTepi:'#FFFFFF'} }
+    }
+    if(R.mode==='gambar'){ R.foto.x=Math.round(W*0.27); R.foto.w=Math.round(W*0.46); R.foto.y=Math.round(H*0.2); R.foto.h=Math.round(H*0.5) }
+    R.teks.forEach(function(t){ if(t.ry) t.y=Math.round(H*t.ry); t.warna=ptRKontras(c,t.x,t.y,t.maks) });
+    R.logo.x=W-R.logo.w-40; R.logoS.y=40;
+    s(); ptRPanel(); ptRGambar(); ptHuruf({teks:[{huruf:'Montserrat',berat:800},{huruf:'Montserrat',berat:700},{huruf:'Montserrat',berat:500}]}).then(ptRGambar);
+    var hint=q('ptRHint'); if(hint) hint.textContent='Drag the photo box, logos and texts to place them. Corners of the photo and logo boxes resize them.';
+  }).catch(function(e){ s(true); toast(e.message,true) }) };
+  fr.readAsDataURL(file);
+}
+/** Warna teks yang terbaca di atas latar (putih atau hijau tua). */
+function ptRKontras(c,x,y,w){
+  try{ var g=c.getContext('2d'), d=g.getImageData(Math.max(0,Math.round(x-w/4)),Math.max(0,Math.round(y-20)),Math.max(1,Math.round(w/2)),40).data, t=0, n=0;
+    for(var i=0;i<d.length;i+=16){ t+=0.2126*d[i]+0.7152*d[i+1]+0.0722*d[i+2]; n++ } return (t/n)>150?'#10302A':'#FFFFFF' }catch(e){ return '#FFFFFF' }
+}
+function ptRWarnaAuto(c,F){
+  try{ var d=c.getContext('2d').getImageData(Math.round(F.x),Math.round(F.y),Math.max(1,Math.round(F.w)),Math.max(1,Math.round(F.h))).data, r=0, g=0, b=0, n=0;
+    for(var i=0;i<d.length;i+=40){ if(d[i+3]<40) continue; r+=d[i]; g+=d[i+1]; b+=d[i+2]; n++ }
+    if(!n) return ['#EEF2F5','#D9E1E8'];
+    var hex=function(v){ return ('0'+Math.max(0,Math.min(255,Math.round(v))).toString(16)).slice(-2) }, campur=function(k){ return '#'+hex(r/n+(255-r/n)*k)+hex(g/n+(255-g/n)*k)+hex(b/n+(255-b/n)*k) };
+    return [campur(0.72),campur(0.5)];
+  }catch(e){ return ['#EEF2F5','#D9E1E8'] }
+}
+function ptRJalur(g,F,x,y,w,h){
+  g.beginPath();
+  if(F.bentuk==='lingkaran') g.ellipse(x+w/2,y+h/2,w/2,h/2,0,0,Math.PI*2);
+  else if(F.bentuk==='lengkung'){ var r=w/2; g.moveTo(x,y+h); g.lineTo(x,y+Math.min(r,h)); g.arc(x+r,y+Math.min(r,h),r,Math.PI,0); g.lineTo(x+w,y+h); g.closePath() }
+  else if(F.bentuk==='bulat'&&g.roundRect) g.roundRect(x,y,w,h,Math.min(w,h)*0.12);
+  else g.rect(x,y,w,h);
+}
+/** Susun templat (meta + gambar) dari keadaan penyusun. */
+function ptRTemplat(){
+  var R=ptRSt(), W=R.W, H=R.H, F=R.foto, fx=Math.round(F.x), fy=Math.round(F.y), fw=Math.round(F.w), fh=Math.round(F.h), latar=R.img, depan=null, Dm;
+  var la=ptRWarnaAuto(R.img,F);
+  if(R.mode==='transparan'){
+    latar=document.createElement('canvas'); latar.width=W; latar.height=H; var gl=latar.getContext('2d'), gr=gl.createLinearGradient(0,fy,0,fy+fh); gr.addColorStop(0,la[0]); gr.addColorStop(1,la[1]); gl.fillStyle=gr; gl.fillRect(0,0,W,H);
+    depan=R.img; Dm={x:0,y:0,w:W,h:H};
+  } else {
+    Dm={x:fx,y:fy,w:fw,h:fh};
+    if(F.bentuk!=='kotak'||F.tepi>0){
+      depan=document.createElement('canvas'); depan.width=fw; depan.height=fh; var gd=depan.getContext('2d');
+      gd.drawImage(R.img,fx,fy,fw,fh,0,0,fw,fh);
+      gd.globalCompositeOperation='destination-out'; ptRJalur(gd,F,0,0,fw,fh); gd.fill(); gd.globalCompositeOperation='source-over';
+      if(F.tepi>0){ var t=F.tepi; gd.save(); ptRJalur(gd,F,t/2,t/2,fw-t,fh-t); gd.lineWidth=t; gd.strokeStyle=F.warnaTepi; gd.stroke(); gd.restore() }
+    }
+  }
+  var teks=R.teks.filter(function(t){ return t.on }).map(function(t){
+    return {f:t.f,tpl:t.f==='bebas'||t.f==='kaki'?t.tpl:'',contoh:'',x:Math.round(t.x),y:Math.round(t.y),uk:t.uk,warna:t.warna,garis:'',huruf:t.huruf,berat:t.berat,miring:false,rata:t.rata,
+      maks:Math.round(t.maks),asli:0,baris:t.f==='kampus'||t.f==='bebas'?2:1,jarak:0,sudut:0,kapital:!!t.kapital,tengah:false,kotak:null,bayang:t.bayang?{dx:2,dy:3,warna:'rgba(0,0,0,0.45)'}:null};
+  });
+  var meta={w:W,h:H,gelap:false,foto:{x:fx,y:fy,w:fw,h:fh,jenis:'bingkai',latarAuto:la,putar:null,sudut:0,lw:fw,lh:fh,cincin:false},depan:Dm,
+    logo:R.logo.on?[{x:Math.round(R.logo.x),y:Math.round(R.logo.y),w:Math.round(R.logo.w),h:Math.round(R.logo.h)}]:[],
+    logoSekolah:R.logoS.on&&R.logoSImg?[{x:Math.round(R.logoS.x),y:Math.round(R.logoS.y),w:Math.round(R.logoS.w),h:Math.round(R.logoS.h)}]:[],teks:teks};
+  return {meta:meta,latar:latar,depan:depan,logoS:R.logoS.on?R.logoSImg:null};
+}
+function ptRGambar(){
+  var R=ptRSt(), c=q('ptRK'); if(!R||!c) return;
+  var g=c.getContext('2d');
+  if(!R.img){ c.width=1080; c.height=1350; g.fillStyle='#F3F5F4'; g.fillRect(0,0,1080,1350); g.fillStyle='#5B6B66'; g.font='600 40px "Plus Jakarta Sans",Arial,sans-serif'; g.textAlign='center'; g.fillText('Choose the design picture',540,660); g.font='500 28px "Plus Jakarta Sans",Arial,sans-serif'; g.fillText('PNG or JPG · 1080 × 1350',540,710); R.kotak=[]; return }
+  var B=ptRTemplat(), a={pt:{id:'_rancang',nama:R.nama,meta:B.meta,latar:B.latar,depan:B.depan,logoS:B.logoS},foto:null};
+  try{ ptGambar(c,PT_R_CONTOH,a) }catch(e){ console.warn(e) }
+  /* kotak tiap bagian untuk dipilih/digeser */
+  var kot=[{k:'foto',x:R.foto.x,y:R.foto.y,w:R.foto.w,h:R.foto.h,ubah:true}];
+  if(R.logo.on) kot.push({k:'logo',x:R.logo.x,y:R.logo.y,w:R.logo.w,h:R.logo.h,ubah:true});
+  if(R.logoS.on&&R.logoSImg) kot.push({k:'logoS',x:R.logoS.x,y:R.logoS.y,w:R.logoS.w,h:R.logoS.h,ubah:true});
+  var cc=document.createElement('canvas').getContext('2d'), j=0;
+  R.teks.forEach(function(t,i){ if(!t.on) return; var s=B.meta.teks[j++]; var b=null; try{ b=ptTeks(cc,s,PT_R_CONTOH) }catch(e){} if(b) kot.push({k:'t:'+i,x:b.x-6,y:b.y-6,w:b.w+12,h:b.h+12}) });
+  R.kotak=kot;
+  kot.forEach(function(o){ var on=o.k===R.pilih; g.save(); g.setLineDash(on?[14,8]:[6,8]); g.lineWidth=on?4:2; g.strokeStyle=on?'#E8A13C':'rgba(255,255,255,.75)'; g.shadowColor='rgba(0,0,0,.5)'; g.shadowBlur=3; g.strokeRect(o.x,o.y,o.w,o.h);
+    if(on&&o.ubah){ g.setLineDash([]); g.fillStyle='#E8A13C'; [[o.x,o.y],[o.x+o.w,o.y],[o.x,o.y+o.h],[o.x+o.w,o.y+o.h]].forEach(function(p){ g.fillRect(p[0]-11,p[1]-11,22,22) }) }
+    g.restore() });
+  ptRAngkaSegar();
+}
+function ptRAngkaSegar(){
+  var R=ptRSt(), k=R.pilih, o=k==='foto'?R.foto:k==='logo'?R.logo:k==='logoS'?R.logoS:R.teks[+String(k).slice(2)]; if(!o) return;
+  [['ptRX','x'],['ptRY','y'],['ptRW','w'],['ptRH','h']].forEach(function(p){ var e=q(p[0]); if(e&&document.activeElement!==e&&o[p[1]]!==undefined) e.value=Math.round(o[p[1]]) });
+}
+function ptRPasang(){
+  var c=q('ptRK'); if(!c) return;
+  var seret=null;
+  function titik(ev){ var r=c.getBoundingClientRect(); return {x:(ev.clientX-r.left)*c.width/r.width,y:(ev.clientY-r.top)*c.height/r.height,sk:c.width/r.width} }
+  function obj(k){ var R=ptRSt(); return k==='foto'?R.foto:k==='logo'?R.logo:k==='logoS'?R.logoS:R.teks[+k.slice(2)] }
+  c.addEventListener('pointerdown',function(ev){
+    var R=ptRSt(); if(!R||!R.img) return;
+    var t=titik(ev), tol=16*t.sk, kena=null, sudut='';
+    var sel=(R.kotak||[]).filter(function(o){ return o.k===R.pilih&&o.ubah })[0];
+    if(sel){ [['nw',sel.x,sel.y],['ne',sel.x+sel.w,sel.y],['sw',sel.x,sel.y+sel.h],['se',sel.x+sel.w,sel.y+sel.h]].forEach(function(p){ if(!sudut&&Math.abs(t.x-p[1])<tol&&Math.abs(t.y-p[2])<tol) sudut=p[0] }); if(sudut) kena=sel }
+    if(!kena){ for(var i=R.kotak.length-1;i>=0;i--){ var o=R.kotak[i]; if(t.x>=o.x&&t.x<=o.x+o.w&&t.y>=o.y&&t.y<=o.y+o.h){ kena=o; break } } }
+    if(!kena) return;
+    ev.preventDefault(); c.setPointerCapture&&c.setPointerCapture(ev.pointerId);
+    if(R.pilih!==kena.k){ R.pilih=kena.k; ptRPanel() }
+    var o=obj(kena.k); seret={k:kena.k,sudut:sudut,x:t.x,y:t.y,o0:{x:o.x,y:o.y,w:o.w,h:o.h}};
+    ptRGambar();
+  });
+  c.addEventListener('pointermove',function(ev){
+    if(!seret) return; var R=ptRSt(), t=titik(ev), dx=t.x-seret.x, dy=t.y-seret.y, o=obj(seret.k), a=seret.o0; if(!o) return;
+    if(!seret.sudut){ o.x=Math.round(a.x+dx); o.y=Math.round(a.y+dy) }
+    else {
+      var x0=a.x, y0=a.y, x1=a.x+a.w, y1=a.y+a.h;
+      if(/w/.test(seret.sudut)) x0=Math.min(x1-30,a.x+dx); if(/e/.test(seret.sudut)) x1=Math.max(x0+30,x1+dx);
+      if(/n/.test(seret.sudut)) y0=Math.min(y1-30,a.y+dy); if(/s/.test(seret.sudut)) y1=Math.max(y0+30,y1+dy);
+      if(seret.k!=='foto'||R.foto.bentuk==='lingkaran'&&ev.shiftKey){ var r=a.w/a.h, nw=x1-x0, nh=nw/r; if(/n/.test(seret.sudut)) y0=y1-nh; else y1=y0+nh }
+      o.x=Math.round(x0); o.y=Math.round(y0); o.w=Math.round(x1-x0); o.h=Math.round(y1-y0);
+    }
+    ptRGambar();
+  });
+  function lepas(){ if(seret){ seret=null; ptRGambar() } }
+  c.addEventListener('pointerup',lepas); c.addEventListener('pointercancel',lepas);
+  c.addEventListener('keydown',function(ev){
+    var R=ptRSt(); if(!R||!R.img||!/^Arrow/.test(ev.key)) return; ev.preventDefault();
+    var o=obj(R.pilih), d=ev.shiftKey?10:1; if(!o) return;
+    if(ev.key==='ArrowLeft') o.x-=d; if(ev.key==='ArrowRight') o.x+=d; if(ev.key==='ArrowUp') o.y-=d; if(ev.key==='ArrowDown') o.y+=d; ptRGambar();
+  });
+}
+function ptRKeData(c,jenis,mutu,batas){
+  var u=c.toDataURL(jenis,mutu); if(u.length<=batas) return u;
+  var w=c.toDataURL('image/webp',0.9); if(/^data:image\/webp/.test(w)&&w.length<=batas) return w;
+  return c.toDataURL('image/jpeg',0.86);
+}
+function ptRKanvas(im){ if(!im) return null; if(im.getContext) return im; var c=document.createElement('canvas'); c.width=im.naturalWidth||im.width; c.height=im.naturalHeight||im.height; c.getContext('2d').drawImage(im,0,0); return c }
+function ptRSimpan(btn){
+  var R=ptRSt(); if(!R||!R.img) return;
+  var nama=String(R.nama||'').replace(/\s+/g,' ').trim(); if(nama.length<2){ toast('Give the design a name.',true); return }
+  var B=ptRTemplat(); if(!B.meta.teks.some(function(t){ return t.f==='nama' })){ toast('Turn on the Student name text — every poster needs it.',true); return }
+  btn.disabled=true;
+  var s=prgMulai('Saving the design…');
+  try{
+    var latar=ptRKeData(ptRKanvas(B.latar),'image/jpeg',0.93,4200000);
+    var depan=B.depan?ptRKeData(ptRKanvas(B.depan),'image/png',1,4200000):'';
+    if(depan&&/^data:image\/jpeg/.test(depan)) depan=ptRKanvas(B.depan).toDataURL('image/webp',0.8);
+    var logoS=B.logoS?ptRKanvas(B.logoS).toDataURL('image/png'):'';
+    var c=document.createElement('canvas'), a={pt:{id:'_rancang',meta:B.meta,latar:B.latar,depan:B.depan,logoS:B.logoS},foto:null};
+    ptGambar(c,PT_R_CONTOH,a);
+    var t=document.createElement('canvas'); t.width=216; t.height=Math.round(216*B.meta.h/B.meta.w); t.getContext('2d').drawImage(c,0,0,B.meta.w,B.meta.h,0,0,t.width,t.height);
+    var thumb=t.toDataURL('image/jpeg',0.82); if(thumb.length>44000) thumb=t.toDataURL('image/jpeg',0.6);
+  }catch(e){ s(true); btn.disabled=false; toast('The design could not be prepared: '+e.message,true); return }
+  var id='kustom-'+Date.now().toString(36), urut=1000+(ptSt().daftar||[]).length;
+  call('posterTemplatSimpan',S.token,{id:id,nama:nama,urut:urut,meta:B.meta,thumb:thumb,latar:latar,depan:depan,logoS:logoS,sidik:id}).then(function(r){
+    if(!r||!r.ok) throw new Error((r&&r.error)||'The design was not saved.');
+    s(); R.M.tutup(); S.ptR=null; toast('Design “'+nama+'” added — mentors can choose it now.');
+    return ptDaftar(true).then(function(){ ptKelolaSegar(); if(S.tab==='flyer') gambarView() });
+  }).catch(function(e){ s(true); btn.disabled=false; toast(e.message,true) });
+}
+
+/* =======================================================
+   89. TEMPLAT SMAIT 01–10: KARTU UNIVERSITAS 1–3 · DINDING LoA DI HOME (v67)
+   · Templat v2 (meta.kartu + sprite kartu): bagian universitas bisa 1, 2
+     atau 3 kampus — tata letak menyesuaikan otomatis (kolom/baris/kisi).
+   · Editor: daftar "Universities on the poster" (tambah, hapus, urutkan,
+     isi dari deck), logo tiap kampus dari direktori.
+   · Flyer terbit → poster disimpan ke Dinding LoA; Home menampilkan
+     daftar poster siswa yang sudah mendapat LoA untuk semua peran.
+   ======================================================= */
+['galeriPosterSimpan','galeriLoAGambar','galeriLoA'].forEach(function(n){ API_BERKAS[n]=1 });
+var PT_UNI_MAKS=3;
+/** Daftar kampus flyer (maks 3). Flyer lama tanpa daftar → kampus utama. */
+function ptUnis(p){
+  var u=(p&&Array.isArray(p.unis)?p.unis:[]).filter(function(x){ return x&&String(x.kampus||'').trim() }).slice(0,PT_UNI_MAKS);
+  if(!u.length&&p&&p.kampus) u=[{kampus:p.kampus,jurusan:p.program||'',negara:p.negara||'',intake:p.tahun||'',nomor:''}];
+  return u;
+}
+function ptUnisDeck(d,p){
+  var x=(d&&d.data)||{}, th=String((p&&p.tahun)||x.angkatan||'').match(/\d{4}/), intake=th?th[0]:'';
+  var L=(x.kampusList&&x.kampusList.length?x.kampusList:[{kampus:x.kampus,negara:x.negara,jurusan:x.jurusan}]).filter(function(u){ return u&&u.kampus });
+  return L.slice(0,PT_UNI_MAKS).map(function(u){ return {kampus:u.kampus,jurusan:u.jurusan||'',negara:u.negara||'',intake:intake,nomor:''} });
+}
+(function(){
+  var lamaBawaan=flBawaan;
+  flBawaan=function(d){ var b=lamaBawaan.apply(this,arguments); b.unis=ptUnisDeck(d,b); return b };
+  var lamaNilai=ptNilai;
+  ptNilai=function(s,p){ if(s&&s.f==='_nilai') return s._v||''; return lamaNilai.apply(this,arguments) };
+  var lamaHuruf=ptHuruf;
+  ptHuruf=function(meta){
+    var t=(meta&&meta.teks||[]).slice();
+    if(meta&&meta.kartu) (meta.kartu.item||[]).forEach(function(it){ (it.teks||[]).forEach(function(s){ t.push(s) }) });
+    return lamaHuruf.call(this,Object.assign({},meta,{teks:t}));
+  };
+})();
+/** Posisi kartu untuk n kampus (n < jumlah slot → ditata ulang di tengah area). */
+function ptKartuPosisi(K,n){
+  var it=K.item, sl=K.slot, ar=K.area, w=it[0].w, h=it[0].h, maks=sl.length;
+  if(n>=maks) return sl.slice(0,n).map(function(s){ return {x:s[0],y:s[1]} });
+  var cx=(ar[0]+ar[2])/2, cy=(ar[1]+ar[3])/2, out=[], i;
+  if(K.susun==='kolom'){
+    var py=sl[1][1]-sl[0][1], tinggi=py*(n-1)+h, y0=K.rata==='atas'?sl[0][1]:cy-tinggi/2;
+    for(i=0;i<n;i++) out.push({x:sl[0][0],y:y0+i*py});
+  } else if(K.susun==='baris'){
+    if(K.dua==='tepi'&&maks>=3) return n===1?[{x:sl[1][0],y:sl[1][1]}]:[{x:sl[0][0],y:sl[0][1]},{x:sl[2][0],y:sl[2][1]}];
+    var px=sl[1][0]-sl[0][0], lebar=px*(n-1)+w, x0=cx-lebar/2;
+    for(i=0;i<n;i++) out.push({x:x0+i*px,y:sl[0][1]});
+  } else {
+    if(n===3) return [{x:sl[0][0],y:sl[0][1]},{x:sl[1][0],y:sl[1][1]},{x:cx-w/2,y:sl[2][1]}];
+    if(n===2) return [{x:sl[0][0],y:cy-h/2},{x:sl[1][0],y:cy-h/2}];
+    return [{x:cx-w/2,y:cy-h/2}];
+  }
+  return out;
+}
+function ptKartuNilai(f,u,s,i){
+  var intake=String(u.intake||'').trim();
+  switch(f){
+    case 'kampus': return u.kampus||'';
+    case 'jurusan': return u.jurusan||'';
+    case 'negaraIntake': return [u.negara,intake?'Intake '+intake:''].filter(Boolean).join(' • ');
+    case 'negara': return u.negara||'';
+    case 'intake': return intake?'Intake '+intake:'';
+    case 'nomor': var no=String(u.nomor||'').trim(), t=String(s.tpl||'LoA 0'+(i+1)+': {nomor}');
+      return no?t.replace('{nomor}',no):t.replace(/\s*[:·•-]?\s*\{nomor\}/,'').trim();
+  }
+  return '';
+}
+/** Gambar kartu universitas (sprite + logo + teks) untuk templat v2. */
+function ptKartu(g,meta,p,a){
+  var K=meta.kartu, T=a&&a.pt; if(!K||!T||!T.kartu) return [];
+  var U=ptUnis(p); if(!U.length) U=[{kampus:p.kampus||'University',jurusan:p.program||'',negara:p.negara||'',intake:p.tahun||''}];
+  var n=Math.min(U.length,K.item.length,PT_UNI_MAKS), pos=ptKartuPosisi(K,n), sk=Math.max(0.3,Number((ptAturLogo(p,T.id)||{}).skala)||1), kotak=[];
+  pos.forEach(function(P,i){
+    var it=K.item[i], u=U[i]; if(!it) return;
+    g.drawImage(T.kartu,it.s[0],it.s[1],it.s[2],it.s[3],P.x,P.y,it.w,it.h);
+    if(it.logo&&p.logoKampus!==false){
+      var L=it.logo, lx=P.x+L[0]-it.x, ly=P.y+L[1]-it.y, im=a.unisIm&&a.unisIm[i];
+      var bw=L[2]*0.86*sk, bh=L[3]*0.86*sk, cx=lx+L[2]/2, cy=ly+L[3]/2;
+      if(im&&(im.naturalWidth||im.width)){
+        var iw=im.naturalWidth||im.width, ih=im.naturalHeight||im.height, s=Math.min(bw/iw,bh/ih);
+        ptGambarHalus(g,im,cx-iw*s/2,cy-ih*s/2,iw*s,ih*s);
+      } else {
+        var warna=((it.teks||[]).filter(function(t){ return t.f==='kampus' })[0]||{}).warna||'#1E3A34';
+        g.save(); g.fillStyle=warna; g.textAlign='center'; g.textBaseline='middle';
+        var ini=ptSingkatan(u.kampus), uk=Math.min(bh*0.42,bw*0.9/Math.max(2,ini.length*0.62));
+        g.font='800 '+uk.toFixed(1)+'px "Montserrat","Plus Jakarta Sans",Arial,sans-serif'; g.fillText(ini,cx,cy); g.restore();
+      }
+    }
+    (it.teks||[]).forEach(function(s){
+      var v=ptKartuNilai(s.f,u,s,i); if(!v) return;
+      var s2=Object.assign({},s,{f:'_nilai',_v:v,x:P.x+s.x,y:P.y+s.y});
+      try{ ptTeks(g,s2,p) }catch(e){}
+    });
+    kotak.push({x:P.x,y:P.y,w:it.w,h:it.h});
+  });
+  var pm=K.pemisah;
+  if(pm) for(var i=1;i<pos.length;i++){
+    var A=pos[i-1], B=pos[i]; if(Math.abs(A.y-B.y)>2) continue;
+    var xm=(A.x+K.item[i-1].w+B.x)/2, dy=K.slot[0][1];
+    g.save(); g.strokeStyle=pm.warna||'#C9A13B'; g.lineWidth=pm.lebar||2; g.beginPath(); g.moveTo(xm,A.y+pm.y0-dy); g.lineTo(xm,A.y+pm.y1-dy); g.stroke(); g.restore();
+  }
+  return kotak;
+}
+/* ---------- logo tiap kampus ---------- */
+function ptMuatLogoUnis(p){
+  return Promise.all(ptUnis(p).map(function(u){ return flLogoBesar(flCariLogoBaris(u.kampus)).catch(function(){ return null }) }));
+}
+(function(){
+  var lamaAset=flAset;
+  flAset=function(d,p){
+    return lamaAset.apply(this,arguments).then(function(a){
+      if(!a||!a.pt||!a.pt.meta||!a.pt.meta.kartu) return a;
+      return ptMuatLogoUnis(p).then(function(im){ a.unisIm=im; a.unisKunci=ptUnis(p).map(function(u){ return u.kampus }).join('|'); return a });
+    });
+  };
+})();
+var _ptUniT=null;
+function ptUniSegarLogo(){
+  var F=flSt(); if(!F.aset||!F.p) return;
+  var k=ptUnis(F.p).map(function(u){ return u.kampus }).join('|'); if(F.aset.unisKunci===k) return;
+  ptMuatLogoUnis(F.p).then(function(im){ if(!F.aset) return; F.aset.unisIm=im; F.aset.unisKunci=k; flGambarUlang() });
+}
+/* ---------- editor: daftar kampus ---------- */
+function ptUnisHtml(){
+  var F=flSt(), p=F.p, d=(F.d&&F.d.data)||{}, T=F.aset&&F.aset.pt, K=T&&T.meta.kartu; if(!K) return '';
+  if(!Array.isArray(p.unis)) p.unis=ptUnis(p).slice();
+  var adaNomor=(K.item||[]).some(function(it){ return (it.teks||[]).some(function(s){ return s.f==='nomor' }) });
+  var L=p.unis, deck=(d.kampusList||[]).map(function(u){ return u.kampus }).filter(Boolean);
+  var h='<fieldset class="pt-unis" id="ptUnis"><legend>Universities on the poster ('+L.length+' of '+PT_UNI_MAKS+')</legend>'+
+    '<p class="hint">Add up to 3 universities. With fewer, the cards are re-arranged neatly by themselves.</p>'+
+    '<datalist id="ptUniList">'+deck.map(function(n){ return '<option value="'+esc(n)+'">' }).join('')+'</datalist>';
+  L.forEach(function(u,i){
+    function inp(k,ph,lebar){ return '<input type="text" value="'+esc(u[k]||'')+'" placeholder="'+esc(ph)+'"'+(k==='kampus'?' list="ptUniList"':'')+' oninput="ptUniSet('+i+',\''+k+'\',this.value)" aria-label="'+esc(ph)+' '+(i+1)+'"'+(lebar?' style="'+lebar+'"':'')+'>' }
+    var ada=!!flCariLogoBaris(u.kampus);
+    h+='<div class="pt-uni"><div class="pt-uni-h"><b>'+(i+1)+'.</b>'+(u.kampus?(logoKampusHtml(u.kampus,22)||'<span class="muted kecil">no logo yet</span>'):'')+
+      '<span class="pt-uni-a"><button type="button" title="Move up" '+(i?'':'disabled ')+'onclick="ptUniGeser('+i+',-1)">↑</button><button type="button" title="Move down" '+(i<L.length-1?'':'disabled ')+'onclick="ptUniGeser('+i+',1)">↓</button>'+
+      '<button type="button" title="Remove" class="bahaya" '+(L.length>1?'':'disabled ')+'onclick="ptUniHapus('+i+')">×</button></span></div>'+
+      inp('kampus','University name')+'<div class="pt-baris2">'+inp('jurusan','Major / programme')+inp('negara','Country')+'</div>'+
+      '<div class="pt-baris2">'+inp('intake','Intake year (e.g. 2027)')+(adaNomor?inp('nomor','LoA letter number'):'<span></span>')+'</div>'+
+      (u.kampus&&!ada?'<p class="hint">Not in the University directory yet — its initials are shown instead of a logo.</p>':'')+'</div>';
+  });
+  h+='<div class="fl-pil"><button type="button" '+(L.length<PT_UNI_MAKS?'':'disabled ')+'onclick="ptUniTambah()">+ Add university</button>'+
+    (deck.length?'<button type="button" onclick="ptUniDeck()">↻ Fill from the deck</button>':'')+'</div></fieldset>';
+  return h;
+}
+function ptUniUlang(){ var e=q('ptUnis'); if(e){ var dv=document.createElement('div'); dv.innerHTML=ptUnisHtml(); e.replaceWith(dv.firstElementChild) } var F=flSt(); F.ubah=true; ptUniSegarLogo(); flGambarUlang() }
+function ptUniSet(i,k,v){
+  var F=flSt(); if(!F.p||!F.p.unis||!F.p.unis[i]) return;
+  F.p.unis[i][k]=v; F.ubah=true;
+  if(i===0&&k==='kampus') F.p.kampus=v;
+  clearTimeout(_ptUniT); _ptUniT=setTimeout(function(){ if(k==='kampus') ptUniSegarLogo(); flGambarUlang() },120);
+}
+function ptUniTambah(){ var F=flSt(); if(F.p.unis.length>=PT_UNI_MAKS) return; var th=String(F.p.tahun||'').match(/\d{4}/); F.p.unis.push({kampus:'',jurusan:'',negara:'',intake:th?th[0]:'',nomor:''}); ptUniUlang();
+  setTimeout(function(){ var e=document.querySelectorAll('#ptUnis .pt-uni'); e=e[e.length-1]; if(e){ var i=e.querySelector('input'); if(i) i.focus() } },30) }
+function ptUniHapus(i){ var F=flSt(); if(F.p.unis.length<=1) return; F.p.unis.splice(i,1); ptUniUlang() }
+function ptUniGeser(i,d){ var L=flSt().p.unis, j=i+d; if(j<0||j>=L.length) return; var t=L[i]; L[i]=L[j]; L[j]=t; ptUniUlang() }
+function ptUniDeck(){ var F=flSt(); F.p.unis=ptUnisDeck(F.d,F.p); if(F.p.unis[0]) F.p.kampus=F.p.unis[0].kampus; ptUniUlang(); toast('Universities filled from the deck.') }
+(function(){
+  var lamaEd=ptViewEditor;
+  ptViewEditor=function(){
+    var h=lamaEd.apply(this,arguments), F=flSt(), T=F.aset&&F.aset.pt;
+    if(!(T&&T.meta&&T.meta.kartu)) return h;
+    h=h.replace(/<label>University<input type="text"[^>]*><\/label>/,'');
+    var i=h.indexOf('<fieldset><legend>Texts');
+    return i>=0?h.slice(0,i)+ptUnisHtml()+h.slice(i):h;
+  };
+})();
+
+/* ---------- terbit → Dinding LoA ---------- */
+function galeriKirimKanvas(F,c){
+  var d=(F.d&&F.d.data)||{};
+  var q2=0.9, data=c.toDataURL('image/jpeg',q2); while(data.length>5600000&&q2>0.6){ q2-=0.08; data=c.toDataURL('image/jpeg',q2) }
+  var m=document.createElement('canvas'), lb=300; m.width=lb; m.height=Math.round(lb*c.height/c.width); var g=m.getContext('2d'); g.imageSmoothingQuality='high'; g.drawImage(c,0,0,m.width,m.height);
+  var mini=m.toDataURL('image/jpeg',0.8); if(mini.length>58000) mini=m.toDataURL('image/jpeg',0.62);
+  var unis=ptUnis(F.p); if(!unis.length) unis=(d.kampusList||[]).slice(0,3);
+  var info={kelas:d.sumber==='alumni'?('Alumni '+(d.angkatan||'')).trim():(d.kelas||''),angkatan:String(F.p.tahun||d.angkatan||''),unis:unis.map(function(u){ return {kampus:u.kampus,negara:u.negara||'',jurusan:u.jurusan||''} })};
+  return call('galeriPosterSimpan',S.token,F.kunci,data,mini,info).then(function(r){ if(!r||!r.ok) throw new Error((r&&r.error)||'Not saved to the LoA wall'); galSt().waktu=0; return true });
+}
+function galeriKirim(F){
+  if(!F.aset||!F.p) return Promise.resolve(false);
+  var c=document.createElement('canvas');
+  try{ flGambar(c,F.p,F.aset) }catch(e){ return Promise.reject(e) }
+  return galeriKirimKanvas(F,c);
+}
+flSimpan=function(status,b){
+  var F=flSt(), p=Object.assign({},F.p), terbit=status==='Published';
+  if(b) b.disabled=true;
+  var s=terbit?prgMulai('Publishing the flyer…'):function(){};
+  call('flyerSimpan',S.token,{kunci:F.kunci,pengaturan:p,status:status}).then(function(r){
+    if(!r||!r.ok){ if(b) b.disabled=false; s(true); return trGagal(r) }
+    F.status=r.status; F.ubah=false; (F.kandidat||[]).forEach(function(x){ if(x.kunci===F.kunci){ x.status=r.status; x.diperbarui=r.diperbarui } });
+    if(!terbit){ if(b) b.disabled=false; toast('Draft saved.'); gambarView(); flGambarUlang(); return }
+    prgSet(0.5,'Putting the poster on the LoA wall…');
+    return galeriKirim(F).then(function(){ return true },function(e){ toast('Published, but the LoA wall was not updated: '+e.message,true); return false }).then(function(ok){
+      if(b) b.disabled=false; s();
+      toast('Flyer published — '+(F.d.data.nama||'the student')+' can download it from their Account page'+(ok?', and it is on the LoA wall in Home.':'.'));
+      gambarView(); flGambarUlang();
+    });
+  }).catch(function(e){ if(b) b.disabled=false; s(true); tangani(e) });
+};
+/** Flyer yang sudah terbit sebelum v67 → digambar & dimasukkan ke Dinding LoA. */
+function galeriBangun(btn){
+  var F=flSt(), G=galSt(), ada={}; (G.poster||[]).forEach(function(x){ ada[x.kunci]=1 });
+  var antre=(F.kandidat||[]).filter(function(x){ return x.status==='Published'&&!ada[x.kunci] });
+  if(!antre.length){ toast('Every published flyer is already on the LoA wall.'); return }
+  if(btn) btn.disabled=true;
+  var s=prgMulai('Adding posters to the LoA wall…'), ok=0, gagal=0, i=0;
+  antre.reduce(function(pr,x){ return pr.then(function(){
+    i++; prgSet(i/antre.length,'Poster '+i+' of '+antre.length+'…');
+    return call('flyerData',S.token,x.kunci).then(function(r){
+      if(!r||!r.ok) throw new Error('no data');
+      var p=Object.assign(flBawaan(r),r.pengaturan||{});
+      return flAset(r,p).then(function(a){ var c=document.createElement('canvas'); flGambar(c,p,a); return galeriKirimKanvas({kunci:x.kunci,p:p,d:r,aset:a},c) });
+    }).then(function(){ ok++ },function(){ gagal++ });
+  }) },Promise.resolve()).then(function(){
+    s(gagal>0&&!ok); if(btn) btn.disabled=false;
+    toast(ok+' poster'+(ok===1?'':'s')+' added to the LoA wall.'+(gagal?' '+gagal+' could not be drawn — open and publish them again.':''),!!gagal&&!ok);
+    galMuat(true);
+  });
+}
+(function(){
+  var lamaFlyer=viewFlyer;
+  viewFlyer=function(){
+    var h=lamaFlyer.apply(this,arguments), F=flSt();
+    if(F.kunci&&F.d) return h;
+    return h.replace('<div class="pick"><button class="btn ghost sm" onclick="flSt().kandidat=null;gambarView()">','<div class="pick"><button class="btn ghost sm" onclick="galeriBangun(this)" title="Put flyers published earlier on the LoA wall in Home">'+ikon('unggah')+'Update LoA wall</button><button class="btn ghost sm" onclick="flSt().kandidat=null;gambarView()">');
+  };
+})();
+/* paket "hanya ini": tawarkan menyembunyikan desain lama setelah impor */
+(function(){
+  var lamaJalan=ptImporJalan;
+  ptImporJalan=function(){
+    var I=ptSt().imp;
+    return lamaJalan.apply(this,arguments).then(function(){
+      if(!I||!I.hanyaIni||I.gagal.length||I.sudahTanya) return;
+      I.sudahTanya=true;
+      var ids=I.ids||[], lain=(ptSt().daftar||[]).filter(function(t){ return ids.indexOf(t.id)<0&&t.aktif!==false });
+      if(!lain.length) return;
+      tanya('Use only the '+ids.length+' new designs? The other '+lain.length+' designs are hidden from mentors (not deleted — you can show them again in Manage designs).',function(){
+        var s=prgMulai('Hiding the other designs…');
+        call('posterTemplatAturBanyak',S.token,lain.map(function(t){ return t.id }),'nonaktif').then(function(r){ s(!(r&&r.ok)); if(!r||!r.ok) throw new Error((r&&r.error)||'Not saved'); return ptDaftar(true) })
+          .then(function(){ toast('Only the '+ids.length+' new designs are shown now.'); gambarView() }).catch(function(e){ toast(e.message,true) });
+      },'Use only these');
+    });
+  };
+})();
+
+/* ---------- Dinding LoA di Home ---------- */
+function galSt(){ return S.galeri=S.galeri||{versi:'',poster:null,muat:false,waktu:0,cari:'',angkatan:'',besar:{}} }
+function galMuat(paksa){
+  var G=galSt(); if(G.muat||!S.token) return;
+  if(!paksa&&G.poster&&Date.now()-G.waktu<45000) return;
+  G.muat=true;
+  var awal=G.poster?Promise.resolve():ptIdbAmbil('galeri').then(function(v){ if(v&&v.poster&&!G.poster){ G.poster=v.poster; G.versi=v.versi; galSegarBlok() } });
+  awal.then(function(){ return call('galeriLoA',S.token,paksa?'':G.versi) }).then(function(r){
+    G.muat=false; G.waktu=Date.now(); if(!r||!r.ok) return;
+    if(!r.sama){ G.poster=r.poster||[]; G.versi=r.versi; ptIdbSimpan('galeri',{versi:G.versi,poster:G.poster}) }
+    else if(!G.poster) G.poster=[];
+    galSegarBlok();
+  }).catch(function(){ G.muat=false });
+}
+function galSegarBlok(){ var e=q('lwBlok'); if(e){ var d=document.createElement('div'); d.innerHTML=galBlok(); var b=d.firstElementChild; if(b) e.replaceWith(b); else e.remove() } }
+function galUnisTeks(x){ var u=x.unis||[]; return u.length?u[0].kampus+(u.length>1?' +'+(u.length-1):''):'' }
+function galBlok(){
+  var G=galSt(), d=G.poster, staf=bimbing();
+  if(!d) return '<div id="lwBlok" class="card lw"><div class="load" style="min-height:120px"><div class="spin"></div></div></div>';
+  if(!d.length) return staf?'<div id="lwBlok" class="card lw"><div class="judul-baris"><div><div class="eyebrow">LoA wall</div><h2>Congratulations to our students</h2><div class="sub">Posters of published congratulation flyers appear here for every student, parent and teacher.</div></div>'+
+    '<button class="btn ghost sm" onclick="pindah(\'flyer\')">'+ikon('kampus')+'Congratulation flyers</button></div></div>':'<div id="lwBlok" hidden></div>';
+  var nUni=0; d.forEach(function(x){ nUni+=(x.unis||[]).length });
+  var h='<div id="lwBlok" class="card lw"><div class="judul-baris"><div><div class="eyebrow">LoA wall · '+d.length+' student'+(d.length===1?'':'s')+' · '+nUni+' LoA'+(nUni===1?'':'s')+'</div><h2>🎓 Congratulations to our students</h2>'+
+    '<div class="sub">Students who have received a Letter of Acceptance. Tap a poster to see it full size.</div></div>'+
+    '<button class="btn ghost sm" onclick="galSemua()">See all '+d.length+'</button></div>'+
+    '<div class="lw-rel" role="list">'+d.slice(0,14).map(function(x,i){ return galTile(x,i) }).join('')+'</div></div>';
+  return h;
+}
+function galTile(x,i){
+  return '<button type="button" class="lw-t" role="listitem" onclick="galLihat(\''+esc(x.kunci)+'\')" title="'+esc(x.nama+' — '+(x.unis||[]).map(function(u){ return u.kampus }).join(', '))+'">'+
+    '<img src="'+x.mini+'" alt="LoA poster of '+esc(x.nama)+'" loading="lazy"><span><b>'+esc(x.nama)+'</b><em>'+esc(galUnisTeks(x))+'</em></span></button>';
+}
+function galSaring(){
+  var G=galSt(), c=lgNorm(G.cari);
+  return (G.poster||[]).filter(function(x){ return (!G.angkatan||x.angkatan===G.angkatan)&&(!c||lgNorm(x.nama+' '+x.kelas+' '+(x.unis||[]).map(function(u){ return u.kampus+' '+u.negara }).join(' ')).indexOf(c)>=0) });
+}
+function galSemua(){
+  var G=galSt(), th={}; (G.poster||[]).forEach(function(x){ if(x.angkatan) th[x.angkatan]=1 });
+  var isi='<div class="filters"><input type="search" id="lwCari" placeholder="Search a student, university or country…" value="'+esc(G.cari)+'" aria-label="Search">'+
+    (Object.keys(th).length>1?'<select id="lwTh" aria-label="Class of"><option value="">All years</option>'+Object.keys(th).sort().reverse().map(function(t){ return '<option'+(G.angkatan===t?' selected':'')+'>'+esc(t)+'</option>' }).join('')+'</select>':'')+'</div>'+
+    '<div class="lw-grid" id="lwGrid"></div>';
+  var M=trModal('LoA wall — '+(G.poster||[]).length+' students',isi,'','lw-modal');
+  function isiGrid(){ var d=galSaring(); M.q('#lwGrid').innerHTML=d.length?d.map(function(x,i){ return galTile(x,i) }).join(''):'<div class="empty"><b>No poster matches</b>Change the search.</div>' }
+  M.q('#lwCari').oninput=function(){ G.cari=this.value; isiGrid() };
+  var sel=M.q('#lwTh'); if(sel) sel.onchange=function(){ G.angkatan=this.value; isiGrid() };
+  isiGrid();
+}
+function galGambar(kunci){
+  var G=galSt(); if(G.besar[kunci]) return G.besar[kunci];
+  G.besar[kunci]=call('galeriLoAGambar',S.token,kunci).then(function(r){ if(!r||!r.ok) throw new Error((r&&r.error)||'The poster could not be opened.'); return r.gambar });
+  G.besar[kunci].catch(function(){ delete G.besar[kunci] });
+  return G.besar[kunci];
+}
+function galTeksWA(x){
+  var u=x.unis||[];
+  return '🎓 *Selamat & sukses, '+x.nama+'!*\n\nDiterima di:\n'+u.map(function(v){ return '• '+v.kampus+(v.negara?' ('+v.negara+')':'') }).join('\n')+'\n\nBarakallahu fiik! 🤲\n— SMAIT AL ITTIHAD\n#SMAITAlIttihad #GoGlobal';
+}
+function galLihat(kunci){
+  var d=galSaring().length&&galSaring().some(function(x){ return x.kunci===kunci })?galSaring():(galSt().poster||[]);
+  var i=d.findIndex(function(x){ return x.kunci===kunci }); if(i<0) return;
+  var ada=document.querySelector('.veil .lw-lihat'); if(ada) ada.closest('.veil').remove();
+  var x=d[i];
+  var isi='<div class="lw-lihat"><div class="lw-img"><img src="'+x.mini+'" alt="LoA poster of '+esc(x.nama)+'" id="lwBesar"><div class="spin" id="lwSpin"></div>'+
+    (i>0?'<button type="button" class="lw-nav kiri" aria-label="Previous" data-ke="'+esc(d[i-1].kunci)+'">‹</button>':'')+(i<d.length-1?'<button type="button" class="lw-nav kanan" aria-label="Next" data-ke="'+esc(d[i+1].kunci)+'">›</button>':'')+'</div>'+
+    '<div class="lw-info"><b>'+esc(x.nama)+'</b>'+(x.kelas?'<span class="muted">'+esc(x.kelas)+'</span>':'')+
+    '<ul>'+(x.unis||[]).map(function(u){ return '<li>'+(logoKampusHtml(u.kampus,22)||'🎓')+'<span>'+esc(u.kampus)+(u.jurusan?'<small>'+esc(u.jurusan)+'</small>':'')+(u.negara?'<small>'+esc(u.negara)+'</small>':'')+'</span></li>' }).join('')+'</ul>'+
+    '<div class="lw-aksi"><button type="button" class="btn wa sm" data-wa>'+ikon('kirim')+'Share to WhatsApp</button><button type="button" class="btn ghost sm" data-unduh>'+ikon('unduh')+'Download</button><button type="button" class="btn ghost sm" data-salin>📋 Copy message</button></div></div></div>';
+  var M=trModal('LoA wall · '+(i+1)+' of '+d.length,isi,'','lw-modal lw-modal-1');
+  var data='';
+  galGambar(x.kunci).then(function(u){ data=u; var im=M.q('#lwBesar'); if(im) im.src=u; var sp=M.q('#lwSpin'); if(sp) sp.remove() },function(e){ var sp=M.q('#lwSpin'); if(sp) sp.remove(); toast(e.message,true) });
+  M.v.querySelectorAll('[data-ke]').forEach(function(b){ b.onclick=function(){ M.tutup(); galLihat(b.getAttribute('data-ke')) } });
+  M.v.addEventListener('keydown',function(e){ var b=e.key==='ArrowLeft'?M.q('.lw-nav.kiri'):e.key==='ArrowRight'?M.q('.lw-nav.kanan'):null; if(b) b.click() });
+  var nama=slug('poster loa '+x.nama).slice(0,70)+'.jpg';
+  function ambilBlob(){ return (data?Promise.resolve(data):galGambar(x.kunci)).then(function(u){ data=u; return ptDataKeBlob(u) }) }
+  M.q('[data-unduh]').onclick=function(){ ambilBlob().then(function(b){ unduhBlob(b,nama) }).catch(function(e){ toast(e.message,true) }) };
+  M.q('[data-salin]').onclick=function(){ ptSalinTeks(galTeksWA(x)) };
+  M.q('[data-wa]').onclick=function(){
+    var teks=galTeksWA(x);
+    ambilBlob().then(function(b){
+      var f=null; try{ f=new File([b],nama,{type:b.type||'image/jpeg'}) }catch(e){}
+      if(f&&navigator.canShare&&navigator.canShare({files:[f]})) return navigator.share({files:[f],text:teks}).catch(function(){});
+      unduhBlob(b,nama); window.open('https://wa.me/?text='+encodeURIComponent(teks),'_blank','noopener');
+      toast('Poster downloaded — attach it in WhatsApp; the message is ready.');
+    }).catch(function(e){ toast(e.message,true) });
+  };
+  setTimeout(function(){ var n=M.q('.lw-nav.kanan')||M.q('[data-wa]'); if(n) n.focus() },40);
+}
+(function(){
+  var lamaBr=viewBeranda;
+  viewBeranda=function(){
+    var h=lamaBr.apply(this,arguments);
+    setTimeout(function(){ galMuat(false) },40);
+    var i=h.indexOf('<div class="br-grid">');
+    return i>=0?h.slice(0,i)+galBlok()+h.slice(i):h+galBlok();
+  };
+})();
+/* garis putih di sekeliling foto siswa (templat potong, mis. SMAIT 06) */
+(function(){
+  var lamaGF=ptGambarFoto;
+  ptGambarFoto=function(g,meta,p,a,tahap){
+    var gp=meta&&meta.foto&&meta.foto.garisPutih;
+    if(!gp||!p.hapusLatar||!ptFotoSumber(a,p)||((p.fotoTata||'desain')==='desain')!==(tahap==='bawah')) return lamaGF.apply(this,arguments);
+    var W=g.canvas.width, H=g.canvas.height, c=document.createElement('canvas'); c.width=W; c.height=H;
+    lamaGF.call(this,c.getContext('2d'),meta,p,a,tahap);
+    var o=document.createElement('canvas'); o.width=W; o.height=H; var go=o.getContext('2d');
+    for(var k=0;k<18;k++){ var t=k/18*Math.PI*2; go.drawImage(c,Math.cos(t)*gp,Math.sin(t)*gp) }
+    go.globalCompositeOperation='source-in'; go.fillStyle='#FFFFFF'; go.fillRect(0,0,W,H);
+    var D=meta.depan||{x:0,y:0,w:W,h:H};
+    g.save(); g.beginPath(); g.rect(D.x,D.y,D.w,D.h); g.clip(); g.drawImage(o,0,0); g.restore();
+    g.drawImage(c,0,0);
   };
 })();
 
